@@ -2172,6 +2172,15 @@ void MacResourceForkResourceSource::scanSource(ResourceManager *resMan) {
 }
 
 bool ResourceManager::validateResource(const ResourceId &resourceId, const Common::Path &sourceMapLocation, const Common::Path &sourceName, const uint32 offset, const uint32 size, const uint32 sourceSize) const {
+	// mSCUMM: In multi-CD SCI32 games (e.g. GK2) where CD2..CD6 are mounted alongside CD1,
+	// RESSCI.002+ audio maps reference that disc's RESOURCE.AUD which may be larger than CD1's.
+	const Common::String mapBase = sourceMapLocation.baseName();
+	if (sourceName.baseName().equalsIgnoreCase("RESOURCE.AUD") &&
+	    mapBase.hasPrefixIgnoreCase("RESSCI.00") &&
+	    !mapBase.equalsIgnoreCase("RESSCI.000") &&
+	    !mapBase.equalsIgnoreCase("RESSCI.001")) {
+		return true;
+	}
 	if (size != 0) {
 		if (offset + size > sourceSize) {
 			warning("Resource %s from %s points beyond end of %s (%u + %u > %u)", resourceId.toString().c_str(), sourceMapLocation.toString().c_str(), sourceName.toString().c_str(), offset, size, sourceSize);

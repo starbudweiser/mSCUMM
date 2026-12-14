@@ -64,12 +64,21 @@ class MainActivity : ComponentActivity() {
         setContent {
             val scope = rememberCoroutineScope()
             val nonce = refreshNonce
-            var prefs by remember(nonce) { mutableStateOf(store.loadPrefs()) }
-            var games by remember(nonce) { mutableStateOf(store.loadGames()) }
+            var prefs by remember { mutableStateOf(store.loadPrefs()) }
+            var games by remember { mutableStateOf<List<ScummGame>>(emptyList()) }
             var hasAccess by remember(nonce) { mutableStateOf(hasFullStorageAccess()) }
             var showSettings by remember { ::showSettingsState }
             var dbUpdating by remember { mutableStateOf(false) }
             var dbStatusText by remember { mutableStateOf<String?>(null) }
+
+            LaunchedEffect(nonce) {
+                val (loadedPrefs, loadedGames) = withContext(Dispatchers.IO) {
+                    store.loadPrefs() to store.loadGames()
+                }
+                prefs = loadedPrefs
+                games = loadedGames
+                hasAccess = hasFullStorageAccess()
+            }
 
             // Auto-détection au lancement si /Games/Scummvm contient de nouveaux dossiers non scannés
             LaunchedEffect(hasAccess, prefs.autoDetectOnLaunch) {

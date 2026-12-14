@@ -36,6 +36,7 @@ struct GameOptionsSheet: View {
     }
 
     var body: some View {
+        ScrollView {
         VStack(alignment: .leading, spacing: 16) {
             Text(l10n.f("options.title", game.title))
                 .font(.system(size: 17, weight: .bold))
@@ -235,7 +236,9 @@ struct GameOptionsSheet: View {
             }
         }
         .padding(24)
+        }
         .frame(width: 580)
+        .frame(maxHeight: 620)
         .background(FRD.card)
     }
 
@@ -246,8 +249,12 @@ struct GameOptionsSheet: View {
         panel.allowsMultipleSelection = true
         panel.directoryURL = URL(fileURLWithPath: game.path)
         if panel.runModal() == .OK {
-            for url in panel.urls where !cdPaths.contains(url.path) {
-                cdPaths.append(url.path)
+            let fm = FileManager.default
+            for url in panel.urls {
+                let p = url.standardizedFileURL.path
+                if fm.fileExists(atPath: p), !cdPaths.contains(p) {
+                    cdPaths.append(p)
+                }
             }
         }
     }
@@ -263,8 +270,12 @@ struct GameOptionsSheet: View {
             UTType(filenameExtension: "bin"),
         ].compactMap { $0 }
         if panel.runModal() == .OK {
-            for url in panel.urls where !cdPaths.contains(url.path) {
-                cdPaths.append(url.path)
+            let fm = FileManager.default
+            for url in panel.urls {
+                let p = url.standardizedFileURL.path
+                if fm.fileExists(atPath: p), !cdPaths.contains(p) {
+                    cdPaths.append(p)
+                }
             }
         }
     }

@@ -292,6 +292,7 @@ static Common::Error runGame(const Plugin *enginePlugin, OSystem &system, const 
 		for (const auto &root : scanRoots) {
 			Common::FSList children;
 			if (root.getChildren(children, Common::FSNode::kListAll)) {
+				Common::sort(children.begin(), children.end());
 				for (const auto &child : children) {
 					Common::String name = child.getName();
 					Common::String lower = name;

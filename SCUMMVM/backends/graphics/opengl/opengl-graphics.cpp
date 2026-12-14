@@ -834,12 +834,15 @@ void OpenGLGraphicsManager::updateScreen() {
 	const int mscummMode = resolveMSCUMMRenderMode();
 	const bool useMSCUMMHD2D = (_hd2dPipeline != nullptr && mscummMode > 0 && _currentState.shader.empty());
 #endif
-	if (g_mscummStretchFillDirty) {
-		_stretchMode = (g_mscummStretchFillLive == 1) ? STRETCH_STRETCH : STRETCH_FIT_FORCE_ASPECT;
-		recalculateDisplayAreas();
-		recalculateCursorScaling();
-		_forceRedraw = true;
-		g_mscummStretchFillDirty = false;
+	if (g_mscummStretchFillLive >= 0) {
+		const int desiredStretch = (g_mscummStretchFillLive == 1) ? STRETCH_STRETCH : STRETCH_FIT_FORCE_ASPECT;
+		if (g_mscummStretchFillDirty || _stretchMode != desiredStretch) {
+			_stretchMode = desiredStretch;
+			recalculateDisplayAreas();
+			recalculateCursorScaling();
+			_forceRedraw = true;
+			g_mscummStretchFillDirty = false;
+		}
 	}
 	if (g_mscummCursorHiddenDirty) {
 		_forceRedraw = true;

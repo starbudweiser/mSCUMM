@@ -37,6 +37,8 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.window.Dialog
 import fr.stephan.mscumm.data.*
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
 import org.scummvm.scummvm.R
 import java.io.File
 import java.text.SimpleDateFormat
@@ -695,15 +697,17 @@ private fun CdPathPickerDialog(
 ) {
     val c = LocalFrdColors.current
     var currentDir by remember(initialDir) { mutableStateOf(initialDir) }
-    val entries = remember(currentDir, pickImage) {
-        val list = currentDir.listFiles()?.toList().orEmpty()
-        list.filter { f ->
-            if (f.name.startsWith(".")) return@filter false
-            if (f.isDirectory) return@filter true
-            if (!pickImage) return@filter false
-            val low = f.name.lowercase()
-            low.endsWith(".iso") || low.endsWith(".bin")
-        }.sortedWith(compareByDescending<File> { it.isDirectory }.thenBy { it.name.lowercase() })
+    val entries by produceState<List<File>>(emptyList(), currentDir, pickImage) {
+        value = withContext(Dispatchers.IO) {
+            val list = currentDir.listFiles()?.toList().orEmpty()
+            list.filter { f ->
+                if (f.name.startsWith(".")) return@filter false
+                if (f.isDirectory) return@filter true
+                if (!pickImage) return@filter false
+                val low = f.name.lowercase()
+                low.endsWith(".iso") || low.endsWith(".bin")
+            }.sortedWith(compareByDescending<File> { it.isDirectory }.thenBy { it.name.lowercase() })
+        }
     }
 
     Dialog(onDismissRequest = onDismiss) {
@@ -729,7 +733,9 @@ private fun CdPathPickerDialog(
                 verticalAlignment = Alignment.CenterVertically
             ) {
                 val parent = currentDir.parentFile
-                if (parent != null && parent.canRead()) {
+                val canGoUp = parent != null && parent.canRead() &&
+                    parent.canonicalPath.startsWith("/storage/emulated/0")
+                if (canGoUp && parent != null) {
                     Box(
                         modifier = Modifier
                             .size(28.dp)

@@ -62,7 +62,6 @@ class HuionGameActivity : ScummVMActivity() {
         if (!isScanOnly) {
             try {
                 ScummVM.setMSCUMMRenderMode(currentRenderMode.nativeId)
-                ScummVM.setMSCUMMStretchFill(stretchFill)
             } catch (_: Throwable) {}
         }
 
@@ -92,6 +91,8 @@ class HuionGameActivity : ScummVMActivity() {
         } else if (prefs.hudMode != HudMode.HIDDEN) {
             hudCollapsed = (prefs.hudMode == HudMode.COLLAPSED)
             installSideHudRails(prefs)
+        } else {
+            applyEffectiveStretchFill()
         }
     }
 
@@ -310,9 +311,7 @@ class HuionGameActivity : ScummVMActivity() {
 
     private fun toggleStretchFillLive() {
         stretchFill = !stretchFill
-        try {
-            ScummVM.setMSCUMMStretchFill(stretchFill)
-        } catch (_: Throwable) {}
+        applyEffectiveStretchFill()
         val store = ScummIniStore(this)
         store.savePrefs(store.loadPrefs().copy(aspectRatio43 = !stretchFill))
         aspectBtn?.let { btn ->
@@ -335,6 +334,15 @@ class HuionGameActivity : ScummVMActivity() {
         leftRail?.visibility = if (hudCollapsed) View.GONE else View.VISIBLE
         rightRail?.visibility = if (hudCollapsed) View.GONE else View.VISIBLE
         hudRestorePill?.visibility = if (hudCollapsed) View.VISIBLE else View.GONE
+        applyEffectiveStretchFill()
+    }
+
+    private fun applyEffectiveStretchFill() {
+        val hudVisible = leftRail != null && !hudCollapsed
+        val effectiveStretch = if (hudVisible) false else stretchFill
+        try {
+            ScummVM.setMSCUMMStretchFill(effectiveStretch)
+        } catch (_: Throwable) {}
     }
 
     private fun makeHudButton(label: String, accent: Boolean = false, highlight: Boolean = false, danger: Boolean = false, onClick: () -> Unit): TextView {

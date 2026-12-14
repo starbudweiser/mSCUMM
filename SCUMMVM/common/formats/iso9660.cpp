@@ -278,6 +278,17 @@ private:
 		uint32 sectors = (dirSize + kLogicalSectorSize - 1) / kLogicalSectorSize;
 		if (sectors == 0 || sectors > 4096)
 			return;
+		HashMap<uint32, bool> visitedDirs;
+		visitedDirs[dirLba] = true;
+		scanDirectoryInternal(s, dirLba, dirSize, prefix, joliet, visitedDirs, 0);
+	}
+
+	void scanDirectoryInternal(SeekableReadStream *s, uint32 dirLba, uint32 dirSize, const String &prefix, bool joliet, HashMap<uint32, bool> &visitedDirs, int depth) {
+		if (depth > 32)
+			return;
+		uint32 sectors = (dirSize + kLogicalSectorSize - 1) / kLogicalSectorSize;
+		if (sectors == 0 || sectors > 4096)
+			return;
 
 		byte sectorBuf[kLogicalSectorSize];
 		for (uint32 sec = 0; sec < sectors; ++sec) {
@@ -316,8 +327,9 @@ private:
 								_entries[key] = entry;
 							}
 
-							if (isDir && extentLba != dirLba) {
-								scanDirectory(s, extentLba, dataLen, rel, joliet);
+							if (isDir && extentLba != 0 && !visitedDirs.contains(extentLba)) {
+								visitedDirs[extentLba] = true;
+								scanDirectoryInternal(s, extentLba, dataLen, rel, joliet, visitedDirs, depth + 1);
 							}
 						}
 					}
