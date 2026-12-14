@@ -1,0 +1,5064 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="18.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+	<ItemGroup>
+		<Filter Include="LICENSES">
+			<UniqueIdentifier>3AD86484-F842-427C-808B-BE4EA3078651</UniqueIdentifier>
+		</Filter>
+		<Filter Include="audio">
+			<UniqueIdentifier>07D4F497-3E76-4776-AB88-720E895BEDCF</UniqueIdentifier>
+		</Filter>
+		<Filter Include="audio\decoders">
+			<UniqueIdentifier>E3FAD851-E5A7-4C81-A0F9-048BC4C1D0DF</UniqueIdentifier>
+		</Filter>
+		<Filter Include="audio\effects">
+			<UniqueIdentifier>37CF98C9-333E-412B-8CC4-2A3802E01789</UniqueIdentifier>
+		</Filter>
+		<Filter Include="audio\effects\hmi">
+			<UniqueIdentifier>BABD6B83-D5DB-4353-835D-58C820F1C022</UniqueIdentifier>
+		</Filter>
+		<Filter Include="audio\effects\hmi\interfaces">
+			<UniqueIdentifier>3C22BE06-7678-47F3-A3E5-0B20C4AC0F68</UniqueIdentifier>
+		</Filter>
+		<Filter Include="audio\mac">
+			<UniqueIdentifier>EBD6CACA-DEDC-4679-9A9C-91F9011EE7B3</UniqueIdentifier>
+		</Filter>
+		<Filter Include="audio\mods">
+			<UniqueIdentifier>CD26E832-150D-435F-9469-5D5AA91AF9F5</UniqueIdentifier>
+		</Filter>
+		<Filter Include="audio\softsynth">
+			<UniqueIdentifier>336A6EEA-990C-4BCF-9264-B3DDE6C68246</UniqueIdentifier>
+		</Filter>
+		<Filter Include="audio\softsynth\fmtowns_pc98">
+			<UniqueIdentifier>ECF83472-7C63-47B6-A941-C69A4BB447E4</UniqueIdentifier>
+		</Filter>
+		<Filter Include="audio\softsynth\mt32">
+			<UniqueIdentifier>0D70AA0F-5D99-4C30-AA41-7F3B0D7648AF</UniqueIdentifier>
+		</Filter>
+		<Filter Include="audio\softsynth\mt32\c_interface">
+			<UniqueIdentifier>190CFB4D-8EB1-469B-8278-A6F6067FC533</UniqueIdentifier>
+		</Filter>
+		<Filter Include="audio\softsynth\mt32\sha1">
+			<UniqueIdentifier>4F277D97-6569-4551-81A6-45973F082E62</UniqueIdentifier>
+		</Filter>
+		<Filter Include="audio\softsynth\mt32\srchelper">
+			<UniqueIdentifier>C3B76AD7-1172-4E85-9F2B-F31634ED5C9B</UniqueIdentifier>
+		</Filter>
+		<Filter Include="audio\softsynth\mt32\srchelper\srctools">
+			<UniqueIdentifier>9CF0DD4E-8565-4202-AA32-0422DFCD7CD0</UniqueIdentifier>
+		</Filter>
+		<Filter Include="audio\softsynth\mt32\srchelper\srctools\src">
+			<UniqueIdentifier>52C9D0FA-4424-4213-A9E0-04451638294D</UniqueIdentifier>
+		</Filter>
+		<Filter Include="audio\softsynth\opl">
+			<UniqueIdentifier>075C4698-CDA4-4D39-B33C-D74655C60A31</UniqueIdentifier>
+		</Filter>
+		<Filter Include="audio\soundfont">
+			<UniqueIdentifier>7D509DE0-E531-498A-BE52-9F4AC908A337</UniqueIdentifier>
+		</Filter>
+		<Filter Include="audio\soundfont\vab">
+			<UniqueIdentifier>D04A906D-C5F8-424F-BB16-FEDF434138C8</UniqueIdentifier>
+		</Filter>
+		<Filter Include="backends">
+			<UniqueIdentifier>F129AEC5-D2C4-4821-9D9B-6EC66EC8FE47</UniqueIdentifier>
+		</Filter>
+		<Filter Include="backends\audiocd">
+			<UniqueIdentifier>0F0A3F12-F7BC-451D-BEB5-D058B0C5DE7A</UniqueIdentifier>
+		</Filter>
+		<Filter Include="backends\audiocd\default">
+			<UniqueIdentifier>050A19DF-AD88-4C56-8C95-0B07DBE4E246</UniqueIdentifier>
+		</Filter>
+		<Filter Include="backends\audiocd\win32">
+			<UniqueIdentifier>492EFA0F-2634-4640-A39F-8FF52EAF38AB</UniqueIdentifier>
+		</Filter>
+		<Filter Include="backends\cloud">
+			<UniqueIdentifier>5EFDC24B-7C80-4D5C-95BC-4F5D40DA9376</UniqueIdentifier>
+		</Filter>
+		<Filter Include="backends\cloud\box">
+			<UniqueIdentifier>0AF888DB-DAE4-4684-A241-E0EC4D0906BD</UniqueIdentifier>
+		</Filter>
+		<Filter Include="backends\cloud\dropbox">
+			<UniqueIdentifier>42B92909-C30F-4E3B-9F67-D76A14C67D51</UniqueIdentifier>
+		</Filter>
+		<Filter Include="backends\cloud\googledrive">
+			<UniqueIdentifier>B1E10621-BFE3-4827-9D0D-428875264428</UniqueIdentifier>
+		</Filter>
+		<Filter Include="backends\cloud\id">
+			<UniqueIdentifier>7028C905-F3DA-4AD4-81F2-BCBAF41D3EC6</UniqueIdentifier>
+		</Filter>
+		<Filter Include="backends\cloud\onedrive">
+			<UniqueIdentifier>296B39B4-90C7-4098-AE76-8ECC75074787</UniqueIdentifier>
+		</Filter>
+		<Filter Include="backends\dialogs">
+			<UniqueIdentifier>E566B353-2E9D-4BE4-AA6D-5AC1D7076735</UniqueIdentifier>
+		</Filter>
+		<Filter Include="backends\dialogs\win32">
+			<UniqueIdentifier>1EF9F956-910A-466F-93C8-575C0DD97437</UniqueIdentifier>
+		</Filter>
+		<Filter Include="backends\events">
+			<UniqueIdentifier>B2CC8E23-EFC7-42A5-B993-2C07EED1B43C</UniqueIdentifier>
+		</Filter>
+		<Filter Include="backends\events\default">
+			<UniqueIdentifier>E738FE3B-B584-426D-9355-C27640EA56C7</UniqueIdentifier>
+		</Filter>
+		<Filter Include="backends\events\sdl">
+			<UniqueIdentifier>8D979CDE-4D90-4E10-9597-220770961EEA</UniqueIdentifier>
+		</Filter>
+		<Filter Include="backends\fs">
+			<UniqueIdentifier>E916A955-0756-45E1-B7EE-2809B2552EDE</UniqueIdentifier>
+		</Filter>
+		<Filter Include="backends\fs\windows">
+			<UniqueIdentifier>AF976931-9AFA-4466-870C-69587EF2A2E6</UniqueIdentifier>
+		</Filter>
+		<Filter Include="backends\graphics">
+			<UniqueIdentifier>75F0A45B-AFC1-4F19-B819-55CEA36B0F1A</UniqueIdentifier>
+		</Filter>
+		<Filter Include="backends\graphics\opengl">
+			<UniqueIdentifier>3556A7BA-901E-46E0-B6F2-96B8C9B40DCB</UniqueIdentifier>
+		</Filter>
+		<Filter Include="backends\graphics\opengl\pipelines">
+			<UniqueIdentifier>7759D868-9D4E-4253-AAB7-B14173215646</UniqueIdentifier>
+		</Filter>
+		<Filter Include="backends\graphics\opengl\pipelines\libretro">
+			<UniqueIdentifier>DCE95300-2D12-4B4D-A474-018770E57099</UniqueIdentifier>
+		</Filter>
+		<Filter Include="backends\graphics\openglsdl">
+			<UniqueIdentifier>9889EAF4-638F-41EE-87A2-3DDF6B39937C</UniqueIdentifier>
+		</Filter>
+		<Filter Include="backends\graphics\sdl">
+			<UniqueIdentifier>FC9F1F31-8724-49EB-98ED-4E3EBD1EFE9B</UniqueIdentifier>
+		</Filter>
+		<Filter Include="backends\graphics\surfacesdl">
+			<UniqueIdentifier>8AA0A5A3-D94F-4991-A930-F35AA4C7CCEE</UniqueIdentifier>
+		</Filter>
+		<Filter Include="backends\imgui">
+			<UniqueIdentifier>DF19C958-6648-4D52-A97F-52AF3CE50EC9</UniqueIdentifier>
+		</Filter>
+		<Filter Include="backends\imgui\backends">
+			<UniqueIdentifier>4507601D-3BEF-4DA4-952F-9ABF7AD20C00</UniqueIdentifier>
+		</Filter>
+		<Filter Include="backends\imgui\components">
+			<UniqueIdentifier>75EF908D-C245-420E-92CB-8CC690962439</UniqueIdentifier>
+		</Filter>
+		<Filter Include="backends\imgui\misc">
+			<UniqueIdentifier>2774AF44-A969-46CF-AB05-811608450B72</UniqueIdentifier>
+		</Filter>
+		<Filter Include="backends\imgui\misc\freetype">
+			<UniqueIdentifier>5526BCE7-F3C8-43C1-94AA-2F7B0F3D1384</UniqueIdentifier>
+		</Filter>
+		<Filter Include="backends\keymapper">
+			<UniqueIdentifier>73E99440-9E6D-47AE-BDF3-57F30017EEF0</UniqueIdentifier>
+		</Filter>
+		<Filter Include="backends\log">
+			<UniqueIdentifier>73B8DC7A-7718-4458-B7D6-8F6AB0F28E2C</UniqueIdentifier>
+		</Filter>
+		<Filter Include="backends\midi">
+			<UniqueIdentifier>F578AE4C-BA20-4CA4-BE78-6004B677F1C3</UniqueIdentifier>
+		</Filter>
+		<Filter Include="backends\mixer">
+			<UniqueIdentifier>E1C4C592-0115-4DD9-B8A6-3818AD681875</UniqueIdentifier>
+		</Filter>
+		<Filter Include="backends\mixer\null">
+			<UniqueIdentifier>B6E5A182-26A1-496E-BAB2-72B4B65355E2</UniqueIdentifier>
+		</Filter>
+		<Filter Include="backends\mixer\sdl">
+			<UniqueIdentifier>B94EE812-E267-405C-A567-0B536A78D775</UniqueIdentifier>
+		</Filter>
+		<Filter Include="backends\mutex">
+			<UniqueIdentifier>1CA50D4F-02A6-4055-96AE-2C32425E792C</UniqueIdentifier>
+		</Filter>
+		<Filter Include="backends\mutex\sdl">
+			<UniqueIdentifier>64E71847-4ABD-40C8-B828-1DB7E074859A</UniqueIdentifier>
+		</Filter>
+		<Filter Include="backends\networking">
+			<UniqueIdentifier>F2925774-8047-40C7-813D-6F377F982A33</UniqueIdentifier>
+		</Filter>
+		<Filter Include="backends\networking\basic">
+			<UniqueIdentifier>F1927411-AF25-4AB8-9CEE-D702563039F1</UniqueIdentifier>
+		</Filter>
+		<Filter Include="backends\networking\basic\curl">
+			<UniqueIdentifier>A2247A95-DDA2-41FD-B3C1-3B1A8AB6461C</UniqueIdentifier>
+		</Filter>
+		<Filter Include="backends\networking\enet">
+			<UniqueIdentifier>6DA75F6A-2348-4063-A1BE-2E4B31B7AA2F</UniqueIdentifier>
+		</Filter>
+		<Filter Include="backends\networking\enet\source">
+			<UniqueIdentifier>45568F67-BB47-4DC8-9664-956169972372</UniqueIdentifier>
+		</Filter>
+		<Filter Include="backends\networking\http">
+			<UniqueIdentifier>58901BB3-CED3-4E6D-9A28-DF8CF6165E72</UniqueIdentifier>
+		</Filter>
+		<Filter Include="backends\networking\http\curl">
+			<UniqueIdentifier>77EC1CFD-C4E2-4274-A3AD-7DA56C727F24</UniqueIdentifier>
+		</Filter>
+		<Filter Include="backends\networking\sdl_net">
+			<UniqueIdentifier>D5E19ED4-D4A6-43F0-AB97-F0A57495478F</UniqueIdentifier>
+		</Filter>
+		<Filter Include="backends\networking\sdl_net\handlers">
+			<UniqueIdentifier>109A214E-60E3-4701-AB7B-1650BA7B90C9</UniqueIdentifier>
+		</Filter>
+		<Filter Include="backends\platform">
+			<UniqueIdentifier>B892FA29-3911-469E-827A-84A0BD0B951D</UniqueIdentifier>
+		</Filter>
+		<Filter Include="backends\platform\sdl">
+			<UniqueIdentifier>9A05561D-709E-4238-B71F-7FF1F8BED25C</UniqueIdentifier>
+		</Filter>
+		<Filter Include="backends\platform\sdl\win32">
+			<UniqueIdentifier>401D8AA7-18D2-4143-855A-18AA5F71B288</UniqueIdentifier>
+		</Filter>
+		<Filter Include="backends\plugins">
+			<UniqueIdentifier>6690EF7F-2BF6-4C6C-8D76-2E8224E4752F</UniqueIdentifier>
+		</Filter>
+		<Filter Include="backends\plugins\firebee">
+			<UniqueIdentifier>57249EB4-1A1F-4287-92C1-4B5807244877</UniqueIdentifier>
+		</Filter>
+		<Filter Include="backends\plugins\win32">
+			<UniqueIdentifier>C7B70486-A1AB-4773-B98F-E7B80C307671</UniqueIdentifier>
+		</Filter>
+		<Filter Include="backends\printing">
+			<UniqueIdentifier>51A3B6DB-3F63-4B47-8564-0AEA6848B27D</UniqueIdentifier>
+		</Filter>
+		<Filter Include="backends\printing\win32">
+			<UniqueIdentifier>7EA15481-949D-42F6-8DA0-BF7129E35D62</UniqueIdentifier>
+		</Filter>
+		<Filter Include="backends\saves">
+			<UniqueIdentifier>986E1BF2-8F8D-40A1-BCE5-8A3035683EC9</UniqueIdentifier>
+		</Filter>
+		<Filter Include="backends\saves\default">
+			<UniqueIdentifier>3C52A58D-6EEF-4399-808C-EFF52D3B3F85</UniqueIdentifier>
+		</Filter>
+		<Filter Include="backends\saves\windows">
+			<UniqueIdentifier>771AA29B-BD94-4680-8DED-2276E43239D3</UniqueIdentifier>
+		</Filter>
+		<Filter Include="backends\taskbar">
+			<UniqueIdentifier>4433059F-D349-42CD-8B5F-D1F9CA4EAF08</UniqueIdentifier>
+		</Filter>
+		<Filter Include="backends\taskbar\win32">
+			<UniqueIdentifier>6C95647A-B6A5-422B-A81C-8B2A83BCEA8C</UniqueIdentifier>
+		</Filter>
+		<Filter Include="backends\text-to-speech">
+			<UniqueIdentifier>085E7610-8175-4BEE-BA1D-1EAE3AAD0B45</UniqueIdentifier>
+		</Filter>
+		<Filter Include="backends\text-to-speech\windows">
+			<UniqueIdentifier>9460722B-E6D6-4527-9815-7AC402644D45</UniqueIdentifier>
+		</Filter>
+		<Filter Include="backends\timer">
+			<UniqueIdentifier>54746644-E500-4EBE-AFEE-83155236920A</UniqueIdentifier>
+		</Filter>
+		<Filter Include="backends\timer\default">
+			<UniqueIdentifier>EE5A9709-1205-4DA4-8D1F-EF1A720ACA4D</UniqueIdentifier>
+		</Filter>
+		<Filter Include="backends\timer\sdl">
+			<UniqueIdentifier>A24CB20C-D69B-4B50-8B67-38A8CADDBB60</UniqueIdentifier>
+		</Filter>
+		<Filter Include="backends\updates">
+			<UniqueIdentifier>669F01BB-E962-4E0B-B621-7FA256D38F84</UniqueIdentifier>
+		</Filter>
+		<Filter Include="backends\updates\win32">
+			<UniqueIdentifier>357C0878-E5A6-4C45-A8DA-A295FCF361D8</UniqueIdentifier>
+		</Filter>
+		<Filter Include="base">
+			<UniqueIdentifier>8FA241A7-6109-4C4D-BE81-74CA09337F30</UniqueIdentifier>
+		</Filter>
+		<Filter Include="common">
+			<UniqueIdentifier>D6EF1CCF-49E9-4D22-80B4-93374F772B96</UniqueIdentifier>
+		</Filter>
+		<Filter Include="common\compression">
+			<UniqueIdentifier>2B46F1F8-0278-435E-BDCE-50BC991B6C10</UniqueIdentifier>
+		</Filter>
+		<Filter Include="common\compression\unp64">
+			<UniqueIdentifier>43B1ADA1-794E-451C-A5DC-95802CDE2A56</UniqueIdentifier>
+		</Filter>
+		<Filter Include="common\compression\unp64\scanners">
+			<UniqueIdentifier>5849F11F-C55E-47BA-9542-FE15FA9748C3</UniqueIdentifier>
+		</Filter>
+		<Filter Include="common\encodings">
+			<UniqueIdentifier>70BC1E0A-5E7A-4D2C-9B79-2907A0D4C436</UniqueIdentifier>
+		</Filter>
+		<Filter Include="common\formats">
+			<UniqueIdentifier>C639F023-8E83-429F-B297-BDB5BB880BE2</UniqueIdentifier>
+		</Filter>
+		<Filter Include="common\lua">
+			<UniqueIdentifier>F37DDD3E-6280-4A62-A6FA-D1B114FC1678</UniqueIdentifier>
+		</Filter>
+		<Filter Include="common\std">
+			<UniqueIdentifier>6ACDB424-41DC-4ED2-8A78-D1E1E05BAABA</UniqueIdentifier>
+		</Filter>
+		<Filter Include="dists">
+			<UniqueIdentifier>3AB6E2E5-3ABE-45DD-A165-DA3045A94A21</UniqueIdentifier>
+		</Filter>
+		<Filter Include="engines">
+			<UniqueIdentifier>B759DB30-0142-4963-A709-8AEF16D92CA3</UniqueIdentifier>
+		</Filter>
+		<Filter Include="graphics">
+			<UniqueIdentifier>6909484B-CBCD-4637-8E01-61738970264B</UniqueIdentifier>
+		</Filter>
+		<Filter Include="graphics\blit">
+			<UniqueIdentifier>800ED4A0-9364-44AE-A9EE-74A22D4ADFB9</UniqueIdentifier>
+		</Filter>
+		<Filter Include="graphics\fonts">
+			<UniqueIdentifier>E6BF965E-3D5B-4C6B-86C9-DF36965D46D1</UniqueIdentifier>
+		</Filter>
+		<Filter Include="graphics\macgui">
+			<UniqueIdentifier>386009BE-AC63-4C5B-AC65-405C0878975B</UniqueIdentifier>
+		</Filter>
+		<Filter Include="graphics\mactoolbox">
+			<UniqueIdentifier>F3181252-E2F8-49A2-BB43-7F5A0E56E7F1</UniqueIdentifier>
+		</Filter>
+		<Filter Include="graphics\mactoolbox\siphash">
+			<UniqueIdentifier>3CD0331B-86C3-43AD-A9B6-E5C7C9116BEF</UniqueIdentifier>
+		</Filter>
+		<Filter Include="graphics\mfc">
+			<UniqueIdentifier>25E2AC34-74BE-4D65-A534-C2870C935A59</UniqueIdentifier>
+		</Filter>
+		<Filter Include="graphics\mfc\gfx">
+			<UniqueIdentifier>3F473209-0D36-4109-B7D5-70EDE8E42185</UniqueIdentifier>
+		</Filter>
+		<Filter Include="graphics\mfc\libs">
+			<UniqueIdentifier>AD001180-3C50-4881-8FAF-86ED1F45E73A</UniqueIdentifier>
+		</Filter>
+		<Filter Include="graphics\opengl">
+			<UniqueIdentifier>CC7AC423-8985-410A-B6EC-79BD86B5E229</UniqueIdentifier>
+		</Filter>
+		<Filter Include="graphics\scaler">
+			<UniqueIdentifier>C8D30A6B-175A-4F12-BEC7-8C9EC23601F2</UniqueIdentifier>
+		</Filter>
+		<Filter Include="graphics\tinygl">
+			<UniqueIdentifier>AD4ED431-1DF8-49A8-94C7-B6C88BFAF654</UniqueIdentifier>
+		</Filter>
+		<Filter Include="gui">
+			<UniqueIdentifier>71D09FCA-A7AF-457C-A1B1-17817CE7C2ED</UniqueIdentifier>
+		</Filter>
+		<Filter Include="gui\animation">
+			<UniqueIdentifier>C1357C02-B2C6-4016-9E35-16D7B55BD040</UniqueIdentifier>
+		</Filter>
+		<Filter Include="gui\widgets">
+			<UniqueIdentifier>41E7FD36-4E65-488C-A538-DDAC82A64FB4</UniqueIdentifier>
+		</Filter>
+		<Filter Include="icons">
+			<UniqueIdentifier>8B6D25A8-8917-4C1B-81A1-F424B9E0DA48</UniqueIdentifier>
+		</Filter>
+		<Filter Include="image">
+			<UniqueIdentifier>AB82D109-4906-4B04-BC5F-02E5F5E692A8</UniqueIdentifier>
+		</Filter>
+		<Filter Include="image\codecs">
+			<UniqueIdentifier>C40FC307-3BEA-40F0-82BD-6099E5D489B8</UniqueIdentifier>
+		</Filter>
+		<Filter Include="image\codecs\indeo">
+			<UniqueIdentifier>545BCC87-AADA-40FC-989D-12C983B42179</UniqueIdentifier>
+		</Filter>
+		<Filter Include="math">
+			<UniqueIdentifier>10A7F6E3-613F-4536-9F2A-9EE4A72984CD</UniqueIdentifier>
+		</Filter>
+		<Filter Include="video">
+			<UniqueIdentifier>C3E1F782-A666-4499-929C-77D729E5BA06</UniqueIdentifier>
+		</Filter>
+	</ItemGroup>
+	<ItemGroup>
+		<ClCompile Include="..\..\audio\decoders\3do.cpp">
+			<Filter>audio\decoders</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\audio\decoders\aac.cpp">
+			<Filter>audio\decoders</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\audio\decoders\adpcm.cpp">
+			<Filter>audio\decoders</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\audio\decoders\aiff.cpp">
+			<Filter>audio\decoders</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\audio\decoders\apc.cpp">
+			<Filter>audio\decoders</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\audio\decoders\asf.cpp">
+			<Filter>audio\decoders</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\audio\decoders\flac.cpp">
+			<Filter>audio\decoders</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\audio\decoders\g711.cpp">
+			<Filter>audio\decoders</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\audio\decoders\iff_sound.cpp">
+			<Filter>audio\decoders</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\audio\decoders\mac_snd.cpp">
+			<Filter>audio\decoders</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\audio\decoders\mac_snd_mace.cpp">
+			<Filter>audio\decoders</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\audio\decoders\mp3.cpp">
+			<Filter>audio\decoders</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\audio\decoders\qdm2.cpp">
+			<Filter>audio\decoders</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\audio\decoders\quicktime.cpp">
+			<Filter>audio\decoders</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\audio\decoders\raw.cpp">
+			<Filter>audio\decoders</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\audio\decoders\voc.cpp">
+			<Filter>audio\decoders</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\audio\decoders\vorbis.cpp">
+			<Filter>audio\decoders</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\audio\decoders\wave.cpp">
+			<Filter>audio\decoders</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\audio\decoders\wma.cpp">
+			<Filter>audio\decoders</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\audio\decoders\xa.cpp">
+			<Filter>audio\decoders</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\audio\decoders\xan_dpcm.cpp">
+			<Filter>audio\decoders</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\audio\effects\hmi\hmifxfp.cpp">
+			<Filter>audio\effects\hmi</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\audio\effects\hmi\hmifxlib.cpp">
+			<Filter>audio\effects\hmi</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\audio\effects\hmi\interfaces\envelope.cpp">
+			<Filter>audio\effects\hmi\interfaces</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\audio\effects\hmi\interfaces\filter1.cpp">
+			<Filter>audio\effects\hmi\interfaces</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\audio\effects\hmi\interfaces\mono_delay.cpp">
+			<Filter>audio\effects\hmi\interfaces</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\audio\effects\hmi\interfaces\phasor.cpp">
+			<Filter>audio\effects\hmi\interfaces</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\audio\effects\hmi\interfaces\resonator.cpp">
+			<Filter>audio\effects\hmi\interfaces</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\audio\effects\hmi\interfaces\reverb1.cpp">
+			<Filter>audio\effects\hmi\interfaces</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\audio\effects\hmi\interfaces\reverb2.cpp">
+			<Filter>audio\effects\hmi\interfaces</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\audio\effects\hmi\interfaces\ring_modulator.cpp">
+			<Filter>audio\effects\hmi\interfaces</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\audio\effects\hmi\interfaces\stereo_delay.cpp">
+			<Filter>audio\effects\hmi\interfaces</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\audio\mac\halestorm.cpp">
+			<Filter>audio\mac</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\audio\mods\desktoptracker.cpp">
+			<Filter>audio\mods</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\audio\mods\infogrames.cpp">
+			<Filter>audio\mods</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\audio\mods\maxtrax.cpp">
+			<Filter>audio\mods</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\audio\mods\mod_xm_s3m.cpp">
+			<Filter>audio\mods</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\audio\mods\module.cpp">
+			<Filter>audio\mods</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\audio\mods\module_mod_xm_s3m.cpp">
+			<Filter>audio\mods</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\audio\mods\paula.cpp">
+			<Filter>audio\mods</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\audio\mods\protracker.cpp">
+			<Filter>audio\mods</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\audio\mods\rjp1.cpp">
+			<Filter>audio\mods</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\audio\mods\soundfx.cpp">
+			<Filter>audio\mods</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\audio\mods\tfmx.cpp">
+			<Filter>audio\mods</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\audio\mods\universaltracker.cpp">
+			<Filter>audio\mods</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\audio\softsynth\fluidsynth.cpp">
+			<Filter>audio\softsynth</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\audio\softsynth\fmtowns_pc98\pc98_audio.cpp">
+			<Filter>audio\softsynth\fmtowns_pc98</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\audio\softsynth\fmtowns_pc98\pcm_common.cpp">
+			<Filter>audio\softsynth\fmtowns_pc98</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\audio\softsynth\fmtowns_pc98\sega_audio.cpp">
+			<Filter>audio\softsynth\fmtowns_pc98</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\audio\softsynth\fmtowns_pc98\towns_audio.cpp">
+			<Filter>audio\softsynth\fmtowns_pc98</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\audio\softsynth\fmtowns_pc98\towns_euphony.cpp">
+			<Filter>audio\softsynth\fmtowns_pc98</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\audio\softsynth\fmtowns_pc98\towns_pc98_driver.cpp">
+			<Filter>audio\softsynth\fmtowns_pc98</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\audio\softsynth\fmtowns_pc98\towns_pc98_fmsynth.cpp">
+			<Filter>audio\softsynth\fmtowns_pc98</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\audio\softsynth\fmtowns_pc98\towns_pc98_plugins.cpp">
+			<Filter>audio\softsynth\fmtowns_pc98</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\audio\softsynth\mt32\c_interface\c_interface.cpp">
+			<Filter>audio\softsynth\mt32\c_interface</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\audio\softsynth\mt32\sha1\sha1.cpp">
+			<Filter>audio\softsynth\mt32\sha1</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\audio\softsynth\mt32\srchelper\srctools\src\FIRResampler.cpp">
+			<Filter>audio\softsynth\mt32\srchelper\srctools\src</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\audio\softsynth\mt32\srchelper\srctools\src\IIR2xResampler.cpp">
+			<Filter>audio\softsynth\mt32\srchelper\srctools\src</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\audio\softsynth\mt32\srchelper\srctools\src\LinearResampler.cpp">
+			<Filter>audio\softsynth\mt32\srchelper\srctools\src</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\audio\softsynth\mt32\srchelper\srctools\src\ResamplerModel.cpp">
+			<Filter>audio\softsynth\mt32\srchelper\srctools\src</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\audio\softsynth\mt32\srchelper\srctools\src\SincResampler.cpp">
+			<Filter>audio\softsynth\mt32\srchelper\srctools\src</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\audio\softsynth\mt32\srchelper\InternalResampler.cpp">
+			<Filter>audio\softsynth\mt32\srchelper</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\audio\softsynth\mt32\Analog.cpp">
+			<Filter>audio\softsynth\mt32</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\audio\softsynth\mt32\BReverbModel.cpp">
+			<Filter>audio\softsynth\mt32</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\audio\softsynth\mt32\Display.cpp">
+			<Filter>audio\softsynth\mt32</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\audio\softsynth\mt32\File.cpp">
+			<Filter>audio\softsynth\mt32</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\audio\softsynth\mt32\FileStream.cpp">
+			<Filter>audio\softsynth\mt32</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\audio\softsynth\mt32\LA32FloatWaveGenerator.cpp">
+			<Filter>audio\softsynth\mt32</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\audio\softsynth\mt32\LA32Ramp.cpp">
+			<Filter>audio\softsynth\mt32</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\audio\softsynth\mt32\LA32WaveGenerator.cpp">
+			<Filter>audio\softsynth\mt32</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\audio\softsynth\mt32\MidiStreamParser.cpp">
+			<Filter>audio\softsynth\mt32</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\audio\softsynth\mt32\Part.cpp">
+			<Filter>audio\softsynth\mt32</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\audio\softsynth\mt32\Partial.cpp">
+			<Filter>audio\softsynth\mt32</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\audio\softsynth\mt32\PartialManager.cpp">
+			<Filter>audio\softsynth\mt32</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\audio\softsynth\mt32\Poly.cpp">
+			<Filter>audio\softsynth\mt32</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\audio\softsynth\mt32\ROMInfo.cpp">
+			<Filter>audio\softsynth\mt32</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\audio\softsynth\mt32\SampleRateConverter.cpp">
+			<Filter>audio\softsynth\mt32</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\audio\softsynth\mt32\Synth.cpp">
+			<Filter>audio\softsynth\mt32</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\audio\softsynth\mt32\TVA.cpp">
+			<Filter>audio\softsynth\mt32</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\audio\softsynth\mt32\TVF.cpp">
+			<Filter>audio\softsynth\mt32</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\audio\softsynth\mt32\TVP.cpp">
+			<Filter>audio\softsynth\mt32</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\audio\softsynth\mt32\Tables.cpp">
+			<Filter>audio\softsynth\mt32</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\audio\softsynth\opl\dbopl.cpp">
+			<Filter>audio\softsynth\opl</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\audio\softsynth\opl\dosbox.cpp">
+			<Filter>audio\softsynth\opl</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\audio\softsynth\opl\mame.cpp">
+			<Filter>audio\softsynth\opl</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\audio\softsynth\opl\nuked.cpp">
+			<Filter>audio\softsynth\opl</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\audio\softsynth\appleiigs.cpp">
+			<Filter>audio\softsynth</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\audio\softsynth\ay8912.cpp">
+			<Filter>audio\softsynth</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\audio\softsynth\cms.cpp">
+			<Filter>audio\softsynth</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\audio\softsynth\eas.cpp">
+			<Filter>audio\softsynth</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\audio\softsynth\mt32.cpp">
+			<Filter>audio\softsynth</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\audio\softsynth\pcspk.cpp">
+			<Filter>audio\softsynth</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\audio\softsynth\sid.cpp">
+			<Filter>audio\softsynth</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\audio\softsynth\wave6581.cpp">
+			<Filter>audio\softsynth</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\audio\softsynth\ym2149.cpp">
+			<Filter>audio\softsynth</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\audio\soundfont\vab\psxspu.cpp">
+			<Filter>audio\soundfont\vab</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\audio\soundfont\vab\vab.cpp">
+			<Filter>audio\soundfont\vab</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\audio\soundfont\rawfile.cpp">
+			<Filter>audio\soundfont</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\audio\soundfont\rifffile.cpp">
+			<Filter>audio\soundfont</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\audio\soundfont\sf2file.cpp">
+			<Filter>audio\soundfont</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\audio\soundfont\synthfile.cpp">
+			<Filter>audio\soundfont</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\audio\soundfont\vgmcoll.cpp">
+			<Filter>audio\soundfont</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\audio\soundfont\vgminstrset.cpp">
+			<Filter>audio\soundfont</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\audio\soundfont\vgmitem.cpp">
+			<Filter>audio\soundfont</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\audio\soundfont\vgmsamp.cpp">
+			<Filter>audio\soundfont</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\audio\adlib.cpp">
+			<Filter>audio</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\audio\adlib_ctmidi.cpp">
+			<Filter>audio</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\audio\adlib_hmisos.cpp">
+			<Filter>audio</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\audio\adlib_ms.cpp">
+			<Filter>audio</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\audio\audiostream.cpp">
+			<Filter>audio</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\audio\casio.cpp">
+			<Filter>audio</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\audio\chip.cpp">
+			<Filter>audio</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\audio\cms.cpp">
+			<Filter>audio</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\audio\fmopl.cpp">
+			<Filter>audio</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\audio\mac_plugin.cpp">
+			<Filter>audio</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\audio\mididrv.cpp">
+			<Filter>audio</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\audio\mididrv_ms.cpp">
+			<Filter>audio</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\audio\midiparser.cpp">
+			<Filter>audio</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\audio\midiparser_hmp.cpp">
+			<Filter>audio</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\audio\midiparser_qt.cpp">
+			<Filter>audio</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\audio\midiparser_smf.cpp">
+			<Filter>audio</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\audio\midiparser_xmidi.cpp">
+			<Filter>audio</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\audio\midiplayer.cpp">
+			<Filter>audio</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\audio\miles_adlib.cpp">
+			<Filter>audio</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\audio\miles_midi.cpp">
+			<Filter>audio</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\audio\mixer.cpp">
+			<Filter>audio</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\audio\mpu401.cpp">
+			<Filter>audio</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\audio\mt32gm.cpp">
+			<Filter>audio</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\audio\musicplugin.cpp">
+			<Filter>audio</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\audio\null.cpp">
+			<Filter>audio</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\audio\rate.cpp">
+			<Filter>audio</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\audio\sid.cpp">
+			<Filter>audio</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\audio\timestamp.cpp">
+			<Filter>audio</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\audio\ym2149.cpp">
+			<Filter>audio</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\backends\audiocd\default\default-audiocd.cpp">
+			<Filter>backends\audiocd\default</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\backends\audiocd\win32\win32-audiocd.cpp">
+			<Filter>backends\audiocd\win32</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\backends\audiocd\audiocd-stream.cpp">
+			<Filter>backends\audiocd</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\backends\cloud\box\boxlistdirectorybyidrequest.cpp">
+			<Filter>backends\cloud\box</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\backends\cloud\box\boxstorage.cpp">
+			<Filter>backends\cloud\box</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\backends\cloud\box\boxtokenrefresher.cpp">
+			<Filter>backends\cloud\box</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\backends\cloud\box\boxuploadrequest.cpp">
+			<Filter>backends\cloud\box</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\backends\cloud\dropbox\dropboxcreatedirectoryrequest.cpp">
+			<Filter>backends\cloud\dropbox</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\backends\cloud\dropbox\dropboxinforequest.cpp">
+			<Filter>backends\cloud\dropbox</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\backends\cloud\dropbox\dropboxlistdirectoryrequest.cpp">
+			<Filter>backends\cloud\dropbox</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\backends\cloud\dropbox\dropboxstorage.cpp">
+			<Filter>backends\cloud\dropbox</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\backends\cloud\dropbox\dropboxtokenrefresher.cpp">
+			<Filter>backends\cloud\dropbox</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\backends\cloud\dropbox\dropboxuploadrequest.cpp">
+			<Filter>backends\cloud\dropbox</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\backends\cloud\googledrive\googledrivelistdirectorybyidrequest.cpp">
+			<Filter>backends\cloud\googledrive</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\backends\cloud\googledrive\googledrivestorage.cpp">
+			<Filter>backends\cloud\googledrive</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\backends\cloud\googledrive\googledrivetokenrefresher.cpp">
+			<Filter>backends\cloud\googledrive</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\backends\cloud\googledrive\googledriveuploadrequest.cpp">
+			<Filter>backends\cloud\googledrive</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\backends\cloud\id\idcreatedirectoryrequest.cpp">
+			<Filter>backends\cloud\id</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\backends\cloud\id\iddownloadrequest.cpp">
+			<Filter>backends\cloud\id</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\backends\cloud\id\idlistdirectoryrequest.cpp">
+			<Filter>backends\cloud\id</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\backends\cloud\id\idresolveidrequest.cpp">
+			<Filter>backends\cloud\id</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\backends\cloud\id\idstorage.cpp">
+			<Filter>backends\cloud\id</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\backends\cloud\id\idstreamfilerequest.cpp">
+			<Filter>backends\cloud\id</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\backends\cloud\onedrive\onedrivecreatedirectoryrequest.cpp">
+			<Filter>backends\cloud\onedrive</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\backends\cloud\onedrive\onedrivelistdirectoryrequest.cpp">
+			<Filter>backends\cloud\onedrive</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\backends\cloud\onedrive\onedrivestorage.cpp">
+			<Filter>backends\cloud\onedrive</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\backends\cloud\onedrive\onedrivetokenrefresher.cpp">
+			<Filter>backends\cloud\onedrive</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\backends\cloud\onedrive\onedriveuploadrequest.cpp">
+			<Filter>backends\cloud\onedrive</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\backends\cloud\basestorage.cpp">
+			<Filter>backends\cloud</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\backends\cloud\cloudicon.cpp">
+			<Filter>backends\cloud</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\backends\cloud\cloudmanager.cpp">
+			<Filter>backends\cloud</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\backends\cloud\downloadrequest.cpp">
+			<Filter>backends\cloud</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\backends\cloud\folderdownloadrequest.cpp">
+			<Filter>backends\cloud</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\backends\cloud\iso8601.cpp">
+			<Filter>backends\cloud</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\backends\cloud\savessyncrequest.cpp">
+			<Filter>backends\cloud</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\backends\cloud\storage.cpp">
+			<Filter>backends\cloud</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\backends\cloud\storagefile.cpp">
+			<Filter>backends\cloud</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\backends\dialogs\win32\win32-dialogs.cpp">
+			<Filter>backends\dialogs\win32</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\backends\events\default\default-events.cpp">
+			<Filter>backends\events\default</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\backends\events\sdl\sdl-common-events.cpp">
+			<Filter>backends\events\sdl</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\backends\events\sdl\sdl2-events.cpp">
+			<Filter>backends\events\sdl</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\backends\fs\windows\windows-fs-factory.cpp">
+			<Filter>backends\fs\windows</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\backends\fs\windows\windows-fs.cpp">
+			<Filter>backends\fs\windows</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\backends\fs\abstract-fs.cpp">
+			<Filter>backends\fs</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\backends\fs\stdiostream.cpp">
+			<Filter>backends\fs</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\backends\graphics\opengl\pipelines\libretro\parser.cpp">
+			<Filter>backends\graphics\opengl\pipelines\libretro</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\backends\graphics\opengl\pipelines\clut8.cpp">
+			<Filter>backends\graphics\opengl\pipelines</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\backends\graphics\opengl\pipelines\fixed.cpp">
+			<Filter>backends\graphics\opengl\pipelines</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\backends\graphics\opengl\pipelines\libretro.cpp">
+			<Filter>backends\graphics\opengl\pipelines</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\backends\graphics\opengl\pipelines\pipeline.cpp">
+			<Filter>backends\graphics\opengl\pipelines</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\backends\graphics\opengl\pipelines\shader.cpp">
+			<Filter>backends\graphics\opengl\pipelines</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\backends\graphics\opengl\framebuffer.cpp">
+			<Filter>backends\graphics\opengl</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\backends\graphics\opengl\opengl-graphics.cpp">
+			<Filter>backends\graphics\opengl</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\backends\graphics\opengl\renderer3d.cpp">
+			<Filter>backends\graphics\opengl</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\backends\graphics\opengl\shader.cpp">
+			<Filter>backends\graphics\opengl</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\backends\graphics\opengl\texture.cpp">
+			<Filter>backends\graphics\opengl</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\backends\graphics\openglsdl\openglsdl-graphics.cpp">
+			<Filter>backends\graphics\openglsdl</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\backends\graphics\sdl\sdl-graphics.cpp">
+			<Filter>backends\graphics\sdl</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\backends\graphics\surfacesdl\surfacesdl-graphics.cpp">
+			<Filter>backends\graphics\surfacesdl</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\backends\imgui\backends\imgui_impl_opengl3.cpp">
+			<Filter>backends\imgui\backends</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\backends\imgui\backends\imgui_impl_sdl2.cpp">
+			<Filter>backends\imgui\backends</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\backends\imgui\backends\imgui_impl_sdlrenderer2.cpp">
+			<Filter>backends\imgui\backends</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\backends\imgui\components\imgui_logger.cpp">
+			<Filter>backends\imgui\components</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\backends\imgui\misc\freetype\imgui_freetype.cpp">
+			<Filter>backends\imgui\misc\freetype</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\backends\imgui\imgui.cpp">
+			<Filter>backends\imgui</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\backends\imgui\imgui_demo.cpp">
+			<Filter>backends\imgui</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\backends\imgui\imgui_draw.cpp">
+			<Filter>backends\imgui</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\backends\imgui\imgui_fonts.cpp">
+			<Filter>backends\imgui</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\backends\imgui\imgui_tables.cpp">
+			<Filter>backends\imgui</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\backends\imgui\imgui_utils.cpp">
+			<Filter>backends\imgui</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\backends\imgui\imgui_widgets.cpp">
+			<Filter>backends\imgui</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\backends\keymapper\action.cpp">
+			<Filter>backends\keymapper</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\backends\keymapper\hardware-input.cpp">
+			<Filter>backends\keymapper</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\backends\keymapper\input-watcher.cpp">
+			<Filter>backends\keymapper</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\backends\keymapper\keymap.cpp">
+			<Filter>backends\keymapper</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\backends\keymapper\keymapper.cpp">
+			<Filter>backends\keymapper</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\backends\keymapper\remap-widget.cpp">
+			<Filter>backends\keymapper</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\backends\keymapper\standard-actions.cpp">
+			<Filter>backends\keymapper</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\backends\keymapper\virtual-mouse.cpp">
+			<Filter>backends\keymapper</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\backends\log\log.cpp">
+			<Filter>backends\log</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\backends\midi\alsa.cpp">
+			<Filter>backends\midi</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\backends\midi\dmedia.cpp">
+			<Filter>backends\midi</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\backends\midi\seq.cpp">
+			<Filter>backends\midi</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\backends\midi\sndio.cpp">
+			<Filter>backends\midi</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\backends\midi\stmidi.cpp">
+			<Filter>backends\midi</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\backends\midi\timidity.cpp">
+			<Filter>backends\midi</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\backends\midi\windows.cpp">
+			<Filter>backends\midi</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\backends\mixer\null\null-mixer.cpp">
+			<Filter>backends\mixer\null</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\backends\mixer\sdl\sdl-mixer.cpp">
+			<Filter>backends\mixer\sdl</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\backends\mutex\sdl\sdl-mutex.cpp">
+			<Filter>backends\mutex\sdl</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\backends\networking\basic\curl\cacert.cpp">
+			<Filter>backends\networking\basic\curl</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\backends\networking\basic\curl\socket.cpp">
+			<Filter>backends\networking\basic\curl</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\backends\networking\basic\curl\url.cpp">
+			<Filter>backends\networking\basic\curl</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\backends\networking\enet\source\callbacks.cpp">
+			<Filter>backends\networking\enet\source</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\backends\networking\enet\source\compress.cpp">
+			<Filter>backends\networking\enet\source</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\backends\networking\enet\source\host.cpp">
+			<Filter>backends\networking\enet\source</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\backends\networking\enet\source\list.cpp">
+			<Filter>backends\networking\enet\source</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\backends\networking\enet\source\packet.cpp">
+			<Filter>backends\networking\enet\source</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\backends\networking\enet\source\peer.cpp">
+			<Filter>backends\networking\enet\source</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\backends\networking\enet\source\protocol.cpp">
+			<Filter>backends\networking\enet\source</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\backends\networking\enet\source\win32.cpp">
+			<Filter>backends\networking\enet\source</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\backends\networking\enet\enet.cpp">
+			<Filter>backends\networking\enet</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\backends\networking\enet\host.cpp">
+			<Filter>backends\networking\enet</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\backends\networking\enet\socket.cpp">
+			<Filter>backends\networking\enet</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\backends\networking\http\curl\connectionmanager-curl.cpp">
+			<Filter>backends\networking\http\curl</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\backends\networking\http\curl\networkreadstream-curl.cpp">
+			<Filter>backends\networking\http\curl</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\backends\networking\http\connectionmanager.cpp">
+			<Filter>backends\networking\http</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\backends\networking\http\httpjsonrequest.cpp">
+			<Filter>backends\networking\http</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\backends\networking\http\httprequest.cpp">
+			<Filter>backends\networking\http</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\backends\networking\http\postrequest.cpp">
+			<Filter>backends\networking\http</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\backends\networking\http\request.cpp">
+			<Filter>backends\networking\http</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\backends\networking\http\session.cpp">
+			<Filter>backends\networking\http</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\backends\networking\http\sessionrequest.cpp">
+			<Filter>backends\networking\http</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\backends\networking\sdl_net\handlers\connectcloudhandler.cpp">
+			<Filter>backends\networking\sdl_net\handlers</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\backends\networking\sdl_net\handlers\createdirectoryhandler.cpp">
+			<Filter>backends\networking\sdl_net\handlers</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\backends\networking\sdl_net\handlers\downloadfilehandler.cpp">
+			<Filter>backends\networking\sdl_net\handlers</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\backends\networking\sdl_net\handlers\filesajaxpagehandler.cpp">
+			<Filter>backends\networking\sdl_net\handlers</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\backends\networking\sdl_net\handlers\filesbasehandler.cpp">
+			<Filter>backends\networking\sdl_net\handlers</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\backends\networking\sdl_net\handlers\filespagehandler.cpp">
+			<Filter>backends\networking\sdl_net\handlers</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\backends\networking\sdl_net\handlers\indexpagehandler.cpp">
+			<Filter>backends\networking\sdl_net\handlers</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\backends\networking\sdl_net\handlers\listajaxhandler.cpp">
+			<Filter>backends\networking\sdl_net\handlers</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\backends\networking\sdl_net\handlers\resourcehandler.cpp">
+			<Filter>backends\networking\sdl_net\handlers</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\backends\networking\sdl_net\handlers\uploadfilehandler.cpp">
+			<Filter>backends\networking\sdl_net\handlers</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\backends\networking\sdl_net\client.cpp">
+			<Filter>backends\networking\sdl_net</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\backends\networking\sdl_net\getclienthandler.cpp">
+			<Filter>backends\networking\sdl_net</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\backends\networking\sdl_net\handlerutils.cpp">
+			<Filter>backends\networking\sdl_net</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\backends\networking\sdl_net\localwebserver.cpp">
+			<Filter>backends\networking\sdl_net</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\backends\networking\sdl_net\reader.cpp">
+			<Filter>backends\networking\sdl_net</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\backends\networking\sdl_net\uploadfileclienthandler.cpp">
+			<Filter>backends\networking\sdl_net</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\backends\platform\sdl\win32\win32-main.cpp">
+			<Filter>backends\platform\sdl\win32</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\backends\platform\sdl\win32\win32-window.cpp">
+			<Filter>backends\platform\sdl\win32</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\backends\platform\sdl\win32\win32.cpp">
+			<Filter>backends\platform\sdl\win32</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\backends\platform\sdl\win32\win32_wrapper.cpp">
+			<Filter>backends\platform\sdl\win32</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\backends\platform\sdl\sdl-window.cpp">
+			<Filter>backends\platform\sdl</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\backends\platform\sdl\sdl.cpp">
+			<Filter>backends\platform\sdl</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\backends\plugins\firebee\firebee-provider.cpp">
+			<Filter>backends\plugins\firebee</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\backends\plugins\win32\win32-provider.cpp">
+			<Filter>backends\plugins\win32</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\backends\printing\win32\win32-printman.cpp">
+			<Filter>backends\printing\win32</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\backends\saves\default\default-saves.cpp">
+			<Filter>backends\saves\default</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\backends\saves\windows\windows-saves.cpp">
+			<Filter>backends\saves\windows</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\backends\saves\savefile.cpp">
+			<Filter>backends\saves</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\backends\taskbar\win32\win32-taskbar.cpp">
+			<Filter>backends\taskbar\win32</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\backends\text-to-speech\windows\windows-text-to-speech.cpp">
+			<Filter>backends\text-to-speech\windows</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\backends\timer\default\default-timer.cpp">
+			<Filter>backends\timer\default</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\backends\timer\sdl\sdl-timer.cpp">
+			<Filter>backends\timer\sdl</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\backends\updates\win32\win32-updates.cpp">
+			<Filter>backends\updates\win32</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\backends\base-backend.cpp">
+			<Filter>backends</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\backends\modular-backend.cpp">
+			<Filter>backends</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\base\commandLine.cpp">
+			<Filter>base</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\base\main.cpp">
+			<Filter>base</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\base\plugins.cpp">
+			<Filter>base</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\base\test_new_standards.cpp">
+			<Filter>base</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\base\version.cpp">
+			<Filter>base</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\common\compression\unp64\scanners\action_packer.cpp">
+			<Filter>common\compression\unp64\scanners</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\common\compression\unp64\scanners\action_replay.cpp">
+			<Filter>common\compression\unp64\scanners</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\common\compression\unp64\scanners\byte_boiler.cpp">
+			<Filter>common\compression\unp64\scanners</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\common\compression\unp64\scanners\caution.cpp">
+			<Filter>common\compression\unp64\scanners</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\common\compression\unp64\scanners\ccs.cpp">
+			<Filter>common\compression\unp64\scanners</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\common\compression\unp64\scanners\cruel.cpp">
+			<Filter>common\compression\unp64\scanners</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\common\compression\unp64\scanners\eca.cpp">
+			<Filter>common\compression\unp64\scanners</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\common\compression\unp64\scanners\exomizer.cpp">
+			<Filter>common\compression\unp64\scanners</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\common\compression\unp64\scanners\expert.cpp">
+			<Filter>common\compression\unp64\scanners</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\common\compression\unp64\scanners\master_compressor.cpp">
+			<Filter>common\compression\unp64\scanners</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\common\compression\unp64\scanners\megabyte.cpp">
+			<Filter>common\compression\unp64\scanners</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\common\compression\unp64\scanners\pu_crunch.cpp">
+			<Filter>common\compression\unp64\scanners</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\common\compression\unp64\scanners\scanners.cpp">
+			<Filter>common\compression\unp64\scanners</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\common\compression\unp64\scanners\section8.cpp">
+			<Filter>common\compression\unp64\scanners</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\common\compression\unp64\scanners\tbc_multicomp.cpp">
+			<Filter>common\compression\unp64\scanners</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\common\compression\unp64\scanners\tcs_crunch.cpp">
+			<Filter>common\compression\unp64\scanners</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\common\compression\unp64\scanners\xtc.cpp">
+			<Filter>common\compression\unp64\scanners</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\common\compression\unp64\6502_emu.cpp">
+			<Filter>common\compression\unp64</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\common\compression\unp64\exo_util.cpp">
+			<Filter>common\compression\unp64</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\common\compression\unp64\unp64.cpp">
+			<Filter>common\compression\unp64</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\common\compression\clickteam.cpp">
+			<Filter>common\compression</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\common\compression\dcl.cpp">
+			<Filter>common\compression</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\common\compression\gentee_installer.cpp">
+			<Filter>common\compression</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\common\compression\gzio.cpp">
+			<Filter>common\compression</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\common\compression\installshield_cab.cpp">
+			<Filter>common\compression</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\common\compression\installshieldv3_archive.cpp">
+			<Filter>common\compression</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\common\compression\packice.cpp">
+			<Filter>common\compression</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\common\compression\powerpacker.cpp">
+			<Filter>common\compression</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\common\compression\rnc_deco.cpp">
+			<Filter>common\compression</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\common\compression\stuffit.cpp">
+			<Filter>common\compression</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\common\compression\unarj.cpp">
+			<Filter>common\compression</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\common\compression\unzip.cpp">
+			<Filter>common\compression</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\common\compression\vise.cpp">
+			<Filter>common\compression</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\common\compression\zlib.cpp">
+			<Filter>common\compression</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\common\encodings\singlebyte.cpp">
+			<Filter>common\encodings</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\common\formats\cue.cpp">
+			<Filter>common\formats</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\common\formats\disk_image.cpp">
+			<Filter>common\formats</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\common\formats\formatinfo.cpp">
+			<Filter>common\formats</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\common\formats\iff_container.cpp">
+			<Filter>common\formats</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\common\formats\ini-file.cpp">
+			<Filter>common\formats</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\common\formats\json.cpp">
+			<Filter>common\formats</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\common\formats\markdown.cpp">
+			<Filter>common\formats</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\common\formats\po_parser.cpp">
+			<Filter>common\formats</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\common\formats\prodos.cpp">
+			<Filter>common\formats</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\common\formats\quicktime.cpp">
+			<Filter>common\formats</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\common\formats\spectrum_tape.cpp">
+			<Filter>common\formats</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\common\formats\winexe.cpp">
+			<Filter>common\formats</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\common\formats\winexe_ne.cpp">
+			<Filter>common\formats</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\common\formats\winexe_pe.cpp">
+			<Filter>common\formats</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\common\formats\xmlparser.cpp">
+			<Filter>common\formats</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\common\lua\double_serialization.cpp">
+			<Filter>common\lua</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\common\lua\lapi.cpp">
+			<Filter>common\lua</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\common\lua\lauxlib.cpp">
+			<Filter>common\lua</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\common\lua\lbaselib.cpp">
+			<Filter>common\lua</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\common\lua\lcode.cpp">
+			<Filter>common\lua</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\common\lua\ldblib.cpp">
+			<Filter>common\lua</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\common\lua\ldebug.cpp">
+			<Filter>common\lua</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\common\lua\ldo.cpp">
+			<Filter>common\lua</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\common\lua\lfunc.cpp">
+			<Filter>common\lua</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\common\lua\lgc.cpp">
+			<Filter>common\lua</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\common\lua\linit.cpp">
+			<Filter>common\lua</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\common\lua\liolib.cpp">
+			<Filter>common\lua</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\common\lua\llex.cpp">
+			<Filter>common\lua</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\common\lua\lmathlib.cpp">
+			<Filter>common\lua</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\common\lua\lmem.cpp">
+			<Filter>common\lua</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\common\lua\loadlib.cpp">
+			<Filter>common\lua</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\common\lua\lobject.cpp">
+			<Filter>common\lua</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\common\lua\lopcodes.cpp">
+			<Filter>common\lua</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\common\lua\loslib.cpp">
+			<Filter>common\lua</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\common\lua\lparser.cpp">
+			<Filter>common\lua</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\common\lua\lstate.cpp">
+			<Filter>common\lua</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\common\lua\lstring.cpp">
+			<Filter>common\lua</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\common\lua\lstrlib.cpp">
+			<Filter>common\lua</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\common\lua\ltable.cpp">
+			<Filter>common\lua</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\common\lua\ltablib.cpp">
+			<Filter>common\lua</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\common\lua\ltm.cpp">
+			<Filter>common\lua</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\common\lua\lua_persist.cpp">
+			<Filter>common\lua</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\common\lua\lua_persistence_util.cpp">
+			<Filter>common\lua</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\common\lua\lua_unpersist.cpp">
+			<Filter>common\lua</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\common\lua\lvm.cpp">
+			<Filter>common\lua</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\common\lua\lzio.cpp">
+			<Filter>common\lua</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\common\lua\scummvm_file.cpp">
+			<Filter>common\lua</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\common\std\std.cpp">
+			<Filter>common\std</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\common\archive.cpp">
+			<Filter>common</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\common\base64.cpp">
+			<Filter>common</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\common\btea.cpp">
+			<Filter>common</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\common\concatstream.cpp">
+			<Filter>common</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\common\config-manager.cpp">
+			<Filter>common</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\common\coroutines.cpp">
+			<Filter>common</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\common\dbcs-str.cpp">
+			<Filter>common</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\common\debug.cpp">
+			<Filter>common</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\common\engine_data.cpp">
+			<Filter>common</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\common\error.cpp">
+			<Filter>common</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\common\events.cpp">
+			<Filter>common</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\common\file.cpp">
+			<Filter>common</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\common\fs.cpp">
+			<Filter>common</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\common\gui_options.cpp">
+			<Filter>common</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\common\hashmap.cpp">
+			<Filter>common</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\common\language.cpp">
+			<Filter>common</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\common\localization.cpp">
+			<Filter>common</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\common\macresman.cpp">
+			<Filter>common</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\common\md5.cpp">
+			<Filter>common</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\common\memory.cpp">
+			<Filter>common</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\common\memorypool.cpp">
+			<Filter>common</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\common\mutex.cpp">
+			<Filter>common</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\common\osd_message_queue.cpp">
+			<Filter>common</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\common\path.cpp">
+			<Filter>common</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\common\platform.cpp">
+			<Filter>common</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\common\printman.cpp">
+			<Filter>common</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\common\punycode.cpp">
+			<Filter>common</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\common\random.cpp">
+			<Filter>common</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\common\rational.cpp">
+			<Filter>common</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\common\rendermode.cpp">
+			<Filter>common</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\common\rotationmode.cpp">
+			<Filter>common</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\common\str-base.cpp">
+			<Filter>common</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\common\str-enc.cpp">
+			<Filter>common</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\common\str.cpp">
+			<Filter>common</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\common\stream.cpp">
+			<Filter>common</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\common\streamdebug.cpp">
+			<Filter>common</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\common\system.cpp">
+			<Filter>common</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\common\text-to-speech.cpp">
+			<Filter>common</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\common\textconsole.cpp">
+			<Filter>common</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\common\tokenizer.cpp">
+			<Filter>common</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\common\translation.cpp">
+			<Filter>common</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\common\unicode-bidi.cpp">
+			<Filter>common</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\common\ustr.cpp">
+			<Filter>common</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\common\util.cpp">
+			<Filter>common</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\common\xpfloat.cpp">
+			<Filter>common</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\common\zip-set.cpp">
+			<Filter>common</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\engines\achievements.cpp">
+			<Filter>engines</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\engines\advancedDetector.cpp">
+			<Filter>engines</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\engines\dialogs.cpp">
+			<Filter>engines</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\engines\engine.cpp">
+			<Filter>engines</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\engines\game.cpp">
+			<Filter>engines</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\engines\metaengine.cpp">
+			<Filter>engines</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\engines\obsolete.cpp">
+			<Filter>engines</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\engines\savestate.cpp">
+			<Filter>engines</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\graphics\blit\blit-alpha.cpp">
+			<Filter>graphics\blit</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\graphics\blit\blit-fast.cpp">
+			<Filter>graphics\blit</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\graphics\blit\blit-generic.cpp">
+			<Filter>graphics\blit</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\graphics\blit\blit-scale.cpp">
+			<Filter>graphics\blit</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\graphics\blit\blit.cpp">
+			<Filter>graphics\blit</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\graphics\fonts\amigafont.cpp">
+			<Filter>graphics\fonts</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\graphics\fonts\bdf.cpp">
+			<Filter>graphics\fonts</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\graphics\fonts\bgifont.cpp">
+			<Filter>graphics\fonts</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\graphics\fonts\consolefont.cpp">
+			<Filter>graphics\fonts</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\graphics\fonts\dosfont.cpp">
+			<Filter>graphics\fonts</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\graphics\fonts\freetype.cpp">
+			<Filter>graphics\fonts</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\graphics\fonts\macfont.cpp">
+			<Filter>graphics\fonts</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\graphics\fonts\newfont.cpp">
+			<Filter>graphics\fonts</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\graphics\fonts\newfont_big.cpp">
+			<Filter>graphics\fonts</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\graphics\fonts\ttf.cpp">
+			<Filter>graphics\fonts</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\graphics\fonts\winfont.cpp">
+			<Filter>graphics\fonts</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\graphics\macgui\datafiles.cpp">
+			<Filter>graphics\macgui</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\graphics\macgui\macbutton.cpp">
+			<Filter>graphics\macgui</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\graphics\macgui\macdialog.cpp">
+			<Filter>graphics\macgui</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\graphics\macgui\macfontmanager.cpp">
+			<Filter>graphics\macgui</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\graphics\macgui\macmenu.cpp">
+			<Filter>graphics\macgui</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\graphics\macgui\macpopupmenu.cpp">
+			<Filter>graphics\macgui</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\graphics\macgui\mactext-canvas.cpp">
+			<Filter>graphics\macgui</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\graphics\macgui\mactext-md.cpp">
+			<Filter>graphics\macgui</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\graphics\macgui\mactext.cpp">
+			<Filter>graphics\macgui</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\graphics\macgui\mactextwindow.cpp">
+			<Filter>graphics\macgui</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\graphics\macgui\macwidget.cpp">
+			<Filter>graphics\macgui</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\graphics\macgui\macwindow.cpp">
+			<Filter>graphics\macgui</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\graphics\macgui\macwindowborder.cpp">
+			<Filter>graphics\macgui</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\graphics\macgui\macwindowmanager.cpp">
+			<Filter>graphics\macgui</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\graphics\mactoolbox\siphash\halfsip.cpp">
+			<Filter>graphics\mactoolbox\siphash</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\graphics\mactoolbox\toolbox.cpp">
+			<Filter>graphics\mactoolbox</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\graphics\mactoolbox\toolbox_fileman.cpp">
+			<Filter>graphics\mactoolbox</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\graphics\mactoolbox\toolbox_menu.cpp">
+			<Filter>graphics\mactoolbox</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\graphics\mactoolbox\toolbox_pict.cpp">
+			<Filter>graphics\mactoolbox</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\graphics\mactoolbox\toolbox_quickdraw.cpp">
+			<Filter>graphics\mactoolbox</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\graphics\mactoolbox\toolbox_resman.cpp">
+			<Filter>graphics\mactoolbox</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\graphics\mactoolbox\toolbox_sound.cpp">
+			<Filter>graphics\mactoolbox</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\graphics\mactoolbox\toolbox_text.cpp">
+			<Filter>graphics\mactoolbox</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\graphics\mactoolbox\utils.cpp">
+			<Filter>graphics\mactoolbox</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\graphics\mfc\gfx\blitter.cpp">
+			<Filter>graphics\mfc\gfx</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\graphics\mfc\gfx\cursor.cpp">
+			<Filter>graphics\mfc\gfx</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\graphics\mfc\gfx\dialog_template.cpp">
+			<Filter>graphics\mfc\gfx</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\graphics\mfc\gfx\fonts.cpp">
+			<Filter>graphics\mfc\gfx</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\graphics\mfc\gfx\palette_map.cpp">
+			<Filter>graphics\mfc\gfx</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\graphics\mfc\gfx\surface.cpp">
+			<Filter>graphics\mfc\gfx</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\graphics\mfc\gfx\text_render.cpp">
+			<Filter>graphics\mfc\gfx</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\graphics\mfc\libs\event_loop.cpp">
+			<Filter>graphics\mfc\libs</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\graphics\mfc\libs\events.cpp">
+			<Filter>graphics\mfc\libs</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\graphics\mfc\libs\resources.cpp">
+			<Filter>graphics\mfc\libs</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\graphics\mfc\libs\settings.cpp">
+			<Filter>graphics\mfc\libs</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\graphics\mfc\afx.cpp">
+			<Filter>graphics\mfc</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\graphics\mfc\bitmap.cpp">
+			<Filter>graphics\mfc</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\graphics\mfc\bitmap_button.cpp">
+			<Filter>graphics\mfc</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\graphics\mfc\brush.cpp">
+			<Filter>graphics\mfc</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\graphics\mfc\button.cpp">
+			<Filter>graphics\mfc</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\graphics\mfc\cmd_target.cpp">
+			<Filter>graphics\mfc</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\graphics\mfc\dc.cpp">
+			<Filter>graphics\mfc</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\graphics\mfc\dialog.cpp">
+			<Filter>graphics\mfc</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\graphics\mfc\doc_manager.cpp">
+			<Filter>graphics\mfc</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\graphics\mfc\doc_template.cpp">
+			<Filter>graphics\mfc</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\graphics\mfc\document.cpp">
+			<Filter>graphics\mfc</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\graphics\mfc\edit.cpp">
+			<Filter>graphics\mfc</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\graphics\mfc\file.cpp">
+			<Filter>graphics\mfc</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\graphics\mfc\font.cpp">
+			<Filter>graphics\mfc</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\graphics\mfc\frame_wnd.cpp">
+			<Filter>graphics\mfc</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\graphics\mfc\gdi_object.cpp">
+			<Filter>graphics\mfc</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\graphics\mfc\global_functions.cpp">
+			<Filter>graphics\mfc</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\graphics\mfc\ifstream.cpp">
+			<Filter>graphics\mfc</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\graphics\mfc\joystickapi.cpp">
+			<Filter>graphics\mfc</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\graphics\mfc\listbox.cpp">
+			<Filter>graphics\mfc</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\graphics\mfc\menu.cpp">
+			<Filter>graphics\mfc</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\graphics\mfc\object.cpp">
+			<Filter>graphics\mfc</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\graphics\mfc\paint_dc.cpp">
+			<Filter>graphics\mfc</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\graphics\mfc\palette.cpp">
+			<Filter>graphics\mfc</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\graphics\mfc\pen.cpp">
+			<Filter>graphics\mfc</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\graphics\mfc\rgn.cpp">
+			<Filter>graphics\mfc</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\graphics\mfc\scroll_view.cpp">
+			<Filter>graphics\mfc</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\graphics\mfc\scrollbar.cpp">
+			<Filter>graphics\mfc</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\graphics\mfc\single_doc_template.cpp">
+			<Filter>graphics\mfc</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\graphics\mfc\static.cpp">
+			<Filter>graphics\mfc</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\graphics\mfc\string.cpp">
+			<Filter>graphics\mfc</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\graphics\mfc\view.cpp">
+			<Filter>graphics\mfc</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\graphics\mfc\win_app.cpp">
+			<Filter>graphics\mfc</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\graphics\mfc\win_thread.cpp">
+			<Filter>graphics\mfc</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\graphics\mfc\wingdi.cpp">
+			<Filter>graphics\mfc</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\graphics\mfc\wnd.cpp">
+			<Filter>graphics\mfc</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\graphics\opengl\context.cpp">
+			<Filter>graphics\opengl</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\graphics\opengl\debug.cpp">
+			<Filter>graphics\opengl</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\graphics\opengl\shader.cpp">
+			<Filter>graphics\opengl</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\graphics\opengl\texture.cpp">
+			<Filter>graphics\opengl</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\graphics\scaler\aspect.cpp">
+			<Filter>graphics\scaler</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\graphics\scaler\dotmatrix.cpp">
+			<Filter>graphics\scaler</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\graphics\scaler\downscaler.cpp">
+			<Filter>graphics\scaler</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\graphics\scaler\edge.cpp">
+			<Filter>graphics\scaler</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\graphics\scaler\hq.cpp">
+			<Filter>graphics\scaler</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\graphics\scaler\normal.cpp">
+			<Filter>graphics\scaler</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\graphics\scaler\pm.cpp">
+			<Filter>graphics\scaler</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\graphics\scaler\sai.cpp">
+			<Filter>graphics\scaler</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\graphics\scaler\scale2x.cpp">
+			<Filter>graphics\scaler</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\graphics\scaler\scale3x.cpp">
+			<Filter>graphics\scaler</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\graphics\scaler\scalebit.cpp">
+			<Filter>graphics\scaler</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\graphics\scaler\thumbnail_intern.cpp">
+			<Filter>graphics\scaler</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\graphics\scaler\tv.cpp">
+			<Filter>graphics\scaler</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\graphics\tinygl\api.cpp">
+			<Filter>graphics\tinygl</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\graphics\tinygl\arrays.cpp">
+			<Filter>graphics\tinygl</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\graphics\tinygl\clear.cpp">
+			<Filter>graphics\tinygl</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\graphics\tinygl\clip.cpp">
+			<Filter>graphics\tinygl</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\graphics\tinygl\fog.cpp">
+			<Filter>graphics\tinygl</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\graphics\tinygl\get.cpp">
+			<Filter>graphics\tinygl</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\graphics\tinygl\init.cpp">
+			<Filter>graphics\tinygl</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\graphics\tinygl\light.cpp">
+			<Filter>graphics\tinygl</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\graphics\tinygl\list.cpp">
+			<Filter>graphics\tinygl</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\graphics\tinygl\matrix.cpp">
+			<Filter>graphics\tinygl</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\graphics\tinygl\memory.cpp">
+			<Filter>graphics\tinygl</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\graphics\tinygl\misc.cpp">
+			<Filter>graphics\tinygl</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\graphics\tinygl\pixelbuffer.cpp">
+			<Filter>graphics\tinygl</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\graphics\tinygl\select.cpp">
+			<Filter>graphics\tinygl</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\graphics\tinygl\specbuf.cpp">
+			<Filter>graphics\tinygl</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\graphics\tinygl\texelbuffer.cpp">
+			<Filter>graphics\tinygl</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\graphics\tinygl\texture.cpp">
+			<Filter>graphics\tinygl</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\graphics\tinygl\vertex.cpp">
+			<Filter>graphics\tinygl</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\graphics\tinygl\zblit.cpp">
+			<Filter>graphics\tinygl</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\graphics\tinygl\zbuffer.cpp">
+			<Filter>graphics\tinygl</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\graphics\tinygl\zdirtyrect.cpp">
+			<Filter>graphics\tinygl</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\graphics\tinygl\zline.cpp">
+			<Filter>graphics\tinygl</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\graphics\tinygl\zmath.cpp">
+			<Filter>graphics\tinygl</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\graphics\tinygl\ztriangle.cpp">
+			<Filter>graphics\tinygl</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\graphics\VectorRenderer.cpp">
+			<Filter>graphics</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\graphics\VectorRendererSpec.cpp">
+			<Filter>graphics</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\graphics\big5.cpp">
+			<Filter>graphics</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\graphics\color_quantizer.cpp">
+			<Filter>graphics</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\graphics\cursorman.cpp">
+			<Filter>graphics</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\graphics\dirtyrects.cpp">
+			<Filter>graphics</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\graphics\font.cpp">
+			<Filter>graphics</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\graphics\fontman.cpp">
+			<Filter>graphics</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\graphics\framelimiter.cpp">
+			<Filter>graphics</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\graphics\hotspot_renderer.cpp">
+			<Filter>graphics</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\graphics\image-archive.cpp">
+			<Filter>graphics</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\graphics\korfont.cpp">
+			<Filter>graphics</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\graphics\larryScale.cpp">
+			<Filter>graphics</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\graphics\maccursor.cpp">
+			<Filter>graphics</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\graphics\managed_surface.cpp">
+			<Filter>graphics</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\graphics\nine_patch.cpp">
+			<Filter>graphics</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\graphics\palette.cpp">
+			<Filter>graphics</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\graphics\pixelformat.cpp">
+			<Filter>graphics</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\graphics\pm5544.cpp">
+			<Filter>graphics</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\graphics\primitives.cpp">
+			<Filter>graphics</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\graphics\renderer.cpp">
+			<Filter>graphics</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\graphics\riscoscursor.cpp">
+			<Filter>graphics</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\graphics\scalerplugin.cpp">
+			<Filter>graphics</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\graphics\screen.cpp">
+			<Filter>graphics</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\graphics\sjis.cpp">
+			<Filter>graphics</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\graphics\surface.cpp">
+			<Filter>graphics</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\graphics\svg.cpp">
+			<Filter>graphics</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\graphics\thumbnail.cpp">
+			<Filter>graphics</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\graphics\transform_struct.cpp">
+			<Filter>graphics</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\graphics\transform_tools.cpp">
+			<Filter>graphics</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\graphics\wincursor.cpp">
+			<Filter>graphics</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\graphics\yuv_to_rgb.cpp">
+			<Filter>graphics</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\gui\animation\Animation.cpp">
+			<Filter>gui\animation</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\gui\animation\FluidScroll.cpp">
+			<Filter>gui\animation</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\gui\animation\RepeatAnimationWrapper.cpp">
+			<Filter>gui\animation</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\gui\animation\SequenceAnimationComposite.cpp">
+			<Filter>gui\animation</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\gui\widgets\editable.cpp">
+			<Filter>gui\widgets</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\gui\widgets\edittext.cpp">
+			<Filter>gui\widgets</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\gui\widgets\grid.cpp">
+			<Filter>gui\widgets</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\gui\widgets\groupedlist.cpp">
+			<Filter>gui\widgets</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\gui\widgets\list.cpp">
+			<Filter>gui\widgets</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\gui\widgets\popup.cpp">
+			<Filter>gui\widgets</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\gui\widgets\richtext.cpp">
+			<Filter>gui\widgets</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\gui\widgets\scrollbar.cpp">
+			<Filter>gui\widgets</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\gui\widgets\scrollcontainer.cpp">
+			<Filter>gui\widgets</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\gui\widgets\tab.cpp">
+			<Filter>gui\widgets</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\gui\EventRecorder.cpp">
+			<Filter>gui</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\gui\MetadataParser.cpp">
+			<Filter>gui</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\gui\ThemeEngine.cpp">
+			<Filter>gui</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\gui\ThemeEval.cpp">
+			<Filter>gui</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\gui\ThemeLayout.cpp">
+			<Filter>gui</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\gui\ThemeParser.cpp">
+			<Filter>gui</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\gui\Tooltip.cpp">
+			<Filter>gui</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\gui\about.cpp">
+			<Filter>gui</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\gui\browser.cpp">
+			<Filter>gui</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\gui\chooser.cpp">
+			<Filter>gui</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\gui\cloudconnectionwizard.cpp">
+			<Filter>gui</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\gui\console.cpp">
+			<Filter>gui</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\gui\debugger.cpp">
+			<Filter>gui</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\gui\dialog.cpp">
+			<Filter>gui</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\gui\downloaddialog.cpp">
+			<Filter>gui</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\gui\downloadpacksdialog.cpp">
+			<Filter>gui</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\gui\dump-all-dialogs.cpp">
+			<Filter>gui</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\gui\editgamedialog.cpp">
+			<Filter>gui</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\gui\error.cpp">
+			<Filter>gui</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\gui\filebrowser-dialog.cpp">
+			<Filter>gui</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\gui\fluidsynth-dialog.cpp">
+			<Filter>gui</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\gui\gui-manager.cpp">
+			<Filter>gui</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\gui\helpdialog.cpp">
+			<Filter>gui</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\gui\imagealbum-dialog.cpp">
+			<Filter>gui</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\gui\integrity-dialog.cpp">
+			<Filter>gui</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\gui\launcher.cpp">
+			<Filter>gui</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\gui\massadd.cpp">
+			<Filter>gui</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\gui\message.cpp">
+			<Filter>gui</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\gui\object.cpp">
+			<Filter>gui</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\gui\options.cpp">
+			<Filter>gui</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\gui\predictivedialog.cpp">
+			<Filter>gui</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\gui\printing-dialog.cpp">
+			<Filter>gui</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\gui\remotebrowser.cpp">
+			<Filter>gui</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\gui\saveload-dialog.cpp">
+			<Filter>gui</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\gui\saveload.cpp">
+			<Filter>gui</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\gui\shaderbrowser-dialog.cpp">
+			<Filter>gui</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\gui\textviewer.cpp">
+			<Filter>gui</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\gui\themebrowser.cpp">
+			<Filter>gui</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\gui\unknown-game-dialog.cpp">
+			<Filter>gui</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\gui\widget.cpp">
+			<Filter>gui</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\image\codecs\indeo\indeo.cpp">
+			<Filter>image\codecs\indeo</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\image\codecs\indeo\indeo_dsp.cpp">
+			<Filter>image\codecs\indeo</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\image\codecs\indeo\mem.cpp">
+			<Filter>image\codecs\indeo</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\image\codecs\indeo\vlc.cpp">
+			<Filter>image\codecs\indeo</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\image\codecs\bmp_raw.cpp">
+			<Filter>image\codecs</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\image\codecs\cinepak.cpp">
+			<Filter>image\codecs</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\image\codecs\codec.cpp">
+			<Filter>image\codecs</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\image\codecs\dither.cpp">
+			<Filter>image\codecs</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\image\codecs\hlz.cpp">
+			<Filter>image\codecs</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\image\codecs\hnm.cpp">
+			<Filter>image\codecs</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\image\codecs\indeo3.cpp">
+			<Filter>image\codecs</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\image\codecs\indeo4.cpp">
+			<Filter>image\codecs</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\image\codecs\indeo5.cpp">
+			<Filter>image\codecs</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\image\codecs\jyv1.cpp">
+			<Filter>image\codecs</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\image\codecs\mjpeg.cpp">
+			<Filter>image\codecs</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\image\codecs\mpeg.cpp">
+			<Filter>image\codecs</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\image\codecs\msrle.cpp">
+			<Filter>image\codecs</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\image\codecs\msrle4.cpp">
+			<Filter>image\codecs</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\image\codecs\msvideo1.cpp">
+			<Filter>image\codecs</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\image\codecs\qtrle.cpp">
+			<Filter>image\codecs</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\image\codecs\rpza.cpp">
+			<Filter>image\codecs</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\image\codecs\smc.cpp">
+			<Filter>image\codecs</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\image\codecs\svq1.cpp">
+			<Filter>image\codecs</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\image\codecs\truemotion1.cpp">
+			<Filter>image\codecs</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\image\codecs\xan.cpp">
+			<Filter>image\codecs</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\image\ani.cpp">
+			<Filter>image</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\image\bmp.cpp">
+			<Filter>image</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\image\cel_3do.cpp">
+			<Filter>image</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\image\cgbi.cpp">
+			<Filter>image</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\image\cicn.cpp">
+			<Filter>image</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\image\icocur.cpp">
+			<Filter>image</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\image\iff.cpp">
+			<Filter>image</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\image\jpeg.cpp">
+			<Filter>image</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\image\neo.cpp">
+			<Filter>image</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\image\pcx.cpp">
+			<Filter>image</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\image\pict.cpp">
+			<Filter>image</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\image\png.cpp">
+			<Filter>image</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\image\scr.cpp">
+			<Filter>image</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\image\tga.cpp">
+			<Filter>image</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\image\xbm.cpp">
+			<Filter>image</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\math\aabb.cpp">
+			<Filter>math</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\math\angle.cpp">
+			<Filter>math</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\math\cosinetables.cpp">
+			<Filter>math</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\math\dct.cpp">
+			<Filter>math</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\math\fft.cpp">
+			<Filter>math</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\math\frustum.cpp">
+			<Filter>math</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\math\glmath.cpp">
+			<Filter>math</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\math\line2d.cpp">
+			<Filter>math</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\math\line3d.cpp">
+			<Filter>math</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\math\matrix3.cpp">
+			<Filter>math</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\math\matrix4.cpp">
+			<Filter>math</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\math\mdct.cpp">
+			<Filter>math</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\math\plane.cpp">
+			<Filter>math</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\math\quat.cpp">
+			<Filter>math</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\math\ray.cpp">
+			<Filter>math</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\math\rdft.cpp">
+			<Filter>math</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\math\rect2d.cpp">
+			<Filter>math</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\math\sinetables.cpp">
+			<Filter>math</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\math\sinewindows.cpp">
+			<Filter>math</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\math\vector2d.cpp">
+			<Filter>math</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\math\vector3d.cpp">
+			<Filter>math</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\math\vector4d.cpp">
+			<Filter>math</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\video\3do_decoder.cpp">
+			<Filter>video</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\video\4xm_decoder.cpp">
+			<Filter>video</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\video\4xm_utils.cpp">
+			<Filter>video</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\video\avi_decoder.cpp">
+			<Filter>video</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\video\bink_decoder.cpp">
+			<Filter>video</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\video\coktel_decoder.cpp">
+			<Filter>video</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\video\dxa_decoder.cpp">
+			<Filter>video</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\video\flic_decoder.cpp">
+			<Filter>video</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\video\hnm_decoder.cpp">
+			<Filter>video</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\video\mpegps_decoder.cpp">
+			<Filter>video</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\video\mve_decoder.cpp">
+			<Filter>video</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\video\paco_decoder.cpp">
+			<Filter>video</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\video\psx_decoder.cpp">
+			<Filter>video</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\video\qt_decoder.cpp">
+			<Filter>video</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\video\qtvr_decoder.cpp">
+			<Filter>video</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\video\smk_decoder.cpp">
+			<Filter>video</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\video\subtitles.cpp">
+			<Filter>video</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\video\theora_decoder.cpp">
+			<Filter>video</Filter>
+		</ClCompile>
+		<ClCompile Include="..\..\video\video_decoder.cpp">
+			<Filter>video</Filter>
+		</ClCompile>
+	</ItemGroup>
+	<ItemGroup>
+		<ClInclude Include="..\..\audio\decoders\3do.h">
+			<Filter>audio\decoders</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\audio\decoders\aac.h">
+			<Filter>audio\decoders</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\audio\decoders\ac3.h">
+			<Filter>audio\decoders</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\audio\decoders\adpcm.h">
+			<Filter>audio\decoders</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\audio\decoders\adpcm_intern.h">
+			<Filter>audio\decoders</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\audio\decoders\aiff.h">
+			<Filter>audio\decoders</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\audio\decoders\apc.h">
+			<Filter>audio\decoders</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\audio\decoders\asf.h">
+			<Filter>audio\decoders</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\audio\decoders\codec.h">
+			<Filter>audio\decoders</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\audio\decoders\flac.h">
+			<Filter>audio\decoders</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\audio\decoders\g711.h">
+			<Filter>audio\decoders</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\audio\decoders\iff_sound.h">
+			<Filter>audio\decoders</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\audio\decoders\mac_snd.h">
+			<Filter>audio\decoders</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\audio\decoders\mac_snd_mace.h">
+			<Filter>audio\decoders</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\audio\decoders\mp3.h">
+			<Filter>audio\decoders</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\audio\decoders\mpc.h">
+			<Filter>audio\decoders</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\audio\decoders\qdm2.h">
+			<Filter>audio\decoders</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\audio\decoders\qdm2data.h">
+			<Filter>audio\decoders</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\audio\decoders\quicktime.h">
+			<Filter>audio\decoders</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\audio\decoders\quicktime_intern.h">
+			<Filter>audio\decoders</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\audio\decoders\raw.h">
+			<Filter>audio\decoders</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\audio\decoders\util.h">
+			<Filter>audio\decoders</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\audio\decoders\voc.h">
+			<Filter>audio\decoders</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\audio\decoders\vorbis.h">
+			<Filter>audio\decoders</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\audio\decoders\vorbis_intern.h">
+			<Filter>audio\decoders</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\audio\decoders\wave.h">
+			<Filter>audio\decoders</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\audio\decoders\wave_types.h">
+			<Filter>audio\decoders</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\audio\decoders\wma.h">
+			<Filter>audio\decoders</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\audio\decoders\wmadata.h">
+			<Filter>audio\decoders</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\audio\decoders\xa.h">
+			<Filter>audio\decoders</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\audio\decoders\xan_dpcm.h">
+			<Filter>audio\decoders</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\audio\effects\hmi\hmi_interface.h">
+			<Filter>audio\effects\hmi</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\audio\effects\hmi\hmi_types.h">
+			<Filter>audio\effects\hmi</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\audio\effects\hmi\hmifxfp.h">
+			<Filter>audio\effects\hmi</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\audio\effects\hmi\hmifxlib.h">
+			<Filter>audio\effects\hmi</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\audio\effects\hmi\interfaces\envelope.h">
+			<Filter>audio\effects\hmi\interfaces</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\audio\effects\hmi\interfaces\filter1.h">
+			<Filter>audio\effects\hmi\interfaces</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\audio\effects\hmi\interfaces\mono_delay.h">
+			<Filter>audio\effects\hmi\interfaces</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\audio\effects\hmi\interfaces\phasor.h">
+			<Filter>audio\effects\hmi\interfaces</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\audio\effects\hmi\interfaces\resonator.h">
+			<Filter>audio\effects\hmi\interfaces</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\audio\effects\hmi\interfaces\reverb1.h">
+			<Filter>audio\effects\hmi\interfaces</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\audio\effects\hmi\interfaces\reverb2.h">
+			<Filter>audio\effects\hmi\interfaces</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\audio\effects\hmi\interfaces\ring_modulator.h">
+			<Filter>audio\effects\hmi\interfaces</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\audio\effects\hmi\interfaces\stereo_delay.h">
+			<Filter>audio\effects\hmi\interfaces</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\audio\mac\halestorm.h">
+			<Filter>audio\mac</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\audio\mods\desktoptracker.h">
+			<Filter>audio\mods</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\audio\mods\infogrames.h">
+			<Filter>audio\mods</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\audio\mods\maxtrax.h">
+			<Filter>audio\mods</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\audio\mods\mod_xm_s3m.h">
+			<Filter>audio\mods</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\audio\mods\module.h">
+			<Filter>audio\mods</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\audio\mods\module_mod_xm_s3m.h">
+			<Filter>audio\mods</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\audio\mods\paula.h">
+			<Filter>audio\mods</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\audio\mods\protracker.h">
+			<Filter>audio\mods</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\audio\mods\rjp1.h">
+			<Filter>audio\mods</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\audio\mods\soundfx.h">
+			<Filter>audio\mods</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\audio\mods\tfmx.h">
+			<Filter>audio\mods</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\audio\mods\universaltracker.h">
+			<Filter>audio\mods</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\audio\rwopl3.h">
+			<Filter>audio</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\audio\softsynth\fmtowns_pc98\pc98_audio.h">
+			<Filter>audio\softsynth\fmtowns_pc98</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\audio\softsynth\fmtowns_pc98\pcm_common.h">
+			<Filter>audio\softsynth\fmtowns_pc98</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\audio\softsynth\fmtowns_pc98\sega_audio.h">
+			<Filter>audio\softsynth\fmtowns_pc98</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\audio\softsynth\fmtowns_pc98\towns_audio.h">
+			<Filter>audio\softsynth\fmtowns_pc98</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\audio\softsynth\fmtowns_pc98\towns_euphony.h">
+			<Filter>audio\softsynth\fmtowns_pc98</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\audio\softsynth\fmtowns_pc98\towns_pc98_driver.h">
+			<Filter>audio\softsynth\fmtowns_pc98</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\audio\softsynth\fmtowns_pc98\towns_pc98_fmsynth.h">
+			<Filter>audio\softsynth\fmtowns_pc98</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\audio\softsynth\mt32\c_interface\c_interface.h">
+			<Filter>audio\softsynth\mt32\c_interface</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\audio\softsynth\mt32\c_interface\c_types.h">
+			<Filter>audio\softsynth\mt32\c_interface</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\audio\softsynth\mt32\c_interface\cpp_interface.h">
+			<Filter>audio\softsynth\mt32\c_interface</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\audio\softsynth\mt32\sha1\sha1.h">
+			<Filter>audio\softsynth\mt32\sha1</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\audio\softsynth\mt32\srchelper\InternalResampler.h">
+			<Filter>audio\softsynth\mt32\srchelper</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\audio\softsynth\mt32\srchelper\SamplerateAdapter.h">
+			<Filter>audio\softsynth\mt32\srchelper</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\audio\softsynth\mt32\srchelper\SoxrAdapter.h">
+			<Filter>audio\softsynth\mt32\srchelper</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\audio\softsynth\mt32\Analog.h">
+			<Filter>audio\softsynth\mt32</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\audio\softsynth\mt32\BReverbModel.h">
+			<Filter>audio\softsynth\mt32</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\audio\softsynth\mt32\Display.h">
+			<Filter>audio\softsynth\mt32</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\audio\softsynth\mt32\Enumerations.h">
+			<Filter>audio\softsynth\mt32</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\audio\softsynth\mt32\File.h">
+			<Filter>audio\softsynth\mt32</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\audio\softsynth\mt32\FileStream.h">
+			<Filter>audio\softsynth\mt32</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\audio\softsynth\mt32\LA32FloatWaveGenerator.h">
+			<Filter>audio\softsynth\mt32</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\audio\softsynth\mt32\LA32Ramp.h">
+			<Filter>audio\softsynth\mt32</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\audio\softsynth\mt32\LA32WaveGenerator.h">
+			<Filter>audio\softsynth\mt32</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\audio\softsynth\mt32\MemoryRegion.h">
+			<Filter>audio\softsynth\mt32</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\audio\softsynth\mt32\MidiEventQueue.h">
+			<Filter>audio\softsynth\mt32</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\audio\softsynth\mt32\MidiStreamParser.h">
+			<Filter>audio\softsynth\mt32</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\audio\softsynth\mt32\Part.h">
+			<Filter>audio\softsynth\mt32</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\audio\softsynth\mt32\Partial.h">
+			<Filter>audio\softsynth\mt32</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\audio\softsynth\mt32\PartialManager.h">
+			<Filter>audio\softsynth\mt32</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\audio\softsynth\mt32\Poly.h">
+			<Filter>audio\softsynth\mt32</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\audio\softsynth\mt32\ROMInfo.h">
+			<Filter>audio\softsynth\mt32</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\audio\softsynth\mt32\SampleRateConverter.h">
+			<Filter>audio\softsynth\mt32</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\audio\softsynth\mt32\Structures.h">
+			<Filter>audio\softsynth\mt32</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\audio\softsynth\mt32\Synth.h">
+			<Filter>audio\softsynth\mt32</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\audio\softsynth\mt32\TVA.h">
+			<Filter>audio\softsynth\mt32</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\audio\softsynth\mt32\TVF.h">
+			<Filter>audio\softsynth\mt32</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\audio\softsynth\mt32\TVP.h">
+			<Filter>audio\softsynth\mt32</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\audio\softsynth\mt32\Tables.h">
+			<Filter>audio\softsynth\mt32</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\audio\softsynth\mt32\Types.h">
+			<Filter>audio\softsynth\mt32</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\audio\softsynth\mt32\VersionTagging.h">
+			<Filter>audio\softsynth\mt32</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\audio\softsynth\mt32\config.h">
+			<Filter>audio\softsynth\mt32</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\audio\softsynth\mt32\font_6x8.h">
+			<Filter>audio\softsynth\mt32</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\audio\softsynth\mt32\globals.h">
+			<Filter>audio\softsynth\mt32</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\audio\softsynth\mt32\internals.h">
+			<Filter>audio\softsynth\mt32</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\audio\softsynth\mt32\lcd_bg_data.h">
+			<Filter>audio\softsynth\mt32</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\audio\softsynth\mt32\mmath.h">
+			<Filter>audio\softsynth\mt32</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\audio\softsynth\mt32\mt32emu.h">
+			<Filter>audio\softsynth\mt32</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\audio\softsynth\opl\dbopl.h">
+			<Filter>audio\softsynth\opl</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\audio\softsynth\opl\dosbox.h">
+			<Filter>audio\softsynth\opl</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\audio\softsynth\opl\mame.h">
+			<Filter>audio\softsynth\opl</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\audio\softsynth\opl\nuked.h">
+			<Filter>audio\softsynth\opl</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\audio\softsynth\opl\nuked_wf_rom.h">
+			<Filter>audio\softsynth\opl</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\audio\softsynth\ay8912.h">
+			<Filter>audio\softsynth</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\audio\softsynth\cms.h">
+			<Filter>audio\softsynth</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\audio\softsynth\emumidi.h">
+			<Filter>audio\softsynth</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\audio\softsynth\pcspk.h">
+			<Filter>audio\softsynth</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\audio\softsynth\sid.h">
+			<Filter>audio\softsynth</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\audio\softsynth\ym2149.h">
+			<Filter>audio\softsynth</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\audio\soundfont\vab\psxspu.h">
+			<Filter>audio\soundfont\vab</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\audio\soundfont\vab\vab.h">
+			<Filter>audio\soundfont\vab</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\audio\soundfont\common.h">
+			<Filter>audio\soundfont</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\audio\soundfont\rawfile.h">
+			<Filter>audio\soundfont</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\audio\soundfont\rifffile.h">
+			<Filter>audio\soundfont</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\audio\soundfont\sf2file.h">
+			<Filter>audio\soundfont</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\audio\soundfont\synthfile.h">
+			<Filter>audio\soundfont</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\audio\soundfont\vgmcoll.h">
+			<Filter>audio\soundfont</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\audio\soundfont\vgminstrset.h">
+			<Filter>audio\soundfont</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\audio\soundfont\vgmitem.h">
+			<Filter>audio\soundfont</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\audio\soundfont\vgmsamp.h">
+			<Filter>audio\soundfont</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\audio\adlib_ctmidi.h">
+			<Filter>audio</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\audio\adlib_hmisos.h">
+			<Filter>audio</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\audio\adlib_ms.h">
+			<Filter>audio</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\audio\atari_ym2149.h">
+			<Filter>audio</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\audio\audiostream.h">
+			<Filter>audio</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\audio\casio.h">
+			<Filter>audio</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\audio\chip.h">
+			<Filter>audio</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\audio\cms.h">
+			<Filter>audio</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\audio\fmopl.h">
+			<Filter>audio</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\audio\mididrv.h">
+			<Filter>audio</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\audio\mididrv_ms.h">
+			<Filter>audio</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\audio\midiparser.h">
+			<Filter>audio</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\audio\midiparser_hmp.h">
+			<Filter>audio</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\audio\midiparser_qt.h">
+			<Filter>audio</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\audio\midiparser_smf.h">
+			<Filter>audio</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\audio\midiplayer.h">
+			<Filter>audio</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\audio\miles.h">
+			<Filter>audio</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\audio\mixer.h">
+			<Filter>audio</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\audio\mixer_intern.h">
+			<Filter>audio</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\audio\mpu401.h">
+			<Filter>audio</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\audio\mt32gm.h">
+			<Filter>audio</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\audio\musicplugin.h">
+			<Filter>audio</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\audio\nfmopl.h">
+			<Filter>audio</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\audio\null.h">
+			<Filter>audio</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\audio\rate.h">
+			<Filter>audio</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\audio\sid.h">
+			<Filter>audio</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\audio\sine.h">
+			<Filter>audio</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\audio\timestamp.h">
+			<Filter>audio</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\audio\ym2149.h">
+			<Filter>audio</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\backends\audiocd\default\default-audiocd.h">
+			<Filter>backends\audiocd\default</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\backends\audiocd\win32\win32-audiocd.h">
+			<Filter>backends\audiocd\win32</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\backends\audiocd\audiocd-stream.h">
+			<Filter>backends\audiocd</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\backends\audiocd\audiocd.h">
+			<Filter>backends\audiocd</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\backends\cloud\box\boxlistdirectorybyidrequest.h">
+			<Filter>backends\cloud\box</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\backends\cloud\box\boxstorage.h">
+			<Filter>backends\cloud\box</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\backends\cloud\box\boxtokenrefresher.h">
+			<Filter>backends\cloud\box</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\backends\cloud\box\boxuploadrequest.h">
+			<Filter>backends\cloud\box</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\backends\cloud\dropbox\dropboxcreatedirectoryrequest.h">
+			<Filter>backends\cloud\dropbox</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\backends\cloud\dropbox\dropboxinforequest.h">
+			<Filter>backends\cloud\dropbox</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\backends\cloud\dropbox\dropboxlistdirectoryrequest.h">
+			<Filter>backends\cloud\dropbox</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\backends\cloud\dropbox\dropboxstorage.h">
+			<Filter>backends\cloud\dropbox</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\backends\cloud\dropbox\dropboxtokenrefresher.h">
+			<Filter>backends\cloud\dropbox</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\backends\cloud\dropbox\dropboxuploadrequest.h">
+			<Filter>backends\cloud\dropbox</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\backends\cloud\googledrive\googledrivelistdirectorybyidrequest.h">
+			<Filter>backends\cloud\googledrive</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\backends\cloud\googledrive\googledrivestorage.h">
+			<Filter>backends\cloud\googledrive</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\backends\cloud\googledrive\googledrivetokenrefresher.h">
+			<Filter>backends\cloud\googledrive</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\backends\cloud\googledrive\googledriveuploadrequest.h">
+			<Filter>backends\cloud\googledrive</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\backends\cloud\id\idcreatedirectoryrequest.h">
+			<Filter>backends\cloud\id</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\backends\cloud\id\iddownloadrequest.h">
+			<Filter>backends\cloud\id</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\backends\cloud\id\idlistdirectoryrequest.h">
+			<Filter>backends\cloud\id</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\backends\cloud\id\idresolveidrequest.h">
+			<Filter>backends\cloud\id</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\backends\cloud\id\idstorage.h">
+			<Filter>backends\cloud\id</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\backends\cloud\id\idstreamfilerequest.h">
+			<Filter>backends\cloud\id</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\backends\cloud\onedrive\onedrivecreatedirectoryrequest.h">
+			<Filter>backends\cloud\onedrive</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\backends\cloud\onedrive\onedrivelistdirectoryrequest.h">
+			<Filter>backends\cloud\onedrive</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\backends\cloud\onedrive\onedrivestorage.h">
+			<Filter>backends\cloud\onedrive</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\backends\cloud\onedrive\onedrivetokenrefresher.h">
+			<Filter>backends\cloud\onedrive</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\backends\cloud\onedrive\onedriveuploadrequest.h">
+			<Filter>backends\cloud\onedrive</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\backends\cloud\basestorage.h">
+			<Filter>backends\cloud</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\backends\cloud\cloudicon.h">
+			<Filter>backends\cloud</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\backends\cloud\cloudicon_data.h">
+			<Filter>backends\cloud</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\backends\cloud\cloudicon_disabled_data.h">
+			<Filter>backends\cloud</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\backends\cloud\cloudmanager.h">
+			<Filter>backends\cloud</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\backends\cloud\downloadrequest.h">
+			<Filter>backends\cloud</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\backends\cloud\folderdownloadrequest.h">
+			<Filter>backends\cloud</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\backends\cloud\iso8601.h">
+			<Filter>backends\cloud</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\backends\cloud\savessyncrequest.h">
+			<Filter>backends\cloud</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\backends\cloud\storage.h">
+			<Filter>backends\cloud</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\backends\cloud\storagefile.h">
+			<Filter>backends\cloud</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\backends\cloud\storageinfo.h">
+			<Filter>backends\cloud</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\backends\dialogs\win32\mingw-compat.h">
+			<Filter>backends\dialogs\win32</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\backends\dialogs\win32\win32-dialogs.h">
+			<Filter>backends\dialogs\win32</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\backends\events\default\default-events.h">
+			<Filter>backends\events\default</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\backends\events\sdl\sdl-events.h">
+			<Filter>backends\events\sdl</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\backends\fs\windows\windows-fs-factory.h">
+			<Filter>backends\fs\windows</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\backends\fs\windows\windows-fs.h">
+			<Filter>backends\fs\windows</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\backends\fs\abstract-fs.h">
+			<Filter>backends\fs</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\backends\fs\fs-factory.h">
+			<Filter>backends\fs</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\backends\fs\stdiostream.h">
+			<Filter>backends\fs</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\backends\graphics\opengl\opengl-graphics.h">
+			<Filter>backends\graphics\opengl</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\backends\graphics\opengl\pipelines\libretro\parser.h">
+			<Filter>backends\graphics\opengl\pipelines\libretro</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\backends\graphics\opengl\pipelines\libretro\types.h">
+			<Filter>backends\graphics\opengl\pipelines\libretro</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\backends\graphics\opengl\pipelines\clut8.h">
+			<Filter>backends\graphics\opengl\pipelines</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\backends\graphics\opengl\pipelines\fixed.h">
+			<Filter>backends\graphics\opengl\pipelines</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\backends\graphics\opengl\pipelines\libretro.h">
+			<Filter>backends\graphics\opengl\pipelines</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\backends\graphics\opengl\pipelines\pipeline.h">
+			<Filter>backends\graphics\opengl\pipelines</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\backends\graphics\opengl\pipelines\shader.h">
+			<Filter>backends\graphics\opengl\pipelines</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\backends\graphics\opengl\framebuffer.h">
+			<Filter>backends\graphics\opengl</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\backends\graphics\opengl\renderer3d.h">
+			<Filter>backends\graphics\opengl</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\backends\graphics\opengl\shader.h">
+			<Filter>backends\graphics\opengl</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\backends\graphics\opengl\texture.h">
+			<Filter>backends\graphics\opengl</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\backends\graphics\openglsdl\openglsdl-graphics.h">
+			<Filter>backends\graphics\openglsdl</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\backends\graphics\sdl\sdl-graphics.h">
+			<Filter>backends\graphics\sdl</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\backends\graphics\surfacesdl\surfacesdl-graphics.h">
+			<Filter>backends\graphics\surfacesdl</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\backends\graphics\default-palette.h">
+			<Filter>backends\graphics</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\backends\graphics\graphics.h">
+			<Filter>backends\graphics</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\backends\graphics\windowed.h">
+			<Filter>backends\graphics</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\backends\imgui\backends\imgui_impl_opengl3.h">
+			<Filter>backends\imgui\backends</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\backends\imgui\backends\imgui_impl_opengl3_loader.h">
+			<Filter>backends\imgui\backends</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\backends\imgui\backends\imgui_impl_sdl2.h">
+			<Filter>backends\imgui\backends</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\backends\imgui\backends\imgui_impl_sdl3.h">
+			<Filter>backends\imgui\backends</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\backends\imgui\backends\imgui_impl_sdlrenderer2.h">
+			<Filter>backends\imgui\backends</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\backends\imgui\backends\imgui_impl_sdlrenderer3.h">
+			<Filter>backends\imgui\backends</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\backends\imgui\components\imgui_logger.h">
+			<Filter>backends\imgui\components</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\backends\imgui\components\imgui_memory_editor.h">
+			<Filter>backends\imgui\components</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\backends\imgui\misc\freetype\imgui_freetype.h">
+			<Filter>backends\imgui\misc\freetype</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\backends\imgui\IconsMaterialSymbols.h">
+			<Filter>backends\imgui</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\backends\imgui\imconfig.h">
+			<Filter>backends\imgui</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\backends\imgui\imgui.h">
+			<Filter>backends\imgui</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\backends\imgui\imgui_fonts.h">
+			<Filter>backends\imgui</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\backends\imgui\imgui_internal.h">
+			<Filter>backends\imgui</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\backends\imgui\imgui_utils.h">
+			<Filter>backends\imgui</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\backends\imgui\imstb_rectpack.h">
+			<Filter>backends\imgui</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\backends\imgui\imstb_textedit.h">
+			<Filter>backends\imgui</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\backends\imgui\imstb_truetype.h">
+			<Filter>backends\imgui</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\backends\keymapper\action.h">
+			<Filter>backends\keymapper</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\backends\keymapper\hardware-input.h">
+			<Filter>backends\keymapper</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\backends\keymapper\input-watcher.h">
+			<Filter>backends\keymapper</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\backends\keymapper\keymap.h">
+			<Filter>backends\keymapper</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\backends\keymapper\keymapper-defaults.h">
+			<Filter>backends\keymapper</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\backends\keymapper\keymapper.h">
+			<Filter>backends\keymapper</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\backends\keymapper\remap-widget.h">
+			<Filter>backends\keymapper</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\backends\keymapper\standard-actions.h">
+			<Filter>backends\keymapper</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\backends\keymapper\virtual-mouse.h">
+			<Filter>backends\keymapper</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\backends\log\log.h">
+			<Filter>backends\log</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\backends\mixer\null\null-mixer.h">
+			<Filter>backends\mixer\null</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\backends\mixer\sdl\sdl-mixer.h">
+			<Filter>backends\mixer\sdl</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\backends\mixer\mixer.h">
+			<Filter>backends\mixer</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\backends\mutex\sdl\sdl-mutex.h">
+			<Filter>backends\mutex\sdl</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\backends\networking\basic\curl\cacert.h">
+			<Filter>backends\networking\basic\curl</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\backends\networking\basic\curl\socket.h">
+			<Filter>backends\networking\basic\curl</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\backends\networking\basic\curl\url.h">
+			<Filter>backends\networking\basic\curl</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\backends\networking\basic\socket.h">
+			<Filter>backends\networking\basic</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\backends\networking\basic\url.h">
+			<Filter>backends\networking\basic</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\backends\networking\enet\source\callbacks.h">
+			<Filter>backends\networking\enet\source</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\backends\networking\enet\source\enet.h">
+			<Filter>backends\networking\enet\source</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\backends\networking\enet\source\list.h">
+			<Filter>backends\networking\enet\source</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\backends\networking\enet\source\protocol.h">
+			<Filter>backends\networking\enet\source</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\backends\networking\enet\source\time.h">
+			<Filter>backends\networking\enet\source</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\backends\networking\enet\source\types.h">
+			<Filter>backends\networking\enet\source</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\backends\networking\enet\source\unix.h">
+			<Filter>backends\networking\enet\source</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\backends\networking\enet\source\utility.h">
+			<Filter>backends\networking\enet\source</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\backends\networking\enet\source\win32.h">
+			<Filter>backends\networking\enet\source</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\backends\networking\enet\enet.h">
+			<Filter>backends\networking\enet</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\backends\networking\enet\host.h">
+			<Filter>backends\networking\enet</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\backends\networking\enet\socket.h">
+			<Filter>backends\networking\enet</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\backends\networking\http\curl\connectionmanager-curl.h">
+			<Filter>backends\networking\http\curl</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\backends\networking\http\curl\networkreadstream-curl.h">
+			<Filter>backends\networking\http\curl</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\backends\networking\http\connectionmanager.h">
+			<Filter>backends\networking\http</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\backends\networking\http\httpjsonrequest.h">
+			<Filter>backends\networking\http</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\backends\networking\http\httprequest.h">
+			<Filter>backends\networking\http</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\backends\networking\http\networkreadstream.h">
+			<Filter>backends\networking\http</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\backends\networking\http\postrequest.h">
+			<Filter>backends\networking\http</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\backends\networking\http\request.h">
+			<Filter>backends\networking\http</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\backends\networking\http\session.h">
+			<Filter>backends\networking\http</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\backends\networking\http\sessionrequest.h">
+			<Filter>backends\networking\http</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\backends\networking\sdl_net\handlers\basehandler.h">
+			<Filter>backends\networking\sdl_net\handlers</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\backends\networking\sdl_net\handlers\connectcloudhandler.h">
+			<Filter>backends\networking\sdl_net\handlers</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\backends\networking\sdl_net\handlers\createdirectoryhandler.h">
+			<Filter>backends\networking\sdl_net\handlers</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\backends\networking\sdl_net\handlers\downloadfilehandler.h">
+			<Filter>backends\networking\sdl_net\handlers</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\backends\networking\sdl_net\handlers\filesajaxpagehandler.h">
+			<Filter>backends\networking\sdl_net\handlers</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\backends\networking\sdl_net\handlers\filesbasehandler.h">
+			<Filter>backends\networking\sdl_net\handlers</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\backends\networking\sdl_net\handlers\filespagehandler.h">
+			<Filter>backends\networking\sdl_net\handlers</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\backends\networking\sdl_net\handlers\indexpagehandler.h">
+			<Filter>backends\networking\sdl_net\handlers</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\backends\networking\sdl_net\handlers\listajaxhandler.h">
+			<Filter>backends\networking\sdl_net\handlers</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\backends\networking\sdl_net\handlers\resourcehandler.h">
+			<Filter>backends\networking\sdl_net\handlers</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\backends\networking\sdl_net\handlers\uploadfilehandler.h">
+			<Filter>backends\networking\sdl_net\handlers</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\backends\networking\sdl_net\client.h">
+			<Filter>backends\networking\sdl_net</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\backends\networking\sdl_net\getclienthandler.h">
+			<Filter>backends\networking\sdl_net</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\backends\networking\sdl_net\handlerutils.h">
+			<Filter>backends\networking\sdl_net</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\backends\networking\sdl_net\localwebserver.h">
+			<Filter>backends\networking\sdl_net</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\backends\networking\sdl_net\reader.h">
+			<Filter>backends\networking\sdl_net</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\backends\networking\sdl_net\uploadfileclienthandler.h">
+			<Filter>backends\networking\sdl_net</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\backends\platform\sdl\win32\win32-window.h">
+			<Filter>backends\platform\sdl\win32</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\backends\platform\sdl\win32\win32.h">
+			<Filter>backends\platform\sdl\win32</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\backends\platform\sdl\win32\win32_wrapper.h">
+			<Filter>backends\platform\sdl\win32</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\backends\platform\sdl\sdl-sys.h">
+			<Filter>backends\platform\sdl</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\backends\platform\sdl\sdl-window.h">
+			<Filter>backends\platform\sdl</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\backends\platform\sdl\sdl.h">
+			<Filter>backends\platform\sdl</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\backends\plugins\firebee\firebee-provider.h">
+			<Filter>backends\plugins\firebee</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\backends\plugins\win32\win32-provider.h">
+			<Filter>backends\plugins\win32</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\backends\plugins\dynamic-plugin.h">
+			<Filter>backends\plugins</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\backends\printing\win32\win32-printman.h">
+			<Filter>backends\printing\win32</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\backends\saves\default\default-saves.h">
+			<Filter>backends\saves\default</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\backends\saves\windows\windows-saves.h">
+			<Filter>backends\saves\windows</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\backends\taskbar\win32\mingw-compat.h">
+			<Filter>backends\taskbar\win32</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\backends\taskbar\win32\win32-taskbar.h">
+			<Filter>backends\taskbar\win32</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\backends\text-to-speech\windows\windows-text-to-speech.h">
+			<Filter>backends\text-to-speech\windows</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\backends\timer\default\default-timer.h">
+			<Filter>backends\timer\default</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\backends\timer\sdl\sdl-timer.h">
+			<Filter>backends\timer\sdl</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\backends\updates\win32\win32-updates.h">
+			<Filter>backends\updates\win32</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\backends\base-backend.h">
+			<Filter>backends</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\backends\modular-backend.h">
+			<Filter>backends</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\base\commandLine.h">
+			<Filter>base</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\base\internal_plugins.h">
+			<Filter>base</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\base\internal_version.h">
+			<Filter>base</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\base\main.h">
+			<Filter>base</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\base\plugins.h">
+			<Filter>base</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\base\version.h">
+			<Filter>base</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\common\compression\unp64\6502_emu.h">
+			<Filter>common\compression\unp64</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\common\compression\unp64\exo_util.h">
+			<Filter>common\compression\unp64</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\common\compression\unp64\unp64.h">
+			<Filter>common\compression\unp64</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\common\compression\clickteam.h">
+			<Filter>common\compression</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\common\compression\dcl.h">
+			<Filter>common\compression</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\common\compression\deflate.h">
+			<Filter>common\compression</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\common\compression\gentee_installer.h">
+			<Filter>common\compression</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\common\compression\huffman.h">
+			<Filter>common\compression</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\common\compression\installshield_cab.h">
+			<Filter>common\compression</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\common\compression\installshieldv3_archive.h">
+			<Filter>common\compression</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\common\compression\packice.h">
+			<Filter>common\compression</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\common\compression\powerpacker.h">
+			<Filter>common\compression</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\common\compression\rnc_deco.h">
+			<Filter>common\compression</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\common\compression\stuffit.h">
+			<Filter>common\compression</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\common\compression\unarj.h">
+			<Filter>common\compression</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\common\compression\unp64.h">
+			<Filter>common\compression</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\common\compression\unzip.h">
+			<Filter>common\compression</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\common\compression\vise.h">
+			<Filter>common\compression</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\common\formats\cue.h">
+			<Filter>common\formats</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\common\formats\disk_image.h">
+			<Filter>common\formats</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\common\formats\formatinfo.h">
+			<Filter>common\formats</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\common\formats\iff_container.h">
+			<Filter>common\formats</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\common\formats\ini-file.h">
+			<Filter>common\formats</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\common\formats\json.h">
+			<Filter>common\formats</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\common\formats\markdown.h">
+			<Filter>common\formats</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\common\formats\po_parser.h">
+			<Filter>common\formats</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\common\formats\prodos.h">
+			<Filter>common\formats</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\common\formats\quicktime.h">
+			<Filter>common\formats</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\common\formats\spectrum_tape.h">
+			<Filter>common\formats</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\common\formats\winexe.h">
+			<Filter>common\formats</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\common\formats\winexe_ne.h">
+			<Filter>common\formats</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\common\formats\winexe_pe.h">
+			<Filter>common\formats</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\common\formats\xmlparser.h">
+			<Filter>common\formats</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\common\lua\double_serialization.h">
+			<Filter>common\lua</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\common\lua\lapi.h">
+			<Filter>common\lua</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\common\lua\lauxlib.h">
+			<Filter>common\lua</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\common\lua\lcode.h">
+			<Filter>common\lua</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\common\lua\ldebug.h">
+			<Filter>common\lua</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\common\lua\ldo.h">
+			<Filter>common\lua</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\common\lua\lfunc.h">
+			<Filter>common\lua</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\common\lua\lgc.h">
+			<Filter>common\lua</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\common\lua\llex.h">
+			<Filter>common\lua</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\common\lua\llimits.h">
+			<Filter>common\lua</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\common\lua\lmem.h">
+			<Filter>common\lua</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\common\lua\lobject.h">
+			<Filter>common\lua</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\common\lua\lopcodes.h">
+			<Filter>common\lua</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\common\lua\lparser.h">
+			<Filter>common\lua</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\common\lua\lstate.h">
+			<Filter>common\lua</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\common\lua\lstring.h">
+			<Filter>common\lua</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\common\lua\ltable.h">
+			<Filter>common\lua</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\common\lua\ltm.h">
+			<Filter>common\lua</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\common\lua\lua.h">
+			<Filter>common\lua</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\common\lua\lua_persistence.h">
+			<Filter>common\lua</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\common\lua\lua_persistence_util.h">
+			<Filter>common\lua</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\common\lua\luaconf.h">
+			<Filter>common\lua</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\common\lua\lualib.h">
+			<Filter>common\lua</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\common\lua\lvm.h">
+			<Filter>common\lua</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\common\lua\lzio.h">
+			<Filter>common\lua</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\common\lua\scummvm_file.h">
+			<Filter>common\lua</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\common\std\algorithm.h">
+			<Filter>common\std</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\common\std\array.h">
+			<Filter>common\std</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\common\std\chrono.h">
+			<Filter>common\std</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\common\std\functional.h">
+			<Filter>common\std</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\common\std\initializer_list.h">
+			<Filter>common\std</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\common\std\limits.h">
+			<Filter>common\std</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\common\std\list.h">
+			<Filter>common\std</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\common\std\map.h">
+			<Filter>common\std</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\common\std\memory.h">
+			<Filter>common\std</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\common\std\mutex.h">
+			<Filter>common\std</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\common\std\queue.h">
+			<Filter>common\std</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\common\std\regex.h">
+			<Filter>common\std</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\common\std\set.h">
+			<Filter>common\std</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\common\std\stack.h">
+			<Filter>common\std</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\common\std\thread.h">
+			<Filter>common\std</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\common\std\type_traits.h">
+			<Filter>common\std</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\common\std\unordered_set.h">
+			<Filter>common\std</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\common\std\utility.h">
+			<Filter>common\std</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\common\std\vector.h">
+			<Filter>common\std</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\common\std\xtr1common.h">
+			<Filter>common\std</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\common\std\xutility.h">
+			<Filter>common\std</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\common\algorithm.h">
+			<Filter>common</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\common\archive.h">
+			<Filter>common</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\common\array.h">
+			<Filter>common</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\common\base64.h">
+			<Filter>common</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\common\bitarray.h">
+			<Filter>common</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\common\bitstream.h">
+			<Filter>common</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\common\btea.h">
+			<Filter>common</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\common\bufferedstream.h">
+			<Filter>common</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\common\callback.h">
+			<Filter>common</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\common\concatstream.h">
+			<Filter>common</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\common\config-manager.h">
+			<Filter>common</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\common\coroutines.h">
+			<Filter>common</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\common\crc.h">
+			<Filter>common</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\common\crc_slow.h">
+			<Filter>common</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\common\data-io.h">
+			<Filter>common</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\common\dbcs-str.h">
+			<Filter>common</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\common\debug-channels.h">
+			<Filter>common</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\common\debug.h">
+			<Filter>common</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\common\dialogs.h">
+			<Filter>common</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\common\enc-internal.h">
+			<Filter>common</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\common\endian.h">
+			<Filter>common</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\common\engine_data.h">
+			<Filter>common</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\common\error.h">
+			<Filter>common</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\common\events.h">
+			<Filter>common</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\common\file.h">
+			<Filter>common</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\common\forbidden.h">
+			<Filter>common</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\common\frac.h">
+			<Filter>common</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\common\fs.h">
+			<Filter>common</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\common\func.h">
+			<Filter>common</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\common\gui_options.h">
+			<Filter>common</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\common\hash-ptr.h">
+			<Filter>common</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\common\hash-str.h">
+			<Filter>common</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\common\hashmap.h">
+			<Filter>common</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\common\intrinsics.h">
+			<Filter>common</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\common\keyboard.h">
+			<Filter>common</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\common\language.h">
+			<Filter>common</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\common\list.h">
+			<Filter>common</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\common\list_intern.h">
+			<Filter>common</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\common\localization.h">
+			<Filter>common</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\common\log.h">
+			<Filter>common</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\common\macresman.h">
+			<Filter>common</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\common\md5.h">
+			<Filter>common</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\common\memory.h">
+			<Filter>common</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\common\memorypool.h">
+			<Filter>common</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\common\memstream.h">
+			<Filter>common</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\common\multimap.h">
+			<Filter>common</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\common\mutex.h">
+			<Filter>common</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\common\noncopyable.h">
+			<Filter>common</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\common\osd_message_queue.h">
+			<Filter>common</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\common\pack-end.h">
+			<Filter>common</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\common\pack-start.h">
+			<Filter>common</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\common\path.h">
+			<Filter>common</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\common\platform.h">
+			<Filter>common</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\common\printman.h">
+			<Filter>common</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\common\ptr.h">
+			<Filter>common</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\common\punycode.h">
+			<Filter>common</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\common\queue.h">
+			<Filter>common</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\common\random.h">
+			<Filter>common</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\common\rational.h">
+			<Filter>common</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\common\rb_tree.h">
+			<Filter>common</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\common\recorderfile.h">
+			<Filter>common</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\common\rect.h">
+			<Filter>common</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\common\rendermode.h">
+			<Filter>common</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\common\rotationmode.h">
+			<Filter>common</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\common\safe-bool.h">
+			<Filter>common</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\common\savefile.h">
+			<Filter>common</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\common\scummsys.h">
+			<Filter>common</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\common\serializer.h">
+			<Filter>common</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\common\singleton.h">
+			<Filter>common</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\common\span.h">
+			<Filter>common</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\common\stablemap.h">
+			<Filter>common</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\common\stack.h">
+			<Filter>common</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\common\str-array.h">
+			<Filter>common</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\common\str-base.h">
+			<Filter>common</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\common\str-enc.h">
+			<Filter>common</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\common\str.h">
+			<Filter>common</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\common\stream.h">
+			<Filter>common</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\common\streamdebug.h">
+			<Filter>common</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\common\substream.h">
+			<Filter>common</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\common\system.h">
+			<Filter>common</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\common\taskbar.h">
+			<Filter>common</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\common\text-to-speech.h">
+			<Filter>common</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\common\textconsole.h">
+			<Filter>common</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\common\timer.h">
+			<Filter>common</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\common\tokenizer.h">
+			<Filter>common</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\common\translation.h">
+			<Filter>common</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\common\type_traits.h">
+			<Filter>common</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\common\types.h">
+			<Filter>common</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\common\unicode-bidi.h">
+			<Filter>common</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\common\updates.h">
+			<Filter>common</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\common\ustr.h">
+			<Filter>common</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\common\util.h">
+			<Filter>common</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\common\xpfloat.h">
+			<Filter>common</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\common\zip-set.h">
+			<Filter>common</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\engines\achievements.h">
+			<Filter>engines</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\engines\advancedDetector.h">
+			<Filter>engines</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\engines\detection_table.h">
+			<Filter>engines</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\engines\dialogs.h">
+			<Filter>engines</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\engines\engine.h">
+			<Filter>engines</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\engines\enhancements.h">
+			<Filter>engines</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\engines\game.h">
+			<Filter>engines</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\engines\logo_data.h">
+			<Filter>engines</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\engines\metaengine.h">
+			<Filter>engines</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\engines\obsolete.h">
+			<Filter>engines</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\engines\plugins_table.h">
+			<Filter>engines</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\engines\savestate.h">
+			<Filter>engines</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\engines\util.h">
+			<Filter>engines</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\graphics\blit\blit-alpha.h">
+			<Filter>graphics\blit</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\graphics\fonts\amigafont.h">
+			<Filter>graphics\fonts</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\graphics\fonts\bdf.h">
+			<Filter>graphics\fonts</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\graphics\fonts\bgifont.h">
+			<Filter>graphics\fonts</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\graphics\fonts\dosfont.h">
+			<Filter>graphics\fonts</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\graphics\fonts\freetype.h">
+			<Filter>graphics\fonts</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\graphics\fonts\macfont.h">
+			<Filter>graphics\fonts</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\graphics\fonts\ttf.h">
+			<Filter>graphics\fonts</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\graphics\fonts\winfont.h">
+			<Filter>graphics\fonts</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\graphics\macgui\macbutton.h">
+			<Filter>graphics\macgui</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\graphics\macgui\macdialog.h">
+			<Filter>graphics\macgui</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\graphics\macgui\macfontmanager.h">
+			<Filter>graphics\macgui</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\graphics\macgui\macmenu.h">
+			<Filter>graphics\macgui</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\graphics\macgui\macpopupmenu.h">
+			<Filter>graphics\macgui</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\graphics\macgui\mactext-canvas.h">
+			<Filter>graphics\macgui</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\graphics\macgui\mactext.h">
+			<Filter>graphics\macgui</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\graphics\macgui\mactextwindow.h">
+			<Filter>graphics\macgui</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\graphics\macgui\macwidget.h">
+			<Filter>graphics\macgui</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\graphics\macgui\macwindow.h">
+			<Filter>graphics\macgui</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\graphics\macgui\macwindowborder.h">
+			<Filter>graphics\macgui</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\graphics\macgui\macwindowmanager.h">
+			<Filter>graphics\macgui</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\graphics\mactoolbox\siphash\halfsip.h">
+			<Filter>graphics\mactoolbox\siphash</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\graphics\mactoolbox\toolbox.h">
+			<Filter>graphics\mactoolbox</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\graphics\mactoolbox\utils.h">
+			<Filter>graphics\mactoolbox</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\graphics\mfc\gfx\blitter.h">
+			<Filter>graphics\mfc\gfx</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\graphics\mfc\gfx\cursor.h">
+			<Filter>graphics\mfc\gfx</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\graphics\mfc\gfx\dialog_template.h">
+			<Filter>graphics\mfc\gfx</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\graphics\mfc\gfx\fonts.h">
+			<Filter>graphics\mfc\gfx</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\graphics\mfc\gfx\palette_map.h">
+			<Filter>graphics\mfc\gfx</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\graphics\mfc\gfx\surface.h">
+			<Filter>graphics\mfc\gfx</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\graphics\mfc\gfx\text_render.h">
+			<Filter>graphics\mfc\gfx</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\graphics\mfc\libs\array.h">
+			<Filter>graphics\mfc\libs</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\graphics\mfc\libs\event_loop.h">
+			<Filter>graphics\mfc\libs</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\graphics\mfc\libs\events.h">
+			<Filter>graphics\mfc\libs</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\graphics\mfc\libs\list.h">
+			<Filter>graphics\mfc\libs</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\graphics\mfc\libs\resources.h">
+			<Filter>graphics\mfc\libs</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\graphics\mfc\libs\settings.h">
+			<Filter>graphics\mfc\libs</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\graphics\mfc\afx.h">
+			<Filter>graphics\mfc</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\graphics\mfc\afxext.h">
+			<Filter>graphics\mfc</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\graphics\mfc\afxmsg.h">
+			<Filter>graphics\mfc</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\graphics\mfc\afxres.h">
+			<Filter>graphics\mfc</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\graphics\mfc\afxstr.h">
+			<Filter>graphics\mfc</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\graphics\mfc\afxwin.h">
+			<Filter>graphics\mfc</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\graphics\mfc\atltime.h">
+			<Filter>graphics\mfc</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\graphics\mfc\atltypes.h">
+			<Filter>graphics\mfc</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\graphics\mfc\global_functions.h">
+			<Filter>graphics\mfc</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\graphics\mfc\ifstream.h">
+			<Filter>graphics\mfc</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\graphics\mfc\joystickapi.h">
+			<Filter>graphics\mfc</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\graphics\mfc\keyboard.h">
+			<Filter>graphics\mfc</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\graphics\mfc\mfc.h">
+			<Filter>graphics\mfc</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\graphics\mfc\minwindef.h">
+			<Filter>graphics\mfc</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\graphics\mfc\win_hand.h">
+			<Filter>graphics\mfc</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\graphics\mfc\wingdi.h">
+			<Filter>graphics\mfc</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\graphics\mfc\winnt.h">
+			<Filter>graphics\mfc</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\graphics\opengl\context.h">
+			<Filter>graphics\opengl</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\graphics\opengl\debug.h">
+			<Filter>graphics\opengl</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\graphics\opengl\glad.h">
+			<Filter>graphics\opengl</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\graphics\opengl\shader.h">
+			<Filter>graphics\opengl</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\graphics\opengl\system_headers.h">
+			<Filter>graphics\opengl</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\graphics\opengl\texture.h">
+			<Filter>graphics\opengl</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\graphics\scaler\aspect.h">
+			<Filter>graphics\scaler</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\graphics\scaler\dotmatrix.h">
+			<Filter>graphics\scaler</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\graphics\scaler\downscaler.h">
+			<Filter>graphics\scaler</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\graphics\scaler\edge.h">
+			<Filter>graphics\scaler</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\graphics\scaler\hq.h">
+			<Filter>graphics\scaler</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\graphics\scaler\intern.h">
+			<Filter>graphics\scaler</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\graphics\scaler\normal.h">
+			<Filter>graphics\scaler</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\graphics\scaler\pm.h">
+			<Filter>graphics\scaler</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\graphics\scaler\sai.h">
+			<Filter>graphics\scaler</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\graphics\scaler\scale2x.h">
+			<Filter>graphics\scaler</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\graphics\scaler\scale3x.h">
+			<Filter>graphics\scaler</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\graphics\scaler\scalebit.h">
+			<Filter>graphics\scaler</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\graphics\scaler\tv.h">
+			<Filter>graphics\scaler</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\graphics\tinygl\colormasks.h">
+			<Filter>graphics\tinygl</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\graphics\tinygl\gl.h">
+			<Filter>graphics\tinygl</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\graphics\tinygl\opinfo.h">
+			<Filter>graphics\tinygl</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\graphics\tinygl\pixelbuffer.h">
+			<Filter>graphics\tinygl</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\graphics\tinygl\texelbuffer.h">
+			<Filter>graphics\tinygl</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\graphics\tinygl\tinygl.h">
+			<Filter>graphics\tinygl</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\graphics\tinygl\zblit.h">
+			<Filter>graphics\tinygl</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\graphics\tinygl\zblit_public.h">
+			<Filter>graphics\tinygl</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\graphics\tinygl\zbuffer.h">
+			<Filter>graphics\tinygl</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\graphics\tinygl\zdirtyrect.h">
+			<Filter>graphics\tinygl</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\graphics\tinygl\zgl.h">
+			<Filter>graphics\tinygl</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\graphics\tinygl\zmath.h">
+			<Filter>graphics\tinygl</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\graphics\VectorRenderer.h">
+			<Filter>graphics</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\graphics\VectorRendererSpec.h">
+			<Filter>graphics</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\graphics\big5.h">
+			<Filter>graphics</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\graphics\blit.h">
+			<Filter>graphics</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\graphics\color_quantizer.h">
+			<Filter>graphics</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\graphics\colormasks.h">
+			<Filter>graphics</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\graphics\conversion.h">
+			<Filter>graphics</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\graphics\cursor.h">
+			<Filter>graphics</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\graphics\cursorman.h">
+			<Filter>graphics</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\graphics\dirtyrects.h">
+			<Filter>graphics</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\graphics\font.h">
+			<Filter>graphics</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\graphics\fontman.h">
+			<Filter>graphics</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\graphics\framelimiter.h">
+			<Filter>graphics</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\graphics\hotspot_renderer.h">
+			<Filter>graphics</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\graphics\image-archive.h">
+			<Filter>graphics</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\graphics\korfont.h">
+			<Filter>graphics</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\graphics\larryScale.h">
+			<Filter>graphics</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\graphics\maccursor.h">
+			<Filter>graphics</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\graphics\macega.h">
+			<Filter>graphics</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\graphics\macgamma.h">
+			<Filter>graphics</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\graphics\managed_surface.h">
+			<Filter>graphics</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\graphics\mode.h">
+			<Filter>graphics</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\graphics\nine_patch.h">
+			<Filter>graphics</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\graphics\palette.h">
+			<Filter>graphics</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\graphics\paletteman.h">
+			<Filter>graphics</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\graphics\pixelformat.h">
+			<Filter>graphics</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\graphics\pm5544.h">
+			<Filter>graphics</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\graphics\primitives.h">
+			<Filter>graphics</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\graphics\renderer.h">
+			<Filter>graphics</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\graphics\riscoscursor.h">
+			<Filter>graphics</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\graphics\scaler.h">
+			<Filter>graphics</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\graphics\scalerplugin.h">
+			<Filter>graphics</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\graphics\screen.h">
+			<Filter>graphics</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\graphics\sjis.h">
+			<Filter>graphics</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\graphics\surface.h">
+			<Filter>graphics</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\graphics\svg.h">
+			<Filter>graphics</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\graphics\thumbnail.h">
+			<Filter>graphics</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\graphics\transform_struct.h">
+			<Filter>graphics</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\graphics\transform_tools.h">
+			<Filter>graphics</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\graphics\wincursor.h">
+			<Filter>graphics</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\graphics\yuv_to_rgb.h">
+			<Filter>graphics</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\gui\animation\AccelerateInterpolator.h">
+			<Filter>gui\animation</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\gui\animation\AlphaAnimation.h">
+			<Filter>gui\animation</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\gui\animation\Animation.h">
+			<Filter>gui\animation</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\gui\animation\DeccelerateInterpolator.h">
+			<Filter>gui\animation</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\gui\animation\Drawable.h">
+			<Filter>gui\animation</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\gui\animation\FluidScroll.h">
+			<Filter>gui\animation</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\gui\animation\Interpolator.h">
+			<Filter>gui\animation</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\gui\animation\ParallelAnimation.h">
+			<Filter>gui\animation</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\gui\animation\RepeatAnimationWrapper.h">
+			<Filter>gui\animation</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\gui\animation\ScaleAnimation.h">
+			<Filter>gui\animation</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\gui\animation\SequenceAnimationComposite.h">
+			<Filter>gui\animation</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\gui\animation\WaitForConditionAnimation.h">
+			<Filter>gui\animation</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\gui\widgets\editable.h">
+			<Filter>gui\widgets</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\gui\widgets\edittext.h">
+			<Filter>gui\widgets</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\gui\widgets\grid.h">
+			<Filter>gui\widgets</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\gui\widgets\groupedlist.h">
+			<Filter>gui\widgets</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\gui\widgets\list.h">
+			<Filter>gui\widgets</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\gui\widgets\popup.h">
+			<Filter>gui\widgets</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\gui\widgets\richtext.h">
+			<Filter>gui\widgets</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\gui\widgets\scrollbar.h">
+			<Filter>gui\widgets</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\gui\widgets\scrollcontainer.h">
+			<Filter>gui\widgets</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\gui\widgets\tab.h">
+			<Filter>gui\widgets</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\gui\EventRecorder.h">
+			<Filter>gui</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\gui\MetadataParser.h">
+			<Filter>gui</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\gui\ThemeEngine.h">
+			<Filter>gui</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\gui\ThemeEval.h">
+			<Filter>gui</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\gui\ThemeLayout.h">
+			<Filter>gui</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\gui\ThemeParser.h">
+			<Filter>gui</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\gui\Tooltip.h">
+			<Filter>gui</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\gui\about.h">
+			<Filter>gui</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\gui\browser.h">
+			<Filter>gui</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\gui\chooser.h">
+			<Filter>gui</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\gui\cloudconnectionwizard.h">
+			<Filter>gui</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\gui\console.h">
+			<Filter>gui</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\gui\credits.h">
+			<Filter>gui</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\gui\debugger.h">
+			<Filter>gui</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\gui\dialog.h">
+			<Filter>gui</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\gui\dlcsdialog.h">
+			<Filter>gui</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\gui\downloaddialog.h">
+			<Filter>gui</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\gui\downloaddlcsdialog.h">
+			<Filter>gui</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\gui\downloadpacksdialog.h">
+			<Filter>gui</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\gui\dump-all-dialogs.h">
+			<Filter>gui</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\gui\editgamedialog.h">
+			<Filter>gui</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\gui\editrecorddialog.h">
+			<Filter>gui</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\gui\error.h">
+			<Filter>gui</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\gui\filebrowser-dialog.h">
+			<Filter>gui</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\gui\fluidsynth-dialog.h">
+			<Filter>gui</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\gui\gui-manager.h">
+			<Filter>gui</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\gui\helpdialog.h">
+			<Filter>gui</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\gui\imagealbum-dialog.h">
+			<Filter>gui</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\gui\integrity-dialog.h">
+			<Filter>gui</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\gui\launcher.h">
+			<Filter>gui</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\gui\massadd.h">
+			<Filter>gui</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\gui\message.h">
+			<Filter>gui</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\gui\object.h">
+			<Filter>gui</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\gui\onscreendialog.h">
+			<Filter>gui</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\gui\options.h">
+			<Filter>gui</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\gui\predictivedialog.h">
+			<Filter>gui</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\gui\printing-dialog.h">
+			<Filter>gui</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\gui\recorderdialog.h">
+			<Filter>gui</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\gui\remotebrowser.h">
+			<Filter>gui</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\gui\saveload-dialog.h">
+			<Filter>gui</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\gui\saveload.h">
+			<Filter>gui</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\gui\shaderbrowser-dialog.h">
+			<Filter>gui</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\gui\textviewer.h">
+			<Filter>gui</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\gui\themebrowser.h">
+			<Filter>gui</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\gui\unknown-game-dialog.h">
+			<Filter>gui</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\gui\updates-dialog.h">
+			<Filter>gui</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\gui\widget.h">
+			<Filter>gui</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\image\bmp.h">
+			<Filter>image</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\image\codecs\hlz.h">
+			<Filter>image\codecs</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\image\codecs\hnm.h">
+			<Filter>image\codecs</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\image\codecs\indeo\get_bits.h">
+			<Filter>image\codecs\indeo</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\image\codecs\indeo\indeo.h">
+			<Filter>image\codecs\indeo</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\image\codecs\indeo\indeo_dsp.h">
+			<Filter>image\codecs\indeo</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\image\codecs\indeo\mem.h">
+			<Filter>image\codecs\indeo</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\image\codecs\indeo\vlc.h">
+			<Filter>image\codecs\indeo</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\image\codecs\bmp_raw.h">
+			<Filter>image\codecs</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\image\codecs\cdtoons.h">
+			<Filter>image\codecs</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\image\codecs\cinepak.h">
+			<Filter>image\codecs</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\image\codecs\cinepak_tables.h">
+			<Filter>image\codecs</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\image\codecs\codec.h">
+			<Filter>image\codecs</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\image\codecs\dither.h">
+			<Filter>image\codecs</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\image\codecs\indeo3.h">
+			<Filter>image\codecs</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\image\codecs\indeo4.h">
+			<Filter>image\codecs</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\image\codecs\indeo5.h">
+			<Filter>image\codecs</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\image\codecs\jyv1.h">
+			<Filter>image\codecs</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\image\codecs\mjpeg.h">
+			<Filter>image\codecs</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\image\codecs\mpeg.h">
+			<Filter>image\codecs</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\image\codecs\msmpeg4.h">
+			<Filter>image\codecs</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\image\codecs\msrle.h">
+			<Filter>image\codecs</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\image\codecs\msrle4.h">
+			<Filter>image\codecs</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\image\codecs\msvideo1.h">
+			<Filter>image\codecs</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\image\codecs\qtrle.h">
+			<Filter>image\codecs</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\image\codecs\rpza.h">
+			<Filter>image\codecs</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\image\codecs\smc.h">
+			<Filter>image\codecs</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\image\codecs\svq1.h">
+			<Filter>image\codecs</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\image\codecs\svq1_cb.h">
+			<Filter>image\codecs</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\image\codecs\svq1_vlc.h">
+			<Filter>image\codecs</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\image\codecs\truemotion1.h">
+			<Filter>image\codecs</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\image\codecs\truemotion1data.h">
+			<Filter>image\codecs</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\image\codecs\xan.h">
+			<Filter>image\codecs</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\image\ani.h">
+			<Filter>image</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\image\cel_3do.h">
+			<Filter>image</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\image\cgbi.h">
+			<Filter>image</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\image\cicn.h">
+			<Filter>image</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\image\codec-options.h">
+			<Filter>image</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\image\gif.h">
+			<Filter>image</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\image\icocur.h">
+			<Filter>image</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\image\iff.h">
+			<Filter>image</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\image\image_decoder.h">
+			<Filter>image</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\image\jpeg.h">
+			<Filter>image</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\image\neo.h">
+			<Filter>image</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\image\pcx.h">
+			<Filter>image</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\image\pict.h">
+			<Filter>image</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\image\png.h">
+			<Filter>image</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\image\scr.h">
+			<Filter>image</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\image\tga.h">
+			<Filter>image</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\image\xbm.h">
+			<Filter>image</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\math\aabb.h">
+			<Filter>math</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\math\angle.h">
+			<Filter>math</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\math\cosinetables.h">
+			<Filter>math</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\math\dct.h">
+			<Filter>math</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\math\fft.h">
+			<Filter>math</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\math\frustum.h">
+			<Filter>math</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\math\glmath.h">
+			<Filter>math</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\math\line2d.h">
+			<Filter>math</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\math\line3d.h">
+			<Filter>math</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\math\mathfwd.h">
+			<Filter>math</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\math\matrix.h">
+			<Filter>math</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\math\matrix3.h">
+			<Filter>math</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\math\matrix4.h">
+			<Filter>math</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\math\mdct.h">
+			<Filter>math</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\math\plane.h">
+			<Filter>math</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\math\quat.h">
+			<Filter>math</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\math\ray.h">
+			<Filter>math</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\math\rdft.h">
+			<Filter>math</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\math\rect2d.h">
+			<Filter>math</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\math\rotation3d.h">
+			<Filter>math</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\math\sinetables.h">
+			<Filter>math</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\math\sinewindows.h">
+			<Filter>math</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\math\squarematrix.h">
+			<Filter>math</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\math\transform.h">
+			<Filter>math</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\math\utils.h">
+			<Filter>math</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\math\vector.h">
+			<Filter>math</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\math\vector2d.h">
+			<Filter>math</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\math\vector3d.h">
+			<Filter>math</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\math\vector4d.h">
+			<Filter>math</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\video\3do_decoder.h">
+			<Filter>video</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\video\4xm_decoder.h">
+			<Filter>video</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\video\4xm_utils.h">
+			<Filter>video</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\video\avi_decoder.h">
+			<Filter>video</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\video\bink_decoder.h">
+			<Filter>video</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\video\binkdata.h">
+			<Filter>video</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\video\coktel_decoder.h">
+			<Filter>video</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\video\dxa_decoder.h">
+			<Filter>video</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\video\flic_decoder.h">
+			<Filter>video</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\video\hnm_decoder.h">
+			<Filter>video</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\video\mkv_decoder.h">
+			<Filter>video</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\video\mpegps_decoder.h">
+			<Filter>video</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\video\mve_decoder.h">
+			<Filter>video</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\video\paco_decoder.h">
+			<Filter>video</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\video\psx_decoder.h">
+			<Filter>video</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\video\qt_data.h">
+			<Filter>video</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\video\qt_decoder.h">
+			<Filter>video</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\video\smk_decoder.h">
+			<Filter>video</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\video\subtitles.h">
+			<Filter>video</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\video\theora_decoder.h">
+			<Filter>video</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\video\video_decoder.h">
+			<Filter>video</Filter>
+		</ClInclude>
+		<ClInclude Include="..\..\config.h" />
+	</ItemGroup>
+	<ItemGroup>
+		<None Include="..\..\LICENSES\COPYING.Apache">
+			<Filter>LICENSES</Filter>
+		</None>
+		<None Include="..\..\LICENSES\COPYING.BSD">
+			<Filter>LICENSES</Filter>
+		</None>
+		<None Include="..\..\LICENSES\COPYING.BSL">
+			<Filter>LICENSES</Filter>
+		</None>
+		<None Include="..\..\LICENSES\COPYING.GLAD">
+			<Filter>LICENSES</Filter>
+		</None>
+		<None Include="..\..\LICENSES\COPYING.ISC">
+			<Filter>LICENSES</Filter>
+		</None>
+		<None Include="..\..\LICENSES\COPYING.LGPL">
+			<Filter>LICENSES</Filter>
+		</None>
+		<None Include="..\..\LICENSES\COPYING.LUA">
+			<Filter>LICENSES</Filter>
+		</None>
+		<None Include="..\..\LICENSES\COPYING.MIT">
+			<Filter>LICENSES</Filter>
+		</None>
+		<None Include="..\..\LICENSES\COPYING.MKV">
+			<Filter>LICENSES</Filter>
+		</None>
+		<None Include="..\..\LICENSES\COPYING.MPL">
+			<Filter>LICENSES</Filter>
+		</None>
+		<None Include="..\..\LICENSES\COPYING.OFL">
+			<Filter>LICENSES</Filter>
+		</None>
+		<None Include="..\..\LICENSES\COPYING.TINYGL">
+			<Filter>LICENSES</Filter>
+		</None>
+		<None Include="..\..\LICENSES\CatharonLicense.txt">
+			<Filter>LICENSES</Filter>
+		</None>
+		<None Include="..\..\audio\softsynth\mt32\module.mk">
+			<Filter>audio\softsynth\mt32</Filter>
+		</None>
+		<None Include="..\..\audio\module.mk">
+			<Filter>audio</Filter>
+		</None>
+		<None Include="..\..\backends\imgui\misc\freetype\README.md">
+			<Filter>backends\imgui\misc\freetype</Filter>
+		</None>
+		<None Include="..\..\backends\platform\sdl\module.mk">
+			<Filter>backends\platform\sdl</Filter>
+		</None>
+		<None Include="..\..\backends\module.mk">
+			<Filter>backends</Filter>
+		</None>
+		<None Include="..\..\base\module.mk">
+			<Filter>base</Filter>
+		</None>
+		<None Include="..\..\common\compression\module.mk">
+			<Filter>common\compression</Filter>
+		</None>
+		<None Include="..\..\common\formats\module.mk">
+			<Filter>common\formats</Filter>
+		</None>
+		<None Include="..\..\common\lua\COPYRIGHT">
+			<Filter>common\lua</Filter>
+		</None>
+		<None Include="..\..\common\lua\module.mk">
+			<Filter>common\lua</Filter>
+		</None>
+		<None Include="..\..\common\module.mk">
+			<Filter>common</Filter>
+		</None>
+		<None Include="..\..\dists\scummvm_rc_engine_data.rh">
+			<Filter>dists</Filter>
+		</None>
+		<None Include="..\..\dists\scummvm_rc_engine_data_big.rh">
+			<Filter>dists</Filter>
+		</None>
+		<None Include="..\..\dists\scummvm_rc_engine_data_core.rh">
+			<Filter>dists</Filter>
+		</None>
+		<None Include="..\..\engines\module.mk">
+			<Filter>engines</Filter>
+		</None>
+		<None Include="..\..\graphics\module.mk">
+			<Filter>graphics</Filter>
+		</None>
+		<None Include="..\..\gui\module.mk">
+			<Filter>gui</Filter>
+		</None>
+		<None Include="..\..\icons\scummvm.ico">
+			<Filter>icons</Filter>
+		</None>
+		<None Include="..\..\image\module.mk">
+			<Filter>image</Filter>
+		</None>
+		<None Include="..\..\math\module.mk">
+			<Filter>math</Filter>
+		</None>
+		<None Include="..\..\video\module.mk">
+			<Filter>video</Filter>
+		</None>
+		<None Include="..\..\AUTHORS" />
+		<None Include="..\..\COPYING" />
+		<None Include="..\..\COPYRIGHT" />
+		<None Include="..\..\NEWS.md" />
+		<None Include="..\..\README.md" />
+	</ItemGroup>
+	<ItemGroup>
+		<ResourceCompile Include="..\..\dists\scummvm.rc">
+			<Filter>dists</Filter>
+		</ResourceCompile>
+	</ItemGroup>
+	<ItemGroup>
+		<CustomBuild Include="..\..\graphics\scaler\hq2x_i386.asm">
+			<Filter>graphics\scaler</Filter>
+		</CustomBuild>
+		<CustomBuild Include="..\..\graphics\scaler\hq3x_i386.asm">
+			<Filter>graphics\scaler</Filter>
+		</CustomBuild>
+	</ItemGroup>
+</Project>

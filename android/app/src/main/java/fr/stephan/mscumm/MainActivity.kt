@@ -1,0 +1,261 @@
+package fr.stephan.mscumm
+
+import android.content.Intent
+import android.net.Uri
+import android.os.Build
+import android.os.Bundle
+import android.os.Environment
+import android.provider.Settings
+import android.widget.Toast
+import androidx.activity.ComponentActivity
+import androidx.activity.compose.setContent
+import androidx.activity.enableEdgeToEdge
+import androidx.activity.result.contract.ActivityResultContracts
+import androidx.compose.runtime.*
+import java.io.File
+import fr.stephan.mscumm.data.*
+import fr.stephan.mscumm.engine.HuionGameActivity
+import fr.stephan.mscumm.ui.LibraryScreen
+import fr.stephan.mscumm.ui.MScummTheme
+import fr.stephan.mscumm.ui.SettingsScreen
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
+import org.scummvm.scummvm.R
+
+class MainActivity : ComponentActivity() {
+    private lateinit var store: ScummIniStore
+    private lateinit var optimalDb: OptimalConfigDatabase
+    private var refreshNonce by mutableIntStateOf(0)
+    private var didAutoDetectThisSession = false
+    private var showSettingsState by mutableStateOf(false)
+
+    private val scanLauncher = registerForActivityResult(ActivityResultContracts.StartActivityForResult()) {
+        val prefs = store.loadPrefs()
+        if (hasFullStorageAccess() && prefs.autoConfigureOnDetect) {
+            store.applyOptimalConfigToAll(optimalDb, onlyUnconfigured = true)
+        }
+        refreshNonce++
+        showSettingsState = false
+        val count = store.loadGames().size
+        Toast.makeText(this, getString(R.string.mscumm_scan_done, count), Toast.LENGTH_SHORT).show()
+    }
+
+    private val folderPicker = registerForActivityResult(ActivityResultContracts.OpenDocumentTree()) { uri ->
+        if (uri != null) {
+            val resolved = resolveTreeUriToPath(uri)
+            if (resolved != null) {
+                val updated = store.loadPrefs().copy(gamesDirPath = resolved)
+                store.savePrefs(updated)
+                refreshNonce++
+                launchScanAllGames(File(resolved))
+            } else {
+                Toast.makeText(this, "Dossier non lisible sur le stockage interne.", Toast.LENGTH_SHORT).show()
+            }
+        }
+    }
+
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        enableEdgeToEdge()
+        store = ScummIniStore(this)
+        optimalDb = OptimalConfigDatabase(this)
+
+        setContent {
+            val scope = rememberCoroutineScope()
+            val nonce = refreshNonce
+            var prefs by remember(nonce) { mutableStateOf(store.loadPrefs()) }
+            var games by remember(nonce) { mutableStateOf(store.loadGames()) }
+            var hasAccess by remember(nonce) { mutableStateOf(hasFullStorageAccess()) }
+            var showSettings by remember { ::showSettingsState }
+            var dbUpdating by remember { mutableStateOf(false) }
+            var dbStatusText by remember { mutableStateOf<String?>(null) }
+
+            // Auto-détection au lancement si /Games/Scummvm contient de nouveaux dossiers non scannés
+            LaunchedEffect(hasAccess, prefs.autoDetectOnLaunch) {
+                if (hasAccess && prefs.autoDetectOnLaunch && !didAutoDetectThisSession) {
+                    didAutoDetectThisSession = true
+                    val hasNew = withContext(Dispatchers.IO) { store.hasNewGameFolders() }
+                    if (hasNew) {
+                        launchScanAllGames()
+                    }
+                }
+            }
+
+            MScummTheme(mode = prefs.themeMode) {
+                if (showSettings) {
+                    SettingsScreen(
+                        prefs = prefs,
+                        optimalDb = optimalDb,
+                        dbStatusText = dbStatusText,
+                        dbUpdating = dbUpdating,
+                        hasStorageAccess = hasAccess,
+                        onUpdatePrefs = { updated ->
+                            prefs = updated
+                            store.savePrefs(updated)
+                        },
+                        onUpdateDatabase = {
+                            if (!dbUpdating) {
+                                dbUpdating = true
+                                dbStatusText = getString(R.string.mscumm_db_updating)
+                                scope.launch {
+                                    val res = withContext(Dispatchers.IO) { optimalDb.updateFromRemoteSync() }
+                                    dbUpdating = false
+                                    dbStatusText = when (res) {
+                                        is DbUpdateResult.Updated -> {
+                                            store.applyOptimalConfigToAll(optimalDb, onlyUnconfigured = false)
+                                            refreshNonce++
+                                            getString(R.string.mscumm_db_updated, res.version, res.gamesCount)
+                                        }
+                                        is DbUpdateResult.UpToDate -> getString(R.string.mscumm_db_uptodate, res.version)
+                                        is DbUpdateResult.Failed -> res.message
+                                    }
+                                }
+                            }
+                        },
+                        onOptimizeAllGames = {
+                            val n = store.applyOptimalConfigToAll(optimalDb, onlyUnconfigured = false)
+                            refreshNonce++
+                            Toast.makeText(this@MainActivity, "$n jeux optimisés (v${optimalDb.version})", Toast.LENGTH_SHORT).show()
+                        },
+                        onPickGamesFolder = { folderPicker.launch(null) },
+                        onRequestStorage = { requestFullStorageAccess() },
+                        onBack = { showSettings = false }
+                    )
+                } else {
+                    LibraryScreen(
+                        games = games,
+                        prefs = prefs,
+                        optimalDb = optimalDb,
+                        hasStorageAccess = hasAccess,
+                        onRequestStorage = { requestFullStorageAccess() },
+                        onScanGames = { launchScanAllGames() },
+                        onOpenEngineMenu = { launchScummEngineRaw() },
+                        onOpenSettings = { showSettings = true },
+                        onToggleFavorite = { game ->
+                            store.toggleFavorite(game.target)
+                            games = store.loadGames()
+                        },
+                        onAutoConfigGame = { game ->
+                            val match = store.applyOptimalConfig(game.target, optimalDb)
+                            refreshNonce++
+                            if (match != null) {
+                                Toast.makeText(this@MainActivity, match.profile.label, Toast.LENGTH_SHORT).show()
+                            }
+                        },
+                        onUpdateCdPaths = { game, newPaths ->
+                            store.updateCdPaths(game.target, newPaths)
+                            refreshNonce++
+                        },
+                        onDiscoverCdPaths = { game ->
+                            val found = store.discoverMultiCdPaths(game.path)
+                            val merged = (game.cdPaths + found).distinct()
+                            store.updateCdPaths(game.target, merged)
+                            refreshNonce++
+                        },
+                        onLaunchGame = { game, slot ->
+                            store.markPlayed(game.target)
+                            launchGame(game, slot)
+                        }
+                    )
+                }
+            }
+        }
+    }
+
+    override fun onResume() {
+        super.onResume()
+        // Auto-configuration automatique de tout jeu fraîchement détecté par ScummVM
+        val prefs = store.loadPrefs()
+        if (hasFullStorageAccess() && prefs.autoConfigureOnDetect) {
+            store.applyOptimalConfigToAll(optimalDb, onlyUnconfigured = true)
+        }
+        refreshNonce++
+    }
+
+    private fun hasFullStorageAccess(): Boolean {
+        return if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
+            Environment.isExternalStorageManager()
+        } else {
+            true
+        }
+    }
+
+    private fun requestFullStorageAccess() {
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
+            try {
+                val intent = Intent(Settings.ACTION_MANAGE_APP_ALL_FILES_ACCESS_PERMISSION).apply {
+                    data = Uri.parse("package:$packageName")
+                }
+                startActivity(intent)
+            } catch (_: Exception) {
+                startActivity(Intent(Settings.ACTION_MANAGE_ALL_FILES_ACCESS_PERMISSION))
+            }
+        }
+    }
+
+    /** Convertit un URI OpenDocumentTree (primary:Games/Scummvm) en chemin réel /storage/emulated/0/... */
+    private fun resolveTreeUriToPath(uri: Uri): String? {
+        val docId = android.provider.DocumentsContract.getTreeDocumentId(uri) ?: return null
+        val parts = docId.split(":")
+        if (parts.size == 2 && parts[0].equals("primary", ignoreCase = true)) {
+            return "/storage/emulated/0/${parts[1].trimStart('/')}"
+        }
+        return null
+    }
+
+    /** Déclenche la détection native ScummVM 2026.4.0 (--add --recursive) sur le dossier actif. */
+    private fun launchScanAllGames(folder: File = store.activeGamesDir()) {
+        folder.mkdirs()
+        val ini = store.activeIniFile()
+        store.syncGlobalsToIni(store.loadPrefs())
+        val args = arrayOf(
+            "ScummVM",
+            "--config=${ini.absolutePath}",
+            "--savepath=${store.activeSavesDir().absolutePath}",
+            "--path=${folder.absolutePath}",
+            "--add",
+            "--recursive"
+        )
+        scanLauncher.launch(
+            Intent(this, HuionGameActivity::class.java).apply {
+                putExtra("mscumm_args", args)
+                putExtra("mscumm_scan_only", true)
+            }
+        )
+    }
+
+    private fun launchScummEngineRaw() {
+        val ini = store.activeIniFile()
+        store.syncGlobalsToIni(store.loadPrefs())
+        val args = arrayOf(
+            "ScummVM",
+            "--config=${ini.absolutePath}",
+            "--savepath=${store.activeSavesDir().absolutePath}"
+        )
+        startActivity(
+            Intent(this, HuionGameActivity::class.java).apply {
+                putExtra("mscumm_args", args)
+            }
+        )
+    }
+
+    private fun launchGame(game: ScummGame, saveSlot: Int?) {
+        val ini = store.activeIniFile()
+        store.syncGlobalsToIni(store.loadPrefs())
+        val args = mutableListOf(
+            "ScummVM",
+            "--config=${ini.absolutePath}",
+            "--savepath=${store.activeSavesDir().absolutePath}"
+        )
+        if (saveSlot != null) {
+            args.add("--save-slot=$saveSlot")
+        }
+        args.add(game.target)
+        startActivity(
+            Intent(this, HuionGameActivity::class.java).apply {
+                putExtra("mscumm_args", args.toTypedArray())
+            }
+        )
+    }
+}

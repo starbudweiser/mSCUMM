@@ -1,0 +1,378 @@
+package fr.stephan.mscumm.engine
+
+import android.content.pm.ActivityInfo
+import android.graphics.Color
+import android.graphics.drawable.GradientDrawable
+import android.os.Bundle
+import android.util.TypedValue
+import android.view.Gravity
+import android.view.KeyEvent
+import android.view.PointerIcon
+import android.view.View
+import android.view.ViewGroup
+import android.widget.FrameLayout
+import android.widget.LinearLayout
+import android.widget.ProgressBar
+import android.widget.TextView
+import androidx.core.view.WindowCompat
+import androidx.core.view.WindowInsetsCompat
+import androidx.core.view.WindowInsetsControllerCompat
+import fr.stephan.mscumm.data.HudMode
+import fr.stephan.mscumm.data.HuionPrefs
+import fr.stephan.mscumm.data.RenderMode
+import fr.stephan.mscumm.data.ScummIniStore
+import fr.stephan.mscumm.input.StylusInputController
+import org.scummvm.scummvm.R
+import org.scummvm.scummvm.ScummVM
+import org.scummvm.scummvm.ScummVMActivity
+
+/**
+ * Hôte natif ScummVM pour la Huion Note E (1920×1200 · 16:10) :
+ * - Branche le StylusInputController (PW510 survol, bouton latéral, rejet de paume).
+ * - Ajoute les deux barres rapides Flat Round Doux dans les marges noires 16:10 autour des jeux 4:3.
+ */
+class HuionGameActivity : ScummVMActivity() {
+    private var stylusController: StylusInputController? = null
+    private var leftRail: LinearLayout? = null
+    private var rightRail: LinearLayout? = null
+    private var hudRestorePill: TextView? = null
+    private var pwBadge: TextView? = null
+    private var renderBtn: TextView? = null
+    private var aspectBtn: TextView? = null
+    private var currentRenderMode: RenderMode = RenderMode.CLASSIC
+    private var stretchFill = false
+    private var hudCollapsed = false
+    private var vkbVisible = false
+
+    override fun setRequestedOrientation(requestedOrientation: Int) {
+        // Verrouille le mode paysage 16:10 sur Huion Note E
+        super.setRequestedOrientation(ActivityInfo.SCREEN_ORIENTATION_SENSOR_LANDSCAPE)
+    }
+
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.setRequestedOrientation(ActivityInfo.SCREEN_ORIENTATION_SENSOR_LANDSCAPE)
+        super.onCreate(savedInstanceState)
+        enableImmersiveFullscreen()
+
+        val isScanOnly = intent.getBooleanExtra("mscumm_scan_only", false)
+        val store = ScummIniStore(this)
+        val prefs = store.loadPrefs()
+        currentRenderMode = prefs.renderMode
+        stretchFill = !prefs.aspectRatio43
+        if (!isScanOnly) {
+            try {
+                ScummVM.setMSCUMMRenderMode(currentRenderMode.nativeId)
+                ScummVM.setMSCUMMStretchFill(stretchFill)
+            } catch (_: Throwable) {}
+        }
+
+        val vm = getScummVMBridge()
+        val ev = getScummVMEventsBridge()
+        val surface = getMainSurfaceBridge()
+
+        if (vm != null && ev != null && surface != null) {
+            val ctrl = StylusInputController(
+                vm,
+                ev,
+                prefs,
+                onStylusActiveChanged = { active ->
+                    runOnUiThread { updateStylusBadge(active) }
+                },
+                onCursorHiddenChanged = { hidden ->
+                    runOnUiThread { applySystemCursorHidden(surface, hidden) }
+                }
+            )
+            stylusController = ctrl
+            surface.setOnHoverListener(ctrl)
+            surface.setOnTouchListener(ctrl)
+        }
+
+        if (isScanOnly) {
+            installScanOverlay()
+        } else if (prefs.hudMode != HudMode.HIDDEN) {
+            hudCollapsed = (prefs.hudMode == HudMode.COLLAPSED)
+            installSideHudRails(prefs)
+        }
+    }
+
+    override fun onWindowFocusChanged(hasFocus: Boolean) {
+        super.onWindowFocusChanged(hasFocus)
+        if (hasFocus) enableImmersiveFullscreen()
+    }
+
+    private fun enableImmersiveFullscreen() {
+        WindowCompat.setDecorFitsSystemWindows(window, false)
+        val controller = WindowInsetsControllerCompat(window, window.decorView)
+        controller.systemBarsBehavior = WindowInsetsControllerCompat.BEHAVIOR_SHOW_TRANSIENT_BARS_BY_SWIPE
+        controller.hide(WindowInsetsCompat.Type.systemBars())
+    }
+
+    override fun onPause() {
+        super.onPause()
+        try {
+            ScummVM.setMSCUMMCursorHidden(false)
+        } catch (_: Throwable) {}
+    }
+
+    override fun onDestroy() {
+        try {
+            ScummVM.setMSCUMMCursorHidden(false)
+        } catch (_: Throwable) {}
+        super.onDestroy()
+    }
+
+    private fun applySystemCursorHidden(surface: View, hidden: Boolean) {
+        val icon = PointerIcon.getSystemIcon(
+            this,
+            if (hidden) PointerIcon.TYPE_NULL else PointerIcon.TYPE_ARROW
+        )
+        surface.pointerIcon = icon
+        window?.decorView?.pointerIcon = icon
+    }
+
+    private fun installScanOverlay() {
+        val root = findViewById<ViewGroup>(android.R.id.content) ?: return
+        val scannedPath = intent.getStringArrayExtra("mscumm_args")
+            ?.firstOrNull { it.startsWith("--path=") }
+            ?.removePrefix("--path=")
+            ?: ""
+
+        val overlay = FrameLayout(this).apply {
+            setBackgroundColor(Color.parseColor("#131316"))
+            isClickable = true
+            isFocusable = true
+        }
+        val card = LinearLayout(this).apply {
+            orientation = LinearLayout.VERTICAL
+            gravity = Gravity.CENTER_HORIZONTAL
+            setPadding(dp(28), dp(24), dp(28), dp(24))
+            background = GradientDrawable().apply {
+                cornerRadius = dp(10).toFloat()
+                setColor(Color.parseColor("#1C1C1F"))
+                setStroke(1, Color.parseColor("#22FFFFFF"))
+            }
+        }
+        val spinner = ProgressBar(this).apply {
+            isIndeterminate = true
+            indeterminateTintList = android.content.res.ColorStateList.valueOf(Color.parseColor("#84C2FF"))
+        }
+        val title = TextView(this).apply {
+            text = getString(R.string.mscumm_scanning_title)
+            setTextColor(Color.parseColor("#E8E8ED"))
+            setTextSize(TypedValue.COMPLEX_UNIT_SP, 16f)
+            gravity = Gravity.CENTER
+            setPadding(0, dp(14), 0, dp(4))
+        }
+        val sub = TextView(this).apply {
+            text = scannedPath
+            setTextColor(Color.parseColor("#9A9AA6"))
+            setTextSize(TypedValue.COMPLEX_UNIT_SP, 12f)
+            gravity = Gravity.CENTER
+        }
+        card.addView(spinner)
+        card.addView(title)
+        if (scannedPath.isNotEmpty()) card.addView(sub)
+
+        overlay.addView(
+            card,
+            FrameLayout.LayoutParams(
+                FrameLayout.LayoutParams.WRAP_CONTENT,
+                FrameLayout.LayoutParams.WRAP_CONTENT,
+                Gravity.CENTER
+            )
+        )
+        root.addView(
+            overlay,
+            FrameLayout.LayoutParams(
+                FrameLayout.LayoutParams.MATCH_PARENT,
+                FrameLayout.LayoutParams.MATCH_PARENT
+            )
+        )
+    }
+
+    private fun updateStylusBadge(active: Boolean) {
+        val badge = pwBadge ?: return
+        val bg = GradientDrawable().apply {
+            cornerRadius = dp(10).toFloat()
+            setColor(if (active) Color.parseColor("#84C2FF") else Color.parseColor("#232327"))
+        }
+        badge.background = bg
+        badge.setTextColor(if (active) Color.parseColor("#062847") else Color.parseColor("#E8E8ED"))
+    }
+
+    private fun installSideHudRails(prefs: HuionPrefs) {
+        val root = findViewById<ViewGroup>(android.R.id.content) ?: return
+
+        val left = LinearLayout(this).apply {
+            orientation = LinearLayout.VERTICAL
+            gravity = Gravity.CENTER
+            setPadding(dp(8), dp(12), dp(8), dp(12))
+        }
+        val right = LinearLayout(this).apply {
+            orientation = LinearLayout.VERTICAL
+            gravity = Gravity.CENTER
+            setPadding(dp(8), dp(12), dp(8), dp(12))
+        }
+
+        val pw = makeHudButton("PW510", accent = true) {}
+        pwBadge = pw
+        left.addView(pw, hudBtnParams())
+        val rBtn = makeHudButton(renderShortLabel(currentRenderMode), highlight = currentRenderMode != RenderMode.CLASSIC) {
+            cycleRenderModeLive()
+        }
+        renderBtn = rBtn
+        left.addView(rBtn, hudBtnParams())
+        left.addView(makeHudButton(getString(R.string.mscumm_hud_save)) {
+            stylusController?.sendKeyTap(KeyEvent.KEYCODE_F5)
+        }, hudBtnParams())
+        left.addView(makeHudButton(getString(R.string.mscumm_hud_keyboard)) {
+            vkbVisible = !vkbVisible
+            triggerVirtualKeyboardBridge(vkbVisible)
+        }, hudBtnParams())
+
+        right.addView(makeHudButton(getString(R.string.mscumm_hud_menu)) {
+            stylusController?.sendKeyTap(KeyEvent.KEYCODE_F5)
+        }, hudBtnParams())
+        val aBtn = makeHudButton(if (stretchFill) "16:10" else "4:3", highlight = stretchFill) {
+            toggleStretchFillLive()
+        }
+        aspectBtn = aBtn
+        right.addView(aBtn, hudBtnParams())
+        right.addView(makeHudButton(getString(R.string.mscumm_hud_hide)) {
+            toggleHudVisibility()
+        }, hudBtnParams())
+        right.addView(makeHudButton(getString(R.string.mscumm_hud_quit), danger = true) {
+            finish()
+        }, hudBtnParams())
+
+        val lpLeft = FrameLayout.LayoutParams(dp(72), FrameLayout.LayoutParams.WRAP_CONTENT, Gravity.START or Gravity.CENTER_VERTICAL)
+        val lpRight = FrameLayout.LayoutParams(dp(72), FrameLayout.LayoutParams.WRAP_CONTENT, Gravity.END or Gravity.CENTER_VERTICAL)
+
+        root.addView(left, lpLeft)
+        root.addView(right, lpRight)
+        leftRail = left
+        rightRail = right
+
+        val pill = TextView(this).apply {
+            text = "HUD"
+            gravity = Gravity.CENTER
+            setTextSize(TypedValue.COMPLEX_UNIT_SP, 10f)
+            setTextColor(Color.parseColor("#E8E8ED"))
+            alpha = 0.55f
+            background = GradientDrawable().apply {
+                cornerRadius = dp(10).toFloat()
+                setColor(Color.parseColor("#1C1C1F"))
+                setStroke(1, Color.parseColor("#33FFFFFF"))
+            }
+            setPadding(dp(10), dp(6), dp(10), dp(6))
+            setOnClickListener { toggleHudVisibility() }
+        }
+        val lpPill = FrameLayout.LayoutParams(
+            FrameLayout.LayoutParams.WRAP_CONTENT,
+            FrameLayout.LayoutParams.WRAP_CONTENT,
+            Gravity.END or Gravity.TOP
+        ).apply {
+            topMargin = dp(12)
+            marginEnd = dp(12)
+        }
+        root.addView(pill, lpPill)
+        hudRestorePill = pill
+
+        applyHudCollapsedState()
+    }
+
+    private fun renderShortLabel(mode: RenderMode): String = when (mode) {
+        RenderMode.CLASSIC -> getString(R.string.mscumm_render_classic)
+        RenderMode.GOUACHE -> getString(R.string.mscumm_render_gouache)
+        RenderMode.HD2D -> getString(R.string.mscumm_render_hd2d)
+        RenderMode.GOUACHE_HD2D -> getString(R.string.mscumm_render_gouache_hd2d)
+    }
+
+    private fun cycleRenderModeLive() {
+        val next = currentRenderMode.next()
+        currentRenderMode = next
+        try {
+            ScummVM.setMSCUMMRenderMode(next.nativeId)
+        } catch (_: Throwable) {}
+        val store = ScummIniStore(this)
+        store.savePrefs(store.loadPrefs().copy(renderMode = next))
+        renderBtn?.let { btn ->
+            btn.text = renderShortLabel(next)
+            val active = next != RenderMode.CLASSIC
+            btn.background = GradientDrawable().apply {
+                cornerRadius = dp(10).toFloat()
+                setColor(if (active) Color.parseColor("#8EE6AD") else Color.parseColor("#1C1C1F"))
+                if (!active) setStroke(1, Color.parseColor("#22FFFFFF"))
+            }
+            btn.setTextColor(if (active) Color.parseColor("#0E331C") else Color.parseColor("#E8E8ED"))
+        }
+    }
+
+    private fun toggleStretchFillLive() {
+        stretchFill = !stretchFill
+        try {
+            ScummVM.setMSCUMMStretchFill(stretchFill)
+        } catch (_: Throwable) {}
+        val store = ScummIniStore(this)
+        store.savePrefs(store.loadPrefs().copy(aspectRatio43 = !stretchFill))
+        aspectBtn?.let { btn ->
+            btn.text = if (stretchFill) "16:10" else "4:3"
+            btn.background = GradientDrawable().apply {
+                cornerRadius = dp(10).toFloat()
+                setColor(if (stretchFill) Color.parseColor("#8EE6AD") else Color.parseColor("#1C1C1F"))
+                if (!stretchFill) setStroke(1, Color.parseColor("#22FFFFFF"))
+            }
+            btn.setTextColor(if (stretchFill) Color.parseColor("#0E331C") else Color.parseColor("#E8E8ED"))
+        }
+    }
+
+    private fun toggleHudVisibility() {
+        hudCollapsed = !hudCollapsed
+        applyHudCollapsedState()
+    }
+
+    private fun applyHudCollapsedState() {
+        leftRail?.visibility = if (hudCollapsed) View.GONE else View.VISIBLE
+        rightRail?.visibility = if (hudCollapsed) View.GONE else View.VISIBLE
+        hudRestorePill?.visibility = if (hudCollapsed) View.VISIBLE else View.GONE
+    }
+
+    private fun makeHudButton(label: String, accent: Boolean = false, highlight: Boolean = false, danger: Boolean = false, onClick: () -> Unit): TextView {
+        val bg = GradientDrawable().apply {
+            cornerRadius = dp(10).toFloat()
+            val fill = when {
+                accent -> Color.parseColor("#84C2FF")
+                highlight -> Color.parseColor("#8EE6AD")
+                danger -> Color.parseColor("#2C2C31")
+                else -> Color.parseColor("#1C1C1F")
+            }
+            setColor(fill)
+            if (!accent && !highlight) setStroke(1, Color.parseColor("#22FFFFFF"))
+        }
+        return TextView(this).apply {
+            text = label
+            gravity = Gravity.CENTER
+            setTextSize(TypedValue.COMPLEX_UNIT_SP, 10.5f)
+            setTextColor(
+                when {
+                    accent -> Color.parseColor("#062847")
+                    highlight -> Color.parseColor("#0E331C")
+                    danger -> Color.parseColor("#F79D9D")
+                    else -> Color.parseColor("#E8E8ED")
+                }
+            )
+            background = bg
+            setPadding(dp(4), dp(10), dp(4), dp(10))
+            setOnClickListener { onClick() }
+        }
+    }
+
+    private fun hudBtnParams(): LinearLayout.LayoutParams =
+        LinearLayout.LayoutParams(dp(58), dp(48)).apply {
+            topMargin = dp(6)
+            bottomMargin = dp(6)
+        }
+
+    private fun dp(value: Int): Int =
+        TypedValue.applyDimension(TypedValue.COMPLEX_UNIT_DIP, value.toFloat(), resources.displayMetrics).toInt()
+}

@@ -1,0 +1,13 @@
+# État d'avancement — mSCUMM
+
+- [x] Étape 0 : Maquettes comparatives (3 designs Socle) et choix **Flat Round Doux** (rayon 10 px), sans synchronisation, `/Games/Scummvm` sur Huion Note E, logo officiel ScummVM, auteurs `Starbudweiser & Antigravity (Google)`, Dock uniquement.
+- [x] Étape 0b : Maquettes détaillées (7 écrans Mac + Huion Note E) + `dev/docs/ARCHITECTURE.md` validés (« go »).
+- [x] Étape 1 : Socle projet (`ETAT.md`, `.gitignore`, `README.md`, `.github/FUNDING.yml`, `GEMINI.md`, scripts macOS & Android).
+- [x] Étape 2 : Compilation du moteur ScummVM 2026.4.0 macOS `arm64` (tous moteurs stables) → `mscumm-engine` (8 dylibs relocalisées `@loader_path`).
+- [x] Étape 3 : Application macOS SwiftUI Flat Round Doux (`mSCUMM` + `mSCUMM Dev`, 4 langues FR/EN/ES/IT, détection `--detect`, sauvegardes, `AboutWindow`, `Updater`, 5 tests unitaires passés).
+- [x] Étape 4 : Vérification macOS `.dev` par captures silencieuses Sombre, Clair sable, Réglages et À propos (conformité 100 % maquette).
+- [x] Étape 5 : Compilation croisée `libscummvm.so` Android `arm64-v8a` (NDK 27.2, 90+ moteurs stables, AAudio natif Android 15).
+- [x] Étape 6 : Application Android Huion Note E (Kotlin / Jetpack Compose Flat Round Doux, `/Games/Scummvm`, `StylusInputController` PW510, HUD 16:10, installée et vérifiée en direct par ADB sur Huion Note E : 11 jeux détectés + lancement validé de Day of the Tentacle en paysage 16:10 + HUD latéral + retour propre).
+- [x] Étape 7 : Signature Developer ID + installation locale macOS (`build_all.sh mSCUMM`), icône plate officielle + icône de dossier bleu nuit (`icone_dossier.sh` + iCONIQ).
+- [x] Étape 8 : Base de configurations optimales (`database/optimal-configs.json`, 32 jeux exacts + 18 moteurs), auto-détection au lancement et auto-configuration par jeu + mise à jour distante de la base, sur macOS (6/6 tests unitaires + captures `.dev` + `build_all.sh mSCUMM`) et Android Huion Note E (APK installé et vérifié en direct sur les 11 jeux de `/Games/Scummvm`).
+- [x] Étape 9 (Vague 1) : Shader portable **Gouache HDR + HD-2D Lumière Vivante** (`shaders/mscumm_hd2d.glsl` + `HD2DPipeline` natif OpenGL / OpenGL ES 3 dans `SCUMMVM`, raccourci live `⌥G` sur macOS et bouton HUD 16:10 sur Huion Note E), **auto-scan complet de dossier sélectionné** (trouve, ajoute et auto-configure automatiquement sur macOS et Huion Note E), et correctif `libSDL3.dylib` sous Developer ID / Hardened Runtime vérifié en exécution réelle (`ScummVM 2026.4.0 · SDL 2.32.74`).

@@ -1,0 +1,1607 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>mSCUMM — Maquettes comparatives (3 designs Socle)</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --rr:16;
+  --font-sans:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,sans-serif;
+  --font-mono:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace;
+}
+body{
+  font:13px/1.45 var(--font-sans);
+  background:#0b0b0d;
+  color:#e8e8ed;
+  -webkit-font-smoothing:antialiased;
+  min-height:100vh;
+}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none}
+
+/* ---------- Barre de contrôle hors maquette ---------- */
+.chrome{
+  padding:16px 28px 10px;
+  display:flex;
+  flex-direction:column;
+  gap:10px;
+  border-bottom:1px solid #1f1f24;
+  background:#0f0f12;
+}
+.chrome-top{
+  display:flex;
+  align-items:baseline;
+  gap:14px;
+  flex-wrap:wrap;
+}
+.chrome-top h1{font-size:19px;font-weight:700;letter-spacing:-.01em;color:#f5f5f7}
+.chrome-top h1 .brand-m{color:#52d681}
+.chrome-top .sub{color:#98989f;font-size:12.5px}
+.chrome-controls{
+  display:flex;
+  align-items:center;
+  gap:12px;
+  flex-wrap:wrap;
+}
+.tabs{display:inline-flex;gap:6px;flex-wrap:wrap}
+.tabs button{
+  background:#1f1f24;
+  color:#d0d0d8;
+  padding:7px 15px;
+  border-radius:999px;
+  font-weight:500;
+  transition:background .15s,color .15s;
+}
+.tabs button:hover{background:#2a2a31;color:#fff}
+.tabs button.on{background:#52d681;color:#0a2614;font-weight:600}
+.seg{
+  display:inline-flex;
+  background:#1f1f24;
+  border-radius:999px;
+  padding:3px;
+  gap:2px;
+}
+.seg button{
+  padding:4px 12px;
+  border-radius:999px;
+  color:#b6b6c2;
+  font-size:12px;
+  font-weight:500;
+  transition:background .15s,color .15s;
+}
+.seg button:hover{color:#fff}
+.seg button.on{background:#34343c;color:#fff;font-weight:600}
+.rad-wrap{
+  display:inline-flex;
+  align-items:center;
+  gap:10px;
+  color:#a8a8b3;
+  font-size:12px;
+}
+.rad-wrap input[type=range]{width:140px;accent-color:#84c2ff}
+.rad-wrap output{
+  color:#fff;
+  font-weight:600;
+  font-variant-numeric:tabular-nums;
+  min-width:24px;
+  text-align:right;
+}
+.legend{
+  color:#98989f;
+  font-size:12px;
+  max-width:1120px;
+}
+
+/* ---------- Scène ---------- */
+.stage{
+  padding:20px 28px 40px;
+  display:flex;
+  justify-content:center;
+  align-items:flex-start;
+}
+
+/* =====================================================================
+   VARIABLES DES 3 DESIGNS × 2 THÈMES (strictement conformes à Socle)
+   ===================================================================== */
+
+/* 1. FLAT ROUND (sombre pastel / clair sable orange sable) */
+.app[data-d="round"][data-th="sombre"]{
+  --win-bg:#131316;
+  --card:#1c1c1f;
+  --raised:#232327;
+  --ctl:#2c2c31;
+  --ctl-h:#36363c;
+  --sel:#35353a;
+  --sunken:#0c0c0e;
+  --sep:rgba(255,255,255,.09);
+  --t:#f5f5f7;
+  --t2:#98989f;
+  --t3:#7c7c85;
+  --acc:#84c2ff;
+  --onacc:#062847;
+  --acctxt:#84c2ff;
+  --cta:#84c2ff;
+  --oncta:#062847;
+  --brand-m:#52d681;
+  --ok:#8ee6ad;
+  --ok-ink:#0e331c;
+  --warn:#f9cf87;
+  --warn-ink:#422804;
+  --p-cyan:#7dd3e8;   --p-cyan-ink:#092c36;
+  --p-mint:#8ee6ad;   --p-mint-ink:#0e331c;
+  --p-lav:#b8a9ff;    --p-lav-ink:#20164d;
+  --p-peach:#f9cf87;  --p-peach-ink:#422804;
+  --p-lilac:#e2a8f8;  --p-lilac-ink:#381147;
+  --p-coral:#f79d9d;  --p-coral-ink:#4a1010;
+  --rw:calc(var(--rr) * 1px + 4px);
+  --rb:calc(var(--rr) * 1px);
+  --rc:calc(max(6px, var(--rr) * 0.56px));
+  --rrow:calc(max(6px, var(--rr) * 0.65px));
+  --rch:999px;
+  --rfield:999px;
+  --frame-sh:0 24px 64px rgba(0,0,0,.55);
+  --bd:0.5px solid var(--sep);
+  --bar-h:36px;
+}
+.app[data-d="round"][data-th="clair"]{
+  --win-bg:#ece3d0;
+  --card:#f7f1e3;
+  --raised:#f7f1e3;
+  --ctl:#e1d6bd;
+  --ctl-h:#d6c8a8;
+  --sel:#dbcdae;
+  --sunken:#e6dcc4;
+  --sep:#d6c9ab;
+  --t:#2b2619;
+  --t2:#5c533d;
+  --t3:#6d634a;
+  --acc:#e78a4e;
+  --onacc:#1c180e;
+  --acctxt:#a8501c;
+  --cta:#e78a4e;
+  --oncta:#1c180e;
+  --brand-m:#1e7a3e;
+  --ok:#276038;
+  --ok-ink:#f7f1e3;
+  --warn:#764b06;
+  --warn-ink:#f7f1e3;
+  --p-cyan:#7dd3e8;   --p-cyan-ink:#092c36;
+  --p-mint:#8ee6ad;   --p-mint-ink:#0e331c;
+  --p-lav:#b8a9ff;    --p-lav-ink:#20164d;
+  --p-peach:#f9cf87;  --p-peach-ink:#422804;
+  --p-lilac:#e2a8f8;  --p-lilac-ink:#381147;
+  --p-coral:#f79d9d;  --p-coral-ink:#4a1010;
+  --rw:calc(var(--rr) * 1px + 4px);
+  --rb:calc(var(--rr) * 1px);
+  --rc:calc(max(6px, var(--rr) * 0.56px));
+  --rrow:calc(max(6px, var(--rr) * 0.65px));
+  --rch:999px;
+  --rfield:999px;
+  --frame-sh:0 24px 64px rgba(0,0,0,.28);
+  --bd:0.5px solid var(--sep);
+  --bar-h:36px;
+}
+
+/* 2. SOCLE STANDARD (sombre & clair sable, plat, dense, angles droits champs, bandeau Mix 2 52px) */
+.app[data-d="socle"][data-th="sombre"]{
+  --win-bg:#131316;
+  --card:#1c1c1f;
+  --raised:#232327;
+  --ctl:#2c2c31;
+  --ctl-h:#38383e;
+  --sel:#35353a;
+  --sunken:#0c0c0e;
+  --sep:#303035;
+  --t:#f5f5f7;
+  --t2:#98989f;
+  --t3:#8a8a92;
+  --acc:#0369a1;
+  --onacc:#ffffff;
+  --acctxt:#409cff;
+  --cta:#fbbf24;
+  --oncta:#1a1a1a;
+  --brand-m:#52d681;
+  --ok:#30d158;
+  --ok-ink:#0c2914;
+  --warn:#ff9f0a;
+  --warn-ink:#1a1a1a;
+  --p-cyan:#2c2c31;   --p-cyan-ink:#409cff;
+  --p-mint:#2c2c31;   --p-mint-ink:#30d158;
+  --p-lav:#2c2c31;    --p-lav-ink:#b8a9ff;
+  --p-peach:#2c2c31;  --p-peach-ink:#ff9f0a;
+  --p-lilac:#2c2c31;  --p-lilac-ink:#e2a8f8;
+  --p-coral:#2c2c31;  --p-coral-ink:#f79d9d;
+  --rw:8px;
+  --rb:4px;
+  --rc:4px;
+  --rrow:4px;
+  --rch:4px;
+  --rfield:0px;
+  --frame-sh:0 20px 56px rgba(0,0,0,.55);
+  --bd:1px solid var(--sep);
+  --bar-h:52px;
+}
+.app[data-d="socle"][data-th="clair"]{
+  --win-bg:#ece3d0;
+  --card:#f7f1e3;
+  --raised:#f7f1e3;
+  --ctl:#e1d6bd;
+  --ctl-h:#d8cbae;
+  --sel:#dbcdae;
+  --sunken:#e6dcc4;
+  --sep:#d6c9ab;
+  --t:#2b2619;
+  --t2:#5c533d;
+  --t3:#5f553e;
+  --acc:#0369a1;
+  --onacc:#ffffff;
+  --acctxt:#035a87;
+  --cta:#fbbf24;
+  --oncta:#1a1a1a;
+  --brand-m:#1e7a3e;
+  --ok:#276038;
+  --ok-ink:#f7f1e3;
+  --warn:#764b06;
+  --warn-ink:#f7f1e3;
+  --p-cyan:#e1d6bd;   --p-cyan-ink:#035a87;
+  --p-mint:#e1d6bd;   --p-mint-ink:#276038;
+  --p-lav:#e1d6bd;    --p-lav-ink:#4338a0;
+  --p-peach:#e1d6bd;  --p-peach-ink:#764b06;
+  --p-lilac:#e1d6bd;  --p-lilac-ink:#6e248a;
+  --p-coral:#e1d6bd;  --p-coral-ink:#9e2c1b;
+  --rw:8px;
+  --rb:4px;
+  --rc:4px;
+  --rrow:4px;
+  --rch:4px;
+  --rfield:0px;
+  --frame-sh:0 20px 56px rgba(0,0,0,.25);
+  --bd:1px solid var(--sep);
+  --bar-h:52px;
+}
+
+/* 3. FLAT MAT (modèle SOCiALS : panneaux posés à 8px, rayon 13/12, capsules mates, accent bleu système) */
+.app[data-d="mat"][data-th="sombre"]{
+  --win-bg:#131316;
+  --card:#1c1c1f;
+  --raised:#232327;
+  --ctl:rgba(255,255,255,.08);
+  --ctl-h:rgba(255,255,255,.12);
+  --sel:rgba(255,255,255,.15);
+  --sunken:#0c0c0e;
+  --sep:rgba(255,255,255,.09);
+  --t:#f5f5f7;
+  --t2:rgba(235,235,245,.66);
+  --t3:rgba(235,235,245,.46);
+  --acc:#0a84ff;
+  --onacc:#ffffff;
+  --acctxt:#409cff;
+  --cta:#0a84ff;
+  --oncta:#ffffff;
+  --brand-m:#52d681;
+  --ok:#30d158;
+  --ok-ink:#082410;
+  --warn:#ff9f0a;
+  --warn-ink:#1a1a1a;
+  --p-cyan:rgba(255,255,255,.08);   --p-cyan-ink:#f5f5f7;
+  --p-mint:rgba(255,255,255,.08);   --p-mint-ink:#f5f5f7;
+  --p-lav:rgba(255,255,255,.08);    --p-lav-ink:#f5f5f7;
+  --p-peach:rgba(255,255,255,.08);  --p-peach-ink:#f5f5f7;
+  --p-lilac:rgba(255,255,255,.08);  --p-lilac-ink:#f5f5f7;
+  --p-coral:rgba(255,255,255,.08);  --p-coral-ink:#f5f5f7;
+  --rw:14px;
+  --rb:12px;
+  --rc:999px;
+  --rrow:10px;
+  --rch:999px;
+  --rfield:999px;
+  --frame-sh:0 24px 64px rgba(0,0,0,.55);
+  --bd:0.5px solid var(--sep);
+  --bar-h:46px;
+}
+.app[data-d="mat"][data-th="clair"]{
+  --win-bg:#ece3d0;
+  --card:#f7f1e3;
+  --raised:#f7f1e3;
+  --ctl:rgba(43,38,25,.07);
+  --ctl-h:rgba(43,38,25,.11);
+  --sel:rgba(43,38,25,.13);
+  --sunken:#e6dcc4;
+  --sep:rgba(43,38,25,.13);
+  --t:#2b2619;
+  --t2:#5c533d;
+  --t3:#6d634a;
+  --acc:#007aff;
+  --onacc:#ffffff;
+  --acctxt:#0062cc;
+  --cta:#007aff;
+  --oncta:#ffffff;
+  --brand-m:#1e7a3e;
+  --ok:#276038;
+  --ok-ink:#ffffff;
+  --warn:#764b06;
+  --warn-ink:#ffffff;
+  --p-cyan:rgba(43,38,25,.07);   --p-cyan-ink:#2b2619;
+  --p-mint:rgba(43,38,25,.07);   --p-mint-ink:#2b2619;
+  --p-lav:rgba(43,38,25,.07);    --p-lav-ink:#2b2619;
+  --p-peach:rgba(43,38,25,.07);  --p-peach-ink:#2b2619;
+  --p-lilac:rgba(43,38,25,.07);  --p-lilac-ink:#2b2619;
+  --p-coral:rgba(43,38,25,.07);  --p-coral-ink:#2b2619;
+  --rw:14px;
+  --rb:12px;
+  --rc:999px;
+  --rrow:10px;
+  --rch:999px;
+  --rfield:999px;
+  --frame-sh:0 24px 64px rgba(0,0,0,.22);
+  --bd:0.5px solid var(--sep);
+  --bar-h:46px;
+}
+
+/* =====================================================================
+   CADRE FENÊTRE MACOS (1160 × 720)
+   ===================================================================== */
+.app{
+  background:var(--win-bg);
+  color:var(--t);
+  border-radius:var(--rw);
+  box-shadow:var(--frame-sh);
+  overflow:hidden;
+  position:relative;
+  transition:background .18s,color .18s,border-radius .15s;
+}
+.app[data-dev="mac"]{
+  width:1160px;
+  height:720px;
+  display:flex;
+  flex-direction:column;
+}
+
+/* Mode Huion Note E (8,4" IPS 1920×1200 -> 16:10 affiché en 1040×650 dans un châssis tablette sobre) */
+.tablet-bezel{
+  padding:0;
+  border-radius:0;
+  background:transparent;
+  transition:padding .2s,background .2s,border-radius .2s;
+}
+.tablet-bezel.is-tablet{
+  padding:16px 22px;
+  background:#18181b;
+  border-radius:28px;
+  box-shadow:0 28px 70px rgba(0,0,0,.6), inset 0 0 0 1px rgba(255,255,255,.08);
+}
+.app[data-dev="huion"]{
+  width:1040px;
+  height:650px;
+  border-radius:14px;
+  display:flex;
+  flex-direction:column;
+  box-shadow:none;
+}
+
+/* ---------- Barre de statut Android 15 (visible uniquement en mode Huion) ---------- */
+.android-status{
+  display:none;
+  height:28px;
+  padding:0 16px;
+  align-items:center;
+  justify-content:space-between;
+  font-size:11.5px;
+  font-weight:600;
+  color:var(--t2);
+  background:var(--win-bg);
+  border-bottom:var(--bd);
+  flex:none;
+  font-variant-numeric:tabular-nums;
+}
+.app[data-dev="huion"] .android-status{display:flex}
+.android-status .right{display:flex;align-items:center;gap:12px}
+.stylus-badge{
+  display:inline-flex;
+  align-items:center;
+  gap:5px;
+  padding:2px 8px;
+  border-radius:999px;
+  background:var(--ctl);
+  color:var(--acctxt);
+  font-size:11px;
+  font-weight:600;
+}
+.android-nav{
+  display:none;
+  height:20px;
+  align-items:center;
+  justify-content:center;
+  background:var(--win-bg);
+  flex:none;
+}
+.android-nav i{
+  width:136px;
+  height:4px;
+  border-radius:999px;
+  background:var(--t3);
+  opacity:.55;
+}
+.app[data-dev="huion"] .android-nav{display:flex}
+
+/* ---------- Barre de titre macOS ---------- */
+.mac-titlebar{
+  height:var(--bar-h);
+  padding:0 16px;
+  display:flex;
+  align-items:center;
+  gap:12px;
+  flex:none;
+  background:var(--raised);
+  border-bottom:var(--bd);
+}
+.app[data-dev="huion"] .mac-titlebar{display:none}
+/* En Flat Round : barre compacte 36px sur fond win-bg sans bordure dure */
+.app[data-d="round"] .mac-titlebar{
+  background:var(--win-bg);
+  border-bottom:0;
+  padding:0 14px;
+}
+/* En Flat Mat : la barre du haut fusionne dans la disposition en panneaux posés (modèle SOCiALS) */
+.app[data-d="mat"] .mac-titlebar{display:none}
+
+.lights{display:flex;gap:8px;align-items:center;flex:none}
+.lights i{width:12px;height:12px;border-radius:50%;display:block}
+.lights i:nth-child(1){background:#ff5f57}
+.lights i:nth-child(2){background:#febc2e}
+.lights i:nth-child(3){background:#28c840}
+.brand{
+  font-weight:750;
+  font-size:15px;
+  letter-spacing:.01em;
+  color:var(--t);
+  margin-left:6px;
+}
+.brand .m{color:var(--brand-m)}
+.title-meta{
+  margin-left:auto;
+  display:flex;
+  align-items:center;
+  gap:10px;
+  color:var(--t2);
+  font-size:12px;
+}
+.status-dot{
+  width:7px;height:7px;border-radius:50%;
+  background:var(--ok);
+  display:inline-block;
+}
+
+/* ---------- Corps principal 3 colonnes ---------- */
+.body-grid{
+  flex:1;
+  min-height:0;
+  display:grid;
+  grid-template-columns:248px 1fr 296px;
+}
+.app[data-dev="huion"] .body-grid{
+  grid-template-columns:228px 1fr 288px;
+}
+
+/* Spécificités de mise en page par design */
+.app[data-d="round"] .body-grid{
+  padding:0 8px 8px;
+  gap:8px;
+}
+.app[data-d="mat"] .body-grid{
+  padding:8px;
+  gap:8px;
+  grid-template-columns:256px 1fr 296px;
+}
+.app[data-d="mat"][data-dev="huion"] .body-grid{
+  grid-template-columns:228px 1fr 288px;
+}
+
+/* ---------- Colonne gauche : Barre latérale ---------- */
+.sidebar{
+  background:var(--raised);
+  border-right:var(--bd);
+  display:flex;
+  flex-direction:column;
+  min-height:0;
+  padding:12px;
+  gap:14px;
+  position:relative;
+  overflow:hidden;
+}
+.app[data-d="round"] .sidebar,
+.app[data-d="mat"] .sidebar{
+  border-right:0;
+  border:var(--bd);
+  border-radius:var(--rb);
+}
+.app[data-d="mat"] .sidebar{
+  border-radius:13px;
+  padding:0 10px 10px;
+  gap:12px;
+}
+
+/* Filigrane Socle standard dans la colonne de gauche */
+.watermark{
+  display:none;
+  position:absolute;
+  right:-34px;
+  bottom:-36px;
+  width:220px;
+  height:220px;
+  color:var(--t);
+  opacity:.05;
+  pointer-events:none;
+}
+.app[data-d="socle"] .watermark{display:block}
+
+/* En-tête de panneau latéral en Flat Mat (feux de fenêtre intégrés à la rangée du haut 46px) */
+.mat-side-top{
+  display:none;
+  height:46px;
+  align-items:center;
+  justify-content:space-between;
+  padding:0 4px;
+  flex:none;
+}
+.app[data-d="mat"][data-dev="mac"] .mat-side-top{display:flex}
+
+/* En-tête de panneau latéral sur Huion (marque mSCUMM) */
+.huion-side-top{
+  display:none;
+  height:36px;
+  align-items:center;
+  justify-content:space-between;
+  padding:0 4px;
+  flex:none;
+}
+.app[data-dev="huion"] .huion-side-top{display:flex}
+
+.sec-title{
+  font-size:11px;
+  font-weight:600;
+  letter-spacing:.04em;
+  text-transform:uppercase;
+  color:var(--t2);
+  padding:0 8px 6px;
+}
+.nav-list{display:flex;flex-direction:column;gap:2px}
+.nav-item{
+  height:34px;
+  padding:0 10px;
+  border-radius:var(--rrow);
+  display:flex;
+  align-items:center;
+  gap:9px;
+  color:var(--t);
+  font-size:13px;
+  font-weight:500;
+  text-align:left;
+  transition:background .14s;
+}
+.nav-item:hover{background:var(--ctl)}
+.nav-item.on{background:var(--sel);font-weight:600}
+.nav-item .cnt{
+  margin-left:auto;
+  font-size:11.5px;
+  color:var(--t2);
+  font-variant-numeric:tabular-nums;
+}
+.nav-item svg{width:16px;height:16px;flex:none;color:var(--t2)}
+.nav-item.on svg{color:var(--acctxt)}
+
+/* Grille symétrique 2×3 de pastilles moteurs (ZÉRO ligne orpheline) */
+.engine-grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:6px;
+}
+.epill{
+  height:30px;
+  padding:0 10px;
+  border-radius:var(--rch);
+  background:var(--ctl);
+  color:var(--t);
+  font-size:12px;
+  font-weight:500;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:5px;
+  transition:background .14s,color .14s;
+  white-space:nowrap;
+}
+.epill:hover{background:var(--ctl-h)}
+.epill.on{background:var(--acc);color:var(--onacc);font-weight:600}
+
+/* Encart dossier local (centré selon règle Socle « Encarts de résumé centrés ») */
+.folder-box{
+  margin-top:auto;
+  background:var(--card);
+  border:var(--bd);
+  border-radius:var(--rc);
+  padding:12px 10px;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  text-align:center;
+  gap:6px;
+}
+.app[data-d="socle"] .folder-box{background:var(--sunken)}
+.app[data-d="mat"] .folder-box{background:var(--ctl);border:0;border-radius:10px}
+.folder-box .flabel{font-size:11px;font-weight:600;color:var(--t2);text-transform:uppercase;letter-spacing:.03em}
+.folder-box .fpath{
+  font-family:var(--font-mono);
+  font-size:11.5px;
+  color:var(--acctxt);
+  word-break:break-all;
+}
+.folder-box .fbtn{
+  margin-top:2px;
+  height:28px;
+  padding:0 12px;
+  border-radius:var(--rc);
+  background:var(--ctl);
+  color:var(--t);
+  font-size:12px;
+  font-weight:500;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:6px;
+}
+.app[data-d="mat"] .folder-box .fbtn{background:var(--raised)}
+.folder-box .fbtn:hover{background:var(--ctl-h)}
+
+.side-footer{
+  display:flex;
+  align-items:center;
+  gap:8px;
+  padding-top:2px;
+}
+.btn-add{
+  flex:1;
+  min-width:0;
+  height:34px;
+  padding:0 10px;
+  border-radius:var(--rc);
+  background:var(--ctl);
+  color:var(--t);
+  font-size:12.5px;
+  font-weight:500;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:6px;
+  white-space:nowrap;
+}
+.btn-add:hover{background:var(--ctl-h)}
+.btn-add svg{width:15px;height:15px;color:var(--acctxt)}
+.btn-icon{
+  width:34px;
+  height:34px;
+  border-radius:var(--rc);
+  background:var(--ctl);
+  color:var(--t2);
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  flex:none;
+}
+.btn-icon:hover{background:var(--ctl-h);color:var(--t)}
+.btn-icon svg{width:16px;height:16px}
+
+/* ---------- Colonne centrale : Bibliothèque ---------- */
+.center-col{
+  display:flex;
+  flex-direction:column;
+  min-width:0;
+  min-height:0;
+  background:var(--win-bg);
+}
+/* En Flat Mat : bande de capsules flottantes au-dessus de la carte */
+.mat-top-capsules{
+  display:none;
+  height:46px;
+  margin-bottom:8px;
+  align-items:center;
+  gap:10px;
+  flex:none;
+}
+.app[data-d="mat"] .mat-top-capsules{display:flex}
+.mat-capsule{
+  height:38px;
+  padding:0 14px;
+  border-radius:999px;
+  background:var(--raised);
+  border:var(--bd);
+  display:inline-flex;
+  align-items:center;
+  gap:9px;
+  font-size:13px;
+  font-weight:600;
+}
+.mat-capsule .sub{font-size:11.5px;font-weight:400;color:var(--t2)}
+.mat-capsule.search-cap{
+  flex:1;
+  padding:0 14px;
+  color:var(--t2);
+  font-weight:400;
+}
+.mat-capsule.search-cap input{
+  flex:1;
+  border:0;
+  background:none;
+  outline:none;
+  color:var(--t);
+  font-size:13px;
+}
+
+.center-card{
+  flex:1;
+  min-height:0;
+  display:flex;
+  flex-direction:column;
+  background:var(--card);
+  border-right:var(--bd);
+  padding:16px;
+  gap:12px;
+  overflow:hidden;
+}
+.app[data-d="round"] .center-card,
+.app[data-d="mat"] .center-card{
+  border-right:0;
+  border:var(--bd);
+  border-radius:var(--rb);
+}
+
+.page-head{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  flex:none;
+}
+.page-head h2{font-size:17px;font-weight:700;letter-spacing:-.01em}
+.page-head .count{color:var(--t2);font-size:12.5px;font-weight:400;margin-left:8px;font-variant-numeric:tabular-nums}
+.head-actions{display:flex;align-items:center;gap:8px}
+.view-seg{
+  display:inline-flex;
+  background:var(--sunken);
+  border-radius:var(--rc);
+  padding:2px;
+  gap:2px;
+}
+.app[data-d="mat"] .view-seg{background:var(--ctl);border-radius:999px}
+.view-seg button{
+  height:28px;
+  padding:0 11px;
+  border-radius:calc(var(--rc) - 2px);
+  font-size:12px;
+  font-weight:500;
+  color:var(--t2);
+  display:inline-flex;
+  align-items:center;
+  gap:5px;
+}
+.app[data-d="mat"] .view-seg button{border-radius:999px}
+.view-seg button.on{background:var(--ctl-h);color:var(--t);font-weight:600}
+.app[data-d="round"] .view-seg button.on{background:var(--acc);color:var(--onacc)}
+.app[data-d="socle"] .view-seg button.on{background:var(--acc);color:var(--onacc)}
+
+/* Barre de recherche */
+.search-bar{
+  display:flex;
+  align-items:center;
+  gap:8px;
+  flex:none;
+}
+.app[data-d="mat"] .search-bar{display:none}
+.search-input-wrap{
+  flex:1;
+  height:36px;
+  background:var(--sunken);
+  border-radius:var(--rfield);
+  padding:0 12px;
+  display:flex;
+  align-items:center;
+  gap:8px;
+  color:var(--t2);
+}
+.app[data-d="round"] .search-input-wrap{background:var(--ctl)}
+.search-input-wrap svg{width:15px;height:15px;flex:none}
+.search-input-wrap input{
+  flex:1;
+  border:0;
+  background:none;
+  outline:none;
+  color:var(--t);
+  font-size:13px;
+}
+.search-input-wrap input::placeholder{color:var(--t2)}
+.btn-sec{
+  height:36px;
+  padding:0 12px;
+  border-radius:var(--rc);
+  background:var(--ctl);
+  color:var(--t);
+  font-size:12.5px;
+  font-weight:500;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:6px;
+  white-space:nowrap;
+}
+.btn-sec:hover{background:var(--ctl-h)}
+
+/* Liste des jeux (règle stricte : nom sur 1 ligne, sélection par fond neutre, ZÉRO contour) */
+.games-list{
+  flex:1;
+  min-height:0;
+  overflow-y:auto;
+  display:flex;
+  flex-direction:column;
+  gap:4px;
+  padding-right:2px;
+}
+.games-list.grid-mode{
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:8px;
+  align-content:start;
+}
+.game-row{
+  display:grid;
+  grid-template-columns:40px minmax(0,1fr) auto;
+  gap:12px;
+  align-items:center;
+  padding:9px 11px;
+  border-radius:var(--rrow);
+  background:transparent;
+  text-align:left;
+  width:100%;
+  transition:background .13s;
+}
+.game-row:hover{background:var(--ctl)}
+.game-row.on{background:var(--sel)}
+/* Mode Grille */
+.games-list.grid-mode .game-row{
+  grid-template-columns:44px minmax(0,1fr);
+  grid-template-rows:auto auto;
+  background:var(--raised);
+  padding:12px;
+  gap:8px 11px;
+}
+.app[data-d="mat"] .games-list.grid-mode .game-row{background:var(--ctl)}
+.games-list.grid-mode .game-row:hover{background:var(--ctl-h)}
+.games-list.grid-mode .game-row.on{background:var(--sel)}
+.games-list.grid-mode .game-meta{
+  grid-column:1 / -1;
+  justify-content:space-between;
+  flex-direction:row;
+  align-items:center;
+  padding-top:4px;
+  border-top:var(--bd);
+}
+
+.cover{
+  width:40px;
+  height:40px;
+  border-radius:calc(var(--rc) * 0.85);
+  display:grid;
+  place-items:center;
+  font-weight:750;
+  font-size:13px;
+  letter-spacing:.02em;
+  flex:none;
+}
+.game-info{min-width:0}
+.game-title{
+  font-size:13.5px;
+  font-weight:600;
+  color:var(--t);
+  white-space:nowrap;
+  overflow:hidden;
+  text-overflow:ellipsis;
+  display:block;
+}
+.game-sub{
+  font-size:12px;
+  color:var(--t2);
+  white-space:nowrap;
+  overflow:hidden;
+  text-overflow:ellipsis;
+  margin-top:2px;
+}
+.game-meta{
+  display:flex;
+  flex-direction:column;
+  align-items:flex-end;
+  gap:4px;
+  flex:none;
+}
+.eng-tag{
+  font-size:11px;
+  font-weight:600;
+  padding:2px 8px;
+  border-radius:var(--rch);
+  line-height:1.4;
+}
+.play-time{
+  font-size:11.5px;
+  color:var(--t2);
+  font-variant-numeric:tabular-nums;
+}
+
+/* Couleurs pastilles moteur selon design (Flat Round = pastel + encre ; Socle/Mat = neutre + texte) */
+.c-cyan{background:var(--p-cyan);color:var(--p-cyan-ink)}
+.c-mint{background:var(--p-mint);color:var(--p-mint-ink)}
+.c-lav{background:var(--p-lav);color:var(--p-lav-ink)}
+.c-peach{background:var(--p-peach);color:var(--p-peach-ink)}
+.c-lilac{background:var(--p-lilac);color:var(--p-lilac-ink)}
+.c-coral{background:var(--p-coral);color:var(--p-coral-ink)}
+
+/* En Flat Round sombre : tuiles et pastilles lisibles sans fond marron ni criard */
+.app[data-d="round"][data-th="sombre"] .eng-tag.c-cyan{background:#2c2c31;color:#7dd3e8}
+.app[data-d="round"][data-th="sombre"] .eng-tag.c-mint{background:#2c2c31;color:#8ee6ad}
+.app[data-d="round"][data-th="sombre"] .eng-tag.c-lav{background:#2c2c31;color:#b8a9ff}
+.app[data-d="round"][data-th="sombre"] .eng-tag.c-peach{background:#2c2c31;color:#f9cf87}
+.app[data-d="round"][data-th="sombre"] .eng-tag.c-lilac{background:#2c2c31;color:#e2a8f8}
+.app[data-d="round"][data-th="sombre"] .eng-tag.c-coral{background:#2c2c31;color:#f79d9d}
+
+/* ---------- Colonne droite : Panneau de détail ---------- */
+.detail{
+  background:var(--raised);
+  display:flex;
+  flex-direction:column;
+  padding:16px;
+  gap:14px;
+  min-height:0;
+  overflow-y:auto;
+}
+.app[data-d="round"] .detail,
+.app[data-d="mat"] .detail{
+  border:var(--bd);
+  border-radius:var(--rb);
+}
+.detail-hero{
+  display:flex;
+  gap:12px;
+  align-items:center;
+}
+.detail-cover{
+  width:56px;
+  height:56px;
+  border-radius:var(--rc);
+  display:grid;
+  place-items:center;
+  font-size:18px;
+  font-weight:800;
+  flex:none;
+}
+.detail-hero h3{
+  font-size:15px;
+  font-weight:700;
+  line-height:1.25;
+  color:var(--t);
+}
+.detail-hero p{
+  font-size:12px;
+  color:var(--t2);
+  margin-top:3px;
+}
+
+.cta-group{
+  display:flex;
+  gap:8px;
+}
+.btn-primary{
+  flex:1;
+  height:38px;
+  padding:0 16px;
+  border-radius:var(--rc);
+  background:var(--cta);
+  color:var(--oncta);
+  font-size:13px;
+  font-weight:650;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:7px;
+}
+.btn-primary:hover{filter:brightness(1.06)}
+.app[data-d="socle"] .btn-primary{
+  text-transform:uppercase;
+  letter-spacing:.04em;
+  font-size:12px;
+}
+.btn-fav{
+  width:38px;
+  height:38px;
+  border-radius:var(--rc);
+  background:var(--ctl);
+  color:var(--t2);
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  flex:none;
+}
+.btn-fav.on{background:var(--sel);color:var(--acctxt)}
+.btn-fav:hover{background:var(--ctl-h)}
+
+.detail-card{
+  background:var(--card);
+  border:var(--bd);
+  border-radius:var(--rc);
+  padding:11px 12px;
+  display:flex;
+  flex-direction:column;
+  gap:8px;
+}
+.app[data-d="mat"] .detail-card{background:var(--ctl);border:0;border-radius:10px}
+.detail-card h4{
+  font-size:11px;
+  font-weight:600;
+  text-transform:uppercase;
+  letter-spacing:.04em;
+  color:var(--t2);
+}
+.save-item{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:8px;
+  padding:6px 8px;
+  border-radius:calc(var(--rc) - 2px);
+  background:var(--ctl);
+  font-size:12px;
+}
+.app[data-d="mat"] .save-item{background:var(--raised)}
+.save-item .sname{
+  font-weight:500;
+  color:var(--t);
+  white-space:nowrap;
+  overflow:hidden;
+  text-overflow:ellipsis;
+}
+.save-item .sdate{
+  font-size:11px;
+  color:var(--t2);
+  flex:none;
+  font-variant-numeric:tabular-nums;
+}
+.kv-row{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+  font-size:12px;
+  padding:2px 0;
+}
+.kv-row span:first-child{color:var(--t2);flex:none}
+.kv-row b{font-weight:600;color:var(--t);font-variant-numeric:tabular-nums;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:right}
+.kv-row b.val{color:var(--acctxt)}
+
+/* Bloc Stylet PW510 (spécifique Huion Note E) + compacité panneau droit tablette */
+.stylus-card{display:none}
+.app[data-dev="huion"] .stylus-card{display:flex}
+.app[data-dev="huion"] .detail{padding:12px;gap:9px}
+.app[data-dev="huion"] .detail-hero{gap:10px}
+.app[data-dev="huion"] .detail-cover{width:46px;height:46px;font-size:15px}
+.app[data-dev="huion"] .detail-card{padding:9px 10px;gap:5px}
+.app[data-dev="huion"] .save-item{padding:4px 8px;font-size:11.5px}
+.app[data-dev="huion"] .kv-row{font-size:11.5px;padding:1px 0}
+.app[data-dev="huion"] .btn-primary,
+.app[data-dev="huion"] .btn-fav{height:34px}
+.app[data-dev="huion"] .sidebar{padding:10px;gap:10px}
+.app[data-dev="huion"] .folder-box{padding:9px 8px;gap:4px}
+
+/* Pied de liste */
+.list-foot{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  font-size:11.5px;
+  color:var(--t2);
+  padding-top:6px;
+  border-top:var(--bd);
+  flex:none;
+  font-variant-numeric:tabular-nums;
+}
+</style>
+</head>
+<body>
+
+<header class="chrome">
+  <div class="chrome-top">
+    <h1><span class="brand-m">m</span>SCUMM — Maquettes comparatives</h1>
+    <span class="sub">Même écran principal dans les 3 designs de Socle · Fork ScummVM 2026.4.0 (Mac Swift &amp; Huion Note E)</span>
+  </div>
+  <div class="chrome-controls">
+    <nav class="tabs" id="designTabs" aria-label="Choix du design">
+      <button data-d="round" class="on">Flat Round</button>
+      <button data-d="socle">Socle standard</button>
+      <button data-d="mat">Flat Mat</button>
+    </nav>
+
+    <div class="seg" id="deviceSeg" aria-label="Plateforme">
+      <button data-dev="mac" class="on">macOS (Swift)</button>
+      <button data-dev="huion">Huion Note E (Android)</button>
+    </div>
+
+    <div class="seg" id="themeSeg" aria-label="Thème">
+      <button data-th="sombre" class="on">Sombre</button>
+      <button data-th="clair">Clair sable</button>
+    </div>
+
+    <div class="rad-wrap" id="radWrap">
+      <label for="rr">Arrondis</label>
+      <input type="range" id="rr" min="0" max="28" value="16">
+      <output id="rrv">16</output>
+      <div class="seg" id="presets">
+        <button data-v="0">Carré</button>
+        <button data-v="10">Doux</button>
+        <button data-v="16" class="on">Rond</button>
+        <button data-v="24">Très rond</button>
+      </div>
+    </div>
+  </div>
+  <p class="legend" id="legend"></p>
+</header>
+
+<main class="stage">
+  <div class="tablet-bezel" id="bezel">
+    <section class="app" id="app" data-d="round" data-th="sombre" data-dev="mac" aria-label="Aperçu mSCUMM">
+
+      <!-- Barre statut Android 15 (Huion Note E) -->
+      <div class="android-status">
+        <span>02:18</span>
+        <span class="stylus-badge">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 3a2.85 2.85 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/></svg>
+          Stylet PW510 · Survol actif
+        </span>
+        <div class="right">
+          <span>Huion Note E · 1920×1200</span>
+          <span>94 %</span>
+        </div>
+      </div>
+
+      <!-- Barre de titre macOS (Flat Round 36px / Socle Mix 2 52px) -->
+      <div class="mac-titlebar">
+        <div class="lights"><i></i><i></i><i></i></div>
+        <div class="brand"><span class="m">m</span>SCUMM</div>
+        <div class="title-meta">
+          <span class="status-dot"></span>
+          <span>Moteur ScummVM 2026.4.0 · Local uniquement</span>
+        </div>
+      </div>
+
+      <!-- Corps 3 colonnes -->
+      <div class="body-grid">
+
+        <!-- BARRE LATÉRALE -->
+        <aside class="sidebar">
+          <!-- Filigrane Socle standard -->
+          <svg class="watermark" viewBox="0 0 100 100" fill="currentColor" aria-hidden="true">
+            <path d="M18 76V24h16l16 24 16-24h16v52H67V47L50 72 33 47v29H18z"/>
+          </svg>
+
+          <!-- Haut Flat Mat (macOS) -->
+          <div class="mat-side-top">
+            <div class="lights"><i></i><i></i><i></i></div>
+            <div class="brand" style="margin-left:0;font-size:14px"><span class="m">m</span>SCUMM</div>
+            <button class="btn-icon" style="width:28px;height:28px" title="Réduire la barre" aria-label="Réduire la barre">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><line x1="9" y1="4" x2="9" y2="20"/></svg>
+            </button>
+          </div>
+
+          <!-- Haut Huion Note E -->
+          <div class="huion-side-top">
+            <div class="brand" style="margin-left:0"><span class="m">m</span>SCUMM</div>
+            <span style="font-size:11px;color:var(--t2)">v2026.4</span>
+          </div>
+
+          <div>
+            <div class="sec-title">Bibliothèque</div>
+            <div class="nav-list" id="navList">
+              <button class="nav-item on" data-filter="all">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+                <span>Tous les jeux</span>
+                <span class="cnt" id="cntAll">8</span>
+              </button>
+              <button class="nav-item" data-filter="fav">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                <span>Favoris</span>
+                <span class="cnt" id="cntFav">3</span>
+              </button>
+              <button class="nav-item" data-filter="recent">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15 15"/></svg>
+                <span>Récents</span>
+                <span class="cnt" id="cntRecent">4</span>
+              </button>
+            </div>
+          </div>
+
+          <div>
+            <div class="sec-title">Moteurs</div>
+            <div class="engine-grid" id="engineGrid">
+              <button class="epill on" data-eng="all">Tous</button>
+              <button class="epill" data-eng="SCUMM">SCUMM</button>
+              <button class="epill" data-eng="SCI">SCI</button>
+              <button class="epill" data-eng="Revolution">Revolution</button>
+              <button class="epill" data-eng="Grim">Grim</button>
+              <button class="epill" data-eng="Mohawk">Mohawk</button>
+            </div>
+          </div>
+
+          <div class="folder-box">
+            <span class="flabel" id="folderLabel">Dossier des jeux</span>
+            <span class="fpath" id="folderPath">~/Jeux/ScummVM</span>
+            <button class="fbtn" id="scanBtn">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><polyline points="21 3 21 9 15 9"/></svg>
+              <span>Analyser le dossier</span>
+            </button>
+          </div>
+
+          <div class="side-footer">
+            <button class="btn-add" id="addBtn">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+              <span>Ajouter un jeu…</span>
+            </button>
+            <button class="btn-icon" title="Réglages" aria-label="Réglages">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><line x1="4" y1="8" x2="20" y2="8"/><circle cx="9" cy="8" r="2.5" fill="var(--raised)"/><line x1="4" y1="16" x2="20" y2="16"/><circle cx="15" cy="16" r="2.5" fill="var(--raised)"/></svg>
+            </button>
+          </div>
+        </aside>
+
+        <!-- ZONE CENTRALE -->
+        <div class="center-col">
+          <!-- Capsules Flat Mat (modèle SOCiALS) -->
+          <div class="mat-top-capsules">
+            <div class="mat-capsule">
+              <span>Bibliothèque</span>
+              <span class="sub" id="matCount">8 jeux</span>
+            </div>
+            <div class="mat-capsule search-cap">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><line x1="20" y1="20" x2="16.65" y2="16.65"/></svg>
+              <input type="text" id="matSearch" placeholder="Rechercher un jeu ou un moteur…">
+            </div>
+          </div>
+
+          <div class="center-card">
+            <div class="page-head">
+              <div>
+                <h2 style="display:inline">Bibliothèque</h2>
+                <span class="count" id="listCount">8 jeux détectés</span>
+              </div>
+              <div class="head-actions">
+                <div class="view-seg" id="viewSeg">
+                  <button data-v="list" class="on">Liste</button>
+                  <button data-v="grid">Grille</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="search-bar">
+              <div class="search-input-wrap">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><line x1="20" y1="20" x2="16.65" y2="16.65"/></svg>
+                <input type="text" id="searchInput" placeholder="Rechercher un jeu ou un moteur…">
+              </div>
+              <button class="btn-sec" id="sortBtn">Tri : Récents ▾</button>
+            </div>
+
+            <div class="games-list" id="gamesList"></div>
+
+            <div class="list-foot">
+              <span id="footSummary">8 jeux sur 8 affichés</span>
+              <span id="footEngine">ScummVM 2026.4.0 · ARM64 natif</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- PANNEAU DE DÉTAIL -->
+        <aside class="detail" id="detailPane"></aside>
+
+      </div>
+
+      <!-- Barre de geste Android 15 (Huion Note E) -->
+      <div class="android-nav"><i></i></div>
+
+    </section>
+  </div>
+</main>
+
+<script>
+const GAMES = [
+  {
+    id:'monkey1', code:'MI', title:'The Secret of Monkey Island', studio:'LucasArts', year:1990,
+    engine:'SCUMM', engineDetail:'SCUMM v5 (CD Talkie)', color:'c-cyan', lang:'FR',
+    hours:'14 h 20', recent:true, fav:true, audio:'MT-32 émulé', render:'Pixels nets · 4:3',
+    folder:'monkey1-fr',
+    saves:[
+      {slot:'Slot 3', label:'Île de Mêlée — Scumm Bar', date:'Hier, 22:14'},
+      {slot:'Slot 2', label:'Manoir du gouverneur', date:'11 déc.'},
+      {slot:'Slot 1', label:'Entrée du village', date:'9 déc.'}
+    ]
+  },
+  {
+    id:'tentacle', code:'DT', title:'Day of the Tentacle', studio:'LucasArts', year:1993,
+    engine:'SCUMM', engineDetail:'SCUMM v6 (CD)', color:'c-cyan', lang:'FR',
+    hours:'8 h 45', recent:true, fav:true, audio:'FluidSynth', render:'Pixels nets · 4:3',
+    folder:'dott-fr',
+    saves:[
+      {slot:'Slot 4', label:'Labo du Dr Fred (présent)', date:'12 déc.'},
+      {slot:'Slot 3', label:'Auberge coloniale (Hoagie)', date:'10 déc.'}
+    ]
+  },
+  {
+    id:'sword1', code:'CB', title:'Les Chevaliers de Baphomet', studio:'Revolution', year:1996,
+    engine:'Revolution', engineDetail:'Broken Sword 1', color:'c-lav', lang:'FR',
+    hours:'11 h 10', recent:true, fav:true, audio:'Stéréo natif', render:'Bilinéaire doux · 4:3',
+    folder:'sword1-fr',
+    saves:[
+      {slot:'Slot 5', label:'Café de la Chandelle Verte', date:'10 déc.'},
+      {slot:'Slot 4', label:'Appartement de Nicole', date:'8 déc.'}
+    ]
+  },
+  {
+    id:'grim', code:'GF', title:'Grim Fandango', studio:'LucasArts', year:1998,
+    engine:'Grim', engineDetail:'GrimE 3D', color:'c-peach', lang:'FR',
+    hours:'5 h 30', recent:true, fav:false, audio:'iMUSE', render:'OpenGL · 4:3',
+    folder:'grim-fr',
+    saves:[
+      {slot:'Slot 2', label:'Rubacava — Calavera Café', date:'7 déc.'},
+      {slot:'Slot 1', label:'Département de la Mort', date:'5 déc.'}
+    ]
+  },
+  {
+    id:'ft', code:'FT', title:'Full Throttle', studio:'LucasArts', year:1995,
+    engine:'SCUMM', engineDetail:'SCUMM v7 (INSANE)', color:'c-cyan', lang:'FR',
+    hours:'3 h 15', recent:false, fav:false, audio:'iMUSE', render:'Pixels nets · 4:3',
+    folder:'fullthrottle-fr',
+    saves:[
+      {slot:'Slot 1', label:'Relais Kickstand', date:'2 déc.'}
+    ]
+  },
+  {
+    id:'gk1', code:'GK', title:'Gabriel Knight: Sins of the Fathers', studio:'Sierra', year:1993,
+    engine:'SCI', engineDetail:'SCI 1.1', color:'c-mint', lang:'EN/FR',
+    hours:'2 h 05', recent:false, fav:false, audio:'MT-32 émulé', render:'Pixels nets · 4:3',
+    folder:'gk1-cd',
+    saves:[
+      {slot:'Slot 1', label:'Librairie St. George — Jour 2', date:'29 nov.'}
+    ]
+  },
+  {
+    id:'myst', code:'MY', title:'Myst: Masterpiece Edition', studio:'Cyan', year:2000,
+    engine:'Mohawk', engineDetail:'Mohawk (24-bit)', color:'c-lilac', lang:'FR',
+    hours:'0 h 40', recent:false, fav:false, audio:'Stéréo natif', render:'Bilinéaire · 4:3',
+    folder:'myst-me-fr',
+    saves:[
+      {slot:'Slot 1', label:'Bibliothèque de Myst', date:'24 nov.'}
+    ]
+  },
+  {
+    id:'sky', code:'BS', title:'Beneath a Steel Sky', studio:'Revolution', year:1994,
+    engine:'Revolution', engineDetail:'Virtual Theatre (CD)', color:'c-lav', lang:'FR',
+    hours:'Nouveau', recent:false, fav:false, audio:'AdLib / OPL', render:'Pixels nets · 4:3',
+    folder:'sky-cd-fr',
+    saves:[]
+  }
+];
+
+const LEGENDS = {
+  round: 'Flat Round : surfaces mates, arrondis réglables, pastilles pastel (bleu pastel en sombre, orange sable en clair sable), barre de titre compacte 36 px, aucun contour de sélection.',
+  socle: 'Socle standard : plat, dense, filet 1 px, bandeau Mix 2 de 52 px, filigrane en barre latérale, champs à angles droits, bouton principal ambre unique.',
+  mat:   'Flat Mat (modèle SOCiALS) : panneaux mats posés à 8 px avec filet 0,5 px, boutons de fenêtre intégrés au panneau, capsules mates en haut, accent bleu système.'
+};
+
+let state = {
+  design: 'round',
+  theme: 'sombre',
+  device: 'mac',
+  filter: 'all',
+  engine: 'all',
+  view: 'list',
+  sort: 'recent',
+  query: '',
+  selectedId: 'monkey1'
+};
+
+const appEl = document.getElementById('app');
+const bezelEl = document.getElementById('bezel');
+const legendEl = document.getElementById('legend');
+const radWrap = document.getElementById('radWrap');
+const rr = document.getElementById('rr');
+const rrv = document.getElementById('rrv');
+const gamesList = document.getElementById('gamesList');
+const detailPane = document.getElementById('detailPane');
+const searchInput = document.getElementById('searchInput');
+const matSearch = document.getElementById('matSearch');
+
+function filteredGames(){
+  const q = state.query.trim().toLowerCase();
+  let list = GAMES.filter(g => {
+    if (state.filter === 'fav' && !g.fav) return false;
+    if (state.filter === 'recent' && !g.recent) return false;
+    if (state.engine !== 'all' && g.engine !== state.engine) return false;
+    if (q && !(g.title.toLowerCase().includes(q) || g.engine.toLowerCase().includes(q) || g.studio.toLowerCase().includes(q))) return false;
+    return true;
+  });
+  if (state.sort === 'alpha') list = [...list].sort((a,b) => a.title.localeCompare(b.title,'fr'));
+  if (state.sort === 'year')  list = [...list].sort((a,b) => a.year - b.year);
+  return list;
+}
+
+function renderList(){
+  const list = filteredGames();
+  gamesList.classList.toggle('grid-mode', state.view === 'grid');
+  document.getElementById('listCount').textContent = `${list.length} jeu${list.length>1?'x':''} détecté${list.length>1?'s':''}`;
+  document.getElementById('matCount').textContent = `${list.length} jeu${list.length>1?'x':''}`;
+  document.getElementById('footSummary').textContent = `${list.length} jeu${list.length>1?'x':''} sur ${GAMES.length} affichés`;
+  document.getElementById('cntAll').textContent = GAMES.length;
+  document.getElementById('cntFav').textContent = GAMES.filter(g=>g.fav).length;
+  document.getElementById('cntRecent').textContent = GAMES.filter(g=>g.recent).length;
+
+  if (!list.some(g => g.id === state.selectedId) && list.length){
+    state.selectedId = list[0].id;
+  }
+
+  gamesList.innerHTML = list.map(g => `
+    <button class="game-row ${g.id===state.selectedId?'on':''}" data-id="${g.id}">
+      <span class="cover ${g.color}">${g.code}</span>
+      <span class="game-info">
+        <span class="game-title" title="${g.title}">${g.title}</span>
+        <span class="game-sub">${g.studio} · ${g.year} · ${g.lang}${g.saves.length?` · ${g.saves.length} sauv.`:''}</span>
+      </span>
+      <span class="game-meta">
+        <span class="eng-tag ${g.color}">${g.engine}</span>
+        <span class="play-time">${g.hours}</span>
+      </span>
+    </button>
+  `).join('') || `<div style="padding:28px;text-align:center;color:var(--t2)">Aucun jeu ne correspond à ce filtre.</div>`;
+
+  gamesList.querySelectorAll('.game-row').forEach(btn => {
+    btn.onclick = () => {
+      state.selectedId = btn.dataset.id;
+      renderList();
+      renderDetail();
+    };
+  });
+}
+
+function renderDetail(){
+  const g = GAMES.find(x => x.id === state.selectedId) || GAMES[0];
+  const basePath = state.device === 'huion' ? '/Games/Scummvm/' : '~/Jeux/ScummVM/';
+  const ctaLabel = g.saves.length ? `Reprendre · ${g.saves[0].slot}` : 'Lancer le jeu';
+  const visibleSaves = state.device === 'huion' ? g.saves.slice(0, 2) : g.saves;
+  const savesHtml = visibleSaves.length
+    ? visibleSaves.map(s => `<div class="save-item"><span class="sname">${s.slot} — ${s.label}</span><span class="sdate">${s.date}</span></div>`).join('')
+    : `<div style="font-size:12px;color:var(--t2);padding:4px 0">Aucune sauvegarde locale pour ce jeu.</div>`;
+
+  detailPane.innerHTML = `
+    <div class="detail-hero">
+      <div class="detail-cover ${g.color}">${g.code}</div>
+      <div style="min-width:0">
+        <h3>${g.title}</h3>
+        <p>${g.studio} · ${g.year} · ${g.lang}</p>
+      </div>
+    </div>
+
+    <div class="cta-group">
+      <button class="btn-primary">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"/></svg>
+        <span>${ctaLabel}</span>
+      </button>
+      <button class="btn-fav ${g.fav?'on':''}" id="toggleFav" title="${g.fav?'Retirer des favoris':'Ajouter aux favoris'}" aria-label="Favori">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="${g.fav?'currentColor':'none'}" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+      </button>
+    </div>
+
+    <div class="detail-card">
+      <h4>Sauvegardes locales</h4>
+      ${savesHtml}
+    </div>
+
+    <div class="detail-card">
+      <h4>Configuration du jeu</h4>
+      <div class="kv-row"><span>Moteur</span><b>${g.engineDetail}</b></div>
+      <div class="kv-row"><span>Affichage</span><b>${g.render}</b></div>
+      <div class="kv-row"><span>Audio</span><b>${g.audio}</b></div>
+      <div class="kv-row"><span>Dossier</span><b class="val" title="${basePath}${g.folder}" style="font-family:var(--font-mono);font-size:11px">${basePath}${g.folder}</b></div>
+    </div>
+
+    <div class="detail-card stylus-card">
+      <h4>Stylet Huion PW510</h4>
+      <div class="kv-row"><span>Curseur au survol</span><b class="val">Actif</b></div>
+      <div class="kv-row"><span>Bouton latéral</span><b>Clic droit</b></div>
+      <div class="kv-row"><span>Rejet de paume</span><b class="val">Actif</b></div>
+    </div>
+  `;
+
+  document.getElementById('toggleFav').onclick = () => {
+    g.fav = !g.fav;
+    renderList();
+    renderDetail();
+  };
+}
+
+function applyState(){
+  appEl.dataset.d = state.design;
+  appEl.dataset.th = state.theme;
+  appEl.dataset.dev = state.device;
+  bezelEl.classList.toggle('is-tablet', state.device === 'huion');
+  legendEl.textContent = LEGENDS[state.design];
+  radWrap.style.display = state.design === 'round' ? 'inline-flex' : 'none';
+
+  document.getElementById('folderLabel').textContent = state.device === 'huion' ? 'Stockage tablette' : 'Dossier local';
+  document.getElementById('folderPath').textContent = state.device === 'huion' ? '/Games/Scummvm' : '~/Jeux/ScummVM';
+  document.getElementById('footEngine').textContent = state.device === 'huion'
+    ? 'ScummVM 2026.4.0 · arm64-v8a · 1920×1200'
+    : 'ScummVM 2026.4.0 · Apple Silicon natif';
+
+  document.querySelectorAll('#designTabs button').forEach(b => b.classList.toggle('on', b.dataset.d === state.design));
+  document.querySelectorAll('#themeSeg button').forEach(b => b.classList.toggle('on', b.dataset.th === state.theme));
+  document.querySelectorAll('#deviceSeg button').forEach(b => b.classList.toggle('on', b.dataset.dev === state.device));
+
+  renderList();
+  renderDetail();
+}
+
+function setRadius(v){
+  document.documentElement.style.setProperty('--rr', v);
+  rr.value = v;
+  rrv.textContent = v;
+  document.querySelectorAll('#presets button').forEach(b => b.classList.toggle('on', +b.dataset.v === +v));
+}
+
+document.querySelectorAll('#designTabs button').forEach(b => b.onclick = () => { state.design = b.dataset.d; applyState(); });
+document.querySelectorAll('#themeSeg button').forEach(b => b.onclick = () => { state.theme = b.dataset.th; applyState(); });
+document.querySelectorAll('#deviceSeg button').forEach(b => b.onclick = () => { state.device = b.dataset.dev; applyState(); });
+rr.oninput = () => setRadius(rr.value);
+document.querySelectorAll('#presets button').forEach(b => b.onclick = () => setRadius(b.dataset.v));
+
+document.querySelectorAll('#navList .nav-item').forEach(b => b.onclick = () => {
+  state.filter = b.dataset.filter;
+  document.querySelectorAll('#navList .nav-item').forEach(x => x.classList.toggle('on', x === b));
+  renderList();
+  renderDetail();
+});
+document.querySelectorAll('#engineGrid .epill').forEach(b => b.onclick = () => {
+  state.engine = b.dataset.eng;
+  document.querySelectorAll('#engineGrid .epill').forEach(x => x.classList.toggle('on', x === b));
+  renderList();
+  renderDetail();
+});
+document.querySelectorAll('#viewSeg button').forEach(b => b.onclick = () => {
+  state.view = b.dataset.v;
+  document.querySelectorAll('#viewSeg button').forEach(x => x.classList.toggle('on', x === b));
+  renderList();
+});
+
+const sortLabels = {recent:'Tri : Récents ▾', alpha:'Tri : A → Z ▾', year:'Tri : Année ▾'};
+const sortOrder = ['recent','alpha','year'];
+document.getElementById('sortBtn').onclick = (e) => {
+  state.sort = sortOrder[(sortOrder.indexOf(state.sort) + 1) % sortOrder.length];
+  e.currentTarget.textContent = sortLabels[state.sort];
+  renderList();
+};
+
+function onSearch(val){
+  state.query = val;
+  if (searchInput.value !== val) searchInput.value = val;
+  if (matSearch.value !== val) matSearch.value = val;
+  renderList();
+  renderDetail();
+}
+searchInput.oninput = e => onSearch(e.target.value);
+matSearch.oninput = e => onSearch(e.target.value);
+
+setRadius(16);
+applyState();
+</script>
+</body>
+</html>

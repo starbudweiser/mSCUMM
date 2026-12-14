@@ -1,0 +1,999 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>mSCUMM — Maquettes détaillées (Flat Round Doux)</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  /* Flat Round Doux : rayon 10 px figé selon choix utilisateur */
+  --rr:10;
+  --rw:14px;
+  --rb:10px;
+  --rc:7px;
+  --rrow:8px;
+  --rch:999px;
+  --rfield:999px;
+  --font-sans:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,sans-serif;
+  --font-mono:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace;
+}
+body{
+  font:13px/1.45 var(--font-sans);
+  background:#0b0b0d;
+  color:#e8e8ed;
+  -webkit-font-smoothing:antialiased;
+  min-height:100vh;
+}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none}
+
+/* ---------- Barre hors maquette ---------- */
+.chrome{
+  padding:14px 28px 10px;
+  display:flex;
+  flex-direction:column;
+  gap:10px;
+  border-bottom:1px solid #1f1f24;
+  background:#0f0f12;
+}
+.chrome-top{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap}
+.chrome-top h1{font-size:18px;font-weight:700;color:#f5f5f7}
+.chrome-top h1 .m{color:#52d681}
+.chrome-top .sub{color:#98989f;font-size:12.5px}
+.chrome-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.screen-tabs{display:flex;gap:6px;flex-wrap:wrap}
+.screen-tabs button{
+  background:#1f1f24;
+  color:#cfd0d8;
+  padding:6px 13px;
+  border-radius:999px;
+  font-size:12px;
+  font-weight:500;
+  transition:background .14s,color .14s;
+}
+.screen-tabs button:hover{background:#2c2c34;color:#fff}
+.screen-tabs button.on{background:#84c2ff;color:#062847;font-weight:650}
+.seg{
+  display:inline-flex;
+  background:#1f1f24;
+  border-radius:999px;
+  padding:3px;
+  gap:2px;
+  margin-left:auto;
+}
+.seg button{padding:4px 12px;border-radius:999px;color:#b4b4c0;font-size:12px;font-weight:500}
+.seg button.on{background:#35353e;color:#fff;font-weight:600}
+
+.stage{
+  padding:22px 28px 44px;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:12px;
+}
+.caption{
+  color:#98989f;
+  font-size:12px;
+  max-width:1160px;
+  width:100%;
+  text-align:center;
+}
+
+/* =====================================================================
+   THÈMES FLAT ROUND DOUX (Sombre / Clair sable)
+   ===================================================================== */
+.canvas[data-th="sombre"]{
+  --win-bg:#131316;
+  --card:#1c1c1f;
+  --raised:#232327;
+  --float:#2c2c31;
+  --ctl:#2c2c31;
+  --ctl-h:#36363c;
+  --sel:#35353a;
+  --sunken:#0c0c0e;
+  --sep:rgba(255,255,255,.09);
+  --scrim:rgba(0,0,0,.46);
+  --t:#f5f5f7;
+  --t2:#98989f;
+  --t3:#76767f;
+  --acc:#84c2ff;
+  --onacc:#062847;
+  --acctxt:#84c2ff;
+  --brand-m:#52d681;
+  --ok:#8ee6ad;     --ok-ink:#0e331c;
+  --warn:#f9cf87;   --warn-ink:#422804;
+  --danger:#f79d9d; --danger-ink:#4a1010;
+  --p-cyan:#7dd3e8;   --p-cyan-ink:#092c36;
+  --p-mint:#8ee6ad;   --p-mint-ink:#0e331c;
+  --p-lav:#b8a9ff;    --p-lav-ink:#20164d;
+  --p-peach:#f9cf87;  --p-peach-ink:#422804;
+  --p-lilac:#e2a8f8;  --p-lilac-ink:#381147;
+  --p-coral:#f79d9d;  --p-coral-ink:#4a1010;
+  --sh:0 24px 64px rgba(0,0,0,.55);
+  --bd:0.5px solid var(--sep);
+}
+.canvas[data-th="clair"]{
+  --win-bg:#ece3d0;
+  --card:#f7f1e3;
+  --raised:#f7f1e3;
+  --float:#fbf7ec;
+  --ctl:#e1d6bd;
+  --ctl-h:#d6c8a8;
+  --sel:#dbcdae;
+  --sunken:#e6dcc4;
+  --sep:#d6c9ab;
+  --scrim:rgba(43,38,25,.30);
+  --t:#2b2619;
+  --t2:#5c533d;
+  --t3:#6d634a;
+  --acc:#e78a4e;
+  --onacc:#1c180e;
+  --acctxt:#a8501c;
+  --brand-m:#1e7a3e;
+  --ok:#276038;     --ok-ink:#f7f1e3;
+  --warn:#764b06;   --warn-ink:#f7f1e3;
+  --danger:#9e2c1b; --danger-ink:#f7f1e3;
+  --p-cyan:#7dd3e8;   --p-cyan-ink:#092c36;
+  --p-mint:#8ee6ad;   --p-mint-ink:#0e331c;
+  --p-lav:#b8a9ff;    --p-lav-ink:#20164d;
+  --p-peach:#f9cf87;  --p-peach-ink:#422804;
+  --p-lilac:#e2a8f8;  --p-lilac-ink:#381147;
+  --p-coral:#f79d9d;  --p-coral-ink:#4a1010;
+  --sh:0 24px 64px rgba(0,0,0,.25);
+  --bd:0.5px solid var(--sep);
+}
+
+.screen{display:none}
+.screen.on{display:block}
+
+/* ---------- Composants partagés ---------- */
+.win{
+  background:var(--win-bg);
+  color:var(--t);
+  border-radius:var(--rw);
+  box-shadow:var(--sh);
+  overflow:hidden;
+  position:relative;
+}
+.titlebar{
+  height:36px;
+  padding:0 14px;
+  display:flex;
+  align-items:center;
+  gap:10px;
+  flex:none;
+}
+.lights{display:flex;gap:8px;align-items:center}
+.lights i{width:12px;height:12px;border-radius:50%;display:block}
+.lights i:nth-child(1){background:#ff5f57}
+.lights i:nth-child(2){background:#febc2e}
+.lights i:nth-child(3){background:#28c840}
+.lights.close-only i:nth-child(2),
+.lights.close-only i:nth-child(3){background:var(--ctl-h)}
+.brand{font-weight:750;font-size:14.5px;margin-left:6px;letter-spacing:.01em;display:inline-flex;align-items:center;gap:7px}
+.brand .m{color:var(--brand-m)}
+.brand-logo{width:18px;height:18px;display:block;flex:none;object-fit:contain}
+.scumm-wordmark{
+  height:38px;
+  width:auto;
+  max-width:100%;
+  display:block;
+  object-fit:contain;
+}
+.sidebar-logo-wrap{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:4px 6px 8px;
+  border-bottom:var(--bd);
+}
+.dot-ok{width:7px;height:7px;border-radius:50%;background:var(--ok);display:inline-block}
+
+.btn{
+  height:34px;
+  padding:0 14px;
+  border-radius:var(--rc);
+  background:var(--ctl);
+  color:var(--t);
+  font-size:12.5px;
+  font-weight:500;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:6px;
+  white-space:nowrap;
+}
+.btn:hover{background:var(--ctl-h)}
+.btn.pri{background:var(--acc);color:var(--onacc);font-weight:650}
+.btn.pri:hover{filter:brightness(1.06)}
+.btn.sm{height:28px;padding:0 11px;font-size:12px}
+
+.sec-label{
+  font-size:11px;
+  font-weight:600;
+  letter-spacing:.04em;
+  text-transform:uppercase;
+  color:var(--t2);
+  margin-bottom:6px;
+}
+
+.c-cyan{background:var(--p-cyan);color:var(--p-cyan-ink)}
+.c-mint{background:var(--p-mint);color:var(--p-mint-ink)}
+.c-lav{background:var(--p-lav);color:var(--p-lav-ink)}
+.c-peach{background:var(--p-peach);color:var(--p-peach-ink)}
+.c-lilac{background:var(--p-lilac);color:var(--p-lilac-ink)}
+.c-coral{background:var(--p-coral);color:var(--p-coral-ink)}
+
+/* Tags sombres neutres + texte pastel */
+.canvas[data-th="sombre"] .tag.c-cyan{background:#2c2c31;color:#7dd3e8}
+.canvas[data-th="sombre"] .tag.c-mint{background:#2c2c31;color:#8ee6ad}
+.canvas[data-th="sombre"] .tag.c-lav{background:#2c2c31;color:#b8a9ff}
+.canvas[data-th="sombre"] .tag.c-peach{background:#2c2c31;color:#f9cf87}
+.canvas[data-th="sombre"] .tag.c-lilac{background:#2c2c31;color:#e2a8f8}
+.tag{font-size:11px;font-weight:600;padding:2px 8px;border-radius:999px;display:inline-block}
+
+/* =====================================================================
+   ÉCRAN 1 : MACOS BIBLIOTHÈQUE (1160 × 720)
+   ===================================================================== */
+.mac-main{width:1160px;height:720px;display:flex;flex-direction:column}
+.mac-grid{flex:1;min-height:0;display:grid;grid-template-columns:248px 1fr 296px;gap:8px;padding:0 8px 8px}
+.pane{background:var(--raised);border:var(--bd);border-radius:var(--rb);display:flex;flex-direction:column;min-height:0;padding:12px;gap:12px}
+.pane.card{background:var(--card);padding:16px}
+.nav-item{
+  height:34px;padding:0 10px;border-radius:var(--rrow);display:flex;align-items:center;gap:9px;
+  font-size:13px;font-weight:500;color:var(--t);text-align:left;
+}
+.nav-item:hover{background:var(--ctl)}
+.nav-item.on{background:var(--sel);font-weight:600}
+.nav-item .cnt{margin-left:auto;color:var(--t2);font-size:11.5px;font-variant-numeric:tabular-nums}
+.eng-grid{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.epill{
+  height:30px;border-radius:999px;background:var(--ctl);color:var(--t);font-size:12px;font-weight:500;
+  display:flex;align-items:center;justify-content:center;
+}
+.epill.on{background:var(--acc);color:var(--onacc);font-weight:650}
+.summary-card{
+  margin-top:auto;background:var(--card);border:var(--bd);border-radius:var(--rc);
+  padding:12px 10px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:6px;
+}
+.summary-card .path{font-family:var(--font-mono);font-size:11.5px;color:var(--acctxt)}
+.search-pill{
+  flex:1;height:36px;border-radius:999px;background:var(--ctl);padding:0 14px;
+  display:flex;align-items:center;gap:8px;color:var(--t2);
+}
+.game-row{
+  display:grid;grid-template-columns:40px minmax(0,1fr) auto;gap:12px;align-items:center;
+  padding:9px 11px;border-radius:var(--rrow);
+}
+.game-row.on{background:var(--sel)}
+.cover{width:40px;height:40px;border-radius:var(--rc);display:grid;place-items:center;font-weight:750;font-size:13px}
+.gtitle{font-size:13.5px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.gsub{font-size:12px;color:var(--t2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:2px}
+.dcard{background:var(--card);border:var(--bd);border-radius:var(--rc);padding:11px 12px;display:flex;flex-direction:column;gap:7px}
+.save-row{display:flex;justify-content:space-between;gap:8px;padding:6px 8px;border-radius:6px;background:var(--ctl);font-size:12px}
+.kv{display:flex;justify-content:space-between;gap:10px;font-size:12px}
+.kv span:first-child{color:var(--t2);flex:none}
+.kv b{font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.kv b.val{color:var(--acctxt)}
+
+/* =====================================================================
+   ÉCRAN 2 : FEUILLE SCAN / AJOUT DE JEUX (macOS)
+   ===================================================================== */
+.sheet-scrim{
+  position:absolute;inset:0;background:var(--scrim);display:flex;align-items:center;justify-content:center;
+}
+.sheet{
+  width:680px;background:var(--card);border:var(--bd);border-radius:20px;
+  box-shadow:0 20px 56px rgba(0,0,0,.45);padding:24px;display:flex;flex-direction:column;gap:16px;
+}
+.sheet h2{font-size:18px;font-weight:700}
+.sheet .desc{font-size:12.5px;color:var(--t2);margin-top:3px}
+.scan-row{
+  display:grid;grid-template-columns:22px 36px 1fr auto;gap:12px;align-items:center;
+  padding:10px 12px;border-radius:var(--rrow);background:var(--raised);border:var(--bd);
+}
+.scan-row.picked{background:var(--sel)}
+.chk{
+  width:18px;height:18px;border-radius:5px;background:var(--ctl);display:grid;place-items:center;
+  font-size:11px;font-weight:700;
+}
+.chk.on{background:var(--acc);color:var(--onacc)}
+.sheet-foot{display:flex;justify-content:flex-end;gap:8px;padding-top:4px}
+
+/* =====================================================================
+   ÉCRAN 3 : RÉGLAGES MACOS (640 px)
+   ===================================================================== */
+.settings-win{width:640px;display:flex;flex-direction:column}
+.stab-bar{
+  display:flex;align-items:center;gap:6px;padding:10px 20px 12px;border-bottom:var(--bd);
+}
+.stab{
+  flex:1;height:50px;border-radius:var(--rb);display:flex;flex-direction:column;align-items:center;
+  justify-content:center;gap:3px;color:var(--t2);font-size:11.5px;font-weight:500;
+}
+.stab:hover{background:var(--ctl);color:var(--t)}
+.stab.on{background:var(--sel);color:var(--t);font-weight:650}
+.settings-body{padding:20px;display:flex;flex-direction:column;gap:16px}
+.sgroup-title{font-size:11.5px;font-weight:600;color:var(--t2);text-transform:uppercase;letter-spacing:.04em;margin-bottom:6px;padding-left:4px}
+.sgroup{background:var(--card);border:var(--bd);border-radius:var(--rb);overflow:hidden}
+.srow{
+  min-height:44px;padding:10px 14px;display:flex;align-items:center;justify-content:space-between;gap:14px;
+  border-bottom:var(--bd);
+}
+.srow:last-child{border-bottom:0}
+.srow .lbl{font-size:13px;font-weight:500}
+.srow .hint{font-size:11.5px;color:var(--t2);margin-top:2px}
+.switch{width:38px;height:22px;border-radius:999px;background:var(--ctl);position:relative;flex:none}
+.switch.on{background:var(--acc)}
+.switch i{position:absolute;top:2px;left:2px;width:18px;height:18px;border-radius:50%;background:#fff;transition:left .15s}
+.switch.on i{left:18px}
+.mini-seg{display:inline-flex;background:var(--ctl);border-radius:999px;padding:2px;gap:2px}
+.mini-seg span{padding:4px 11px;border-radius:999px;font-size:12px;color:var(--t2);font-weight:500}
+.mini-seg span.on{background:var(--acc);color:var(--onacc);font-weight:650}
+
+/* =====================================================================
+   ÉCRAN 4 : À PROPOS DE mSCUMM (356 px — modèle AboutWindow.swift)
+   ===================================================================== */
+.about-win{width:356px;display:flex;flex-direction:column}
+.about-bar{height:30px;background:var(--raised);border-bottom:var(--bd);padding:0 12px;display:flex;align-items:center}
+.about-body{padding:28px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:12px}
+.app-icon-84{
+  width:84px;height:84px;border-radius:19px;background:#1c1c1f;
+  display:grid;place-items:center;padding:10px;
+}
+.canvas[data-th="clair"] .app-icon-84{background:#232327}
+.app-icon-84 img{width:100%;height:100%;object-fit:contain;display:block}
+.about-name{font-size:17px;font-weight:750;margin-top:2px}
+.about-name .m{color:var(--brand-m)}
+.about-ver{font-size:12px;color:var(--t2);margin-top:-6px}
+.about-desc{font-size:12.5px;color:var(--t);margin-top:6px}
+.about-authors{font-size:12.5px;font-weight:700;color:var(--t)}
+.about-meta{font-size:12px;color:var(--t2);line-height:1.45}
+.about-support{font-size:12px;color:var(--t);text-decoration:underline;margin-top:2px}
+
+/* =====================================================================
+   ÉCRANS 5, 6, 7 : HUION NOTE E (8,4" · 1920×1200 -> 1040×650)
+   ===================================================================== */
+.bezel{
+  padding:16px 22px;background:#18181b;border-radius:28px;
+  box-shadow:0 28px 70px rgba(0,0,0,.6), inset 0 0 0 1px rgba(255,255,255,.08);
+}
+.huion-win{width:1040px;height:650px;border-radius:14px;display:flex;flex-direction:column;box-shadow:none}
+.astatus{
+  height:28px;padding:0 16px;display:flex;align-items:center;justify-content:space-between;
+  font-size:11.5px;font-weight:600;color:var(--t2);border-bottom:var(--bd);flex:none;font-variant-numeric:tabular-nums;
+}
+.anav{height:20px;display:flex;align-items:center;justify-content:center;flex:none}
+.anav i{width:136px;height:4px;border-radius:999px;background:var(--t3);opacity:.55}
+
+/* Écran 6 : Session de jeu 4:3 sur 16:10 avec HUD latéral discret */
+.game-session{
+  flex:1;min-height:0;background:#0c0c0e;display:grid;grid-template-columns:86px 1fr 86px;align-items:center;position:relative;
+}
+.game-viewport{
+  height:100%;aspect-ratio:4/3;max-width:100%;margin:0 auto;
+  background:linear-gradient(180deg,#121c34 0%,#1d2e54 42%,#242038 72%,#12101a 100%);
+  position:relative;overflow:hidden;border-left:1px solid #232327;border-right:1px solid #232327;
+  display:flex;flex-direction:column;justify-content:space-between;padding:18px;
+}
+.retro-scene{
+  flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;text-align:center;color:#e7e9f4;
+}
+.retro-moon{
+  width:72px;height:72px;border-radius:50%;background:#f7eab8;opacity:.9;margin-bottom:4px;
+}
+.retro-verbs{
+  height:112px;background:#09090d;border-top:2px solid #2a314c;margin:0 -18px -18px;padding:10px 16px;
+  display:grid;grid-template-columns:1fr 1fr;gap:12px;font-family:var(--font-mono);font-size:12px;
+}
+.verbs-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;color:#8ee6ad}
+.verbs-grid span{padding:3px 6px;border-radius:4px;background:#141824;text-align:center}
+.verbs-grid span.hot{background:#23314d;color:#f9cf87}
+.inv-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:4px;color:#b8a9ff}
+.inv-grid span{padding:4px 8px;border-radius:4px;background:#141824;font-size:11.5px}
+.hover-cursor{
+  position:absolute;left:56%;top:22%;display:flex;align-items:center;gap:6px;pointer-events:none;
+}
+.crosshair{
+  width:24px;height:24px;border:2px solid #84c2ff;border-radius:50%;position:relative;
+}
+.crosshair::before,.crosshair::after{content:"";position:absolute;background:#84c2ff}
+.crosshair::before{width:2px;height:10px;left:9px;top:5px}
+.crosshair::after{height:2px;width:10px;top:9px;left:5px}
+.hover-pill{
+  background:rgba(19,19,22,.88);color:#84c2ff;border:1px solid rgba(132,194,255,.45);
+  padding:2px 8px;border-radius:999px;font-size:11px;font-weight:600;white-space:nowrap;
+}
+.hud-rail{
+  display:flex;flex-direction:column;align-items:center;gap:10px;padding:12px 8px;
+}
+.hud-btn{
+  width:56px;height:52px;border-radius:10px;background:#1c1c1f;border:0.5px solid rgba(255,255,255,.1);
+  color:#e8e8ed;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;
+  font-size:10px;font-weight:600;
+}
+.hud-btn.acc{background:#84c2ff;color:#062847;border:0}
+.hud-btn.danger{background:#2c2c31;color:#f79d9d}
+
+/* Écran 7 : Réglages Huion Note E */
+.huion-settings-grid{
+  flex:1;min-height:0;display:grid;grid-template-columns:220px 1fr;gap:8px;padding:8px;
+}
+</style>
+</head>
+<body>
+
+<header class="chrome">
+  <div class="chrome-top">
+    <h1><img src="scummvm.svg" alt="" style="width:20px;height:20px;vertical-align:-4px;margin-right:7px"><span class="m">m</span>SCUMM — Maquettes détaillées · Flat Round Doux (rayon 10 px)</h1>
+    <span class="sub">macOS Swift &amp; Huion Note E (Android 15 · 1920×1200 · /Games/Scummvm · Stylet PW510)</span>
+  </div>
+  <div class="chrome-row">
+    <nav class="screen-tabs" id="screenTabs">
+      <button data-s="mac-lib" class="on">1. Mac · Bibliothèque</button>
+      <button data-s="mac-scan">2. Mac · Scan &amp; Ajout</button>
+      <button data-s="mac-settings">3. Mac · Réglages</button>
+      <button data-s="mac-about">4. Mac · À propos</button>
+      <button data-s="huion-lib">5. Huion · Bibliothèque</button>
+      <button data-s="huion-play">6. Huion · Session de jeu (HUD stylet)</button>
+      <button data-s="huion-settings">7. Huion · Réglages &amp; PW510</button>
+    </nav>
+    <div class="seg" id="themeSeg">
+      <button data-th="sombre" class="on">Sombre</button>
+      <button data-th="clair">Clair sable</button>
+    </div>
+  </div>
+</header>
+
+<main class="stage canvas" id="canvas" data-th="sombre">
+  <p class="caption" id="caption"></p>
+
+  <!-- ==================== 1. MAC BIBLIOTHÈQUE ==================== -->
+  <section class="screen on" id="s-mac-lib">
+    <div class="win mac-main">
+      <div class="titlebar">
+        <div class="lights"><i></i><i></i><i></i></div>
+        <div class="brand"><img class="brand-logo" src="scummvm.svg" alt="ScummVM"><span><span class="m">m</span>SCUMM</span></div>
+        <div style="margin-left:auto;display:flex;align-items:center;gap:8px;font-size:12px;color:var(--t2)">
+          <span class="dot-ok"></span>
+          <span>ScummVM 2026.4.0 · Tous les moteurs stables</span>
+        </div>
+      </div>
+      <div class="mac-grid">
+        <aside class="pane">
+          <div class="sidebar-logo-wrap">
+            <img class="scumm-wordmark" src="scummvm-logo.svg" alt="Logo officiel ScummVM">
+          </div>
+          <div>
+            <div class="sec-label" style="padding-left:8px">Bibliothèque</div>
+            <div class="nav-item on"><span>Tous les jeux</span><span class="cnt">8</span></div>
+            <div class="nav-item"><span>Favoris</span><span class="cnt">3</span></div>
+            <div class="nav-item"><span>Récents</span><span class="cnt">4</span></div>
+          </div>
+          <div>
+            <div class="sec-label" style="padding-left:8px">Moteurs</div>
+            <div class="eng-grid">
+              <div class="epill on">Tous</div><div class="epill">SCUMM</div>
+              <div class="epill">SCI</div><div class="epill">Revolution</div>
+              <div class="epill">Grim</div><div class="epill">Mohawk</div>
+            </div>
+          </div>
+          <div class="summary-card">
+            <span class="sec-label" style="margin:0">Dossier local</span>
+            <span class="path">~/Jeux/ScummVM</span>
+            <button class="btn sm">Analyser le dossier</button>
+          </div>
+          <div style="display:flex;gap:8px">
+            <button class="btn" style="flex:1">+ Ajouter un jeu…</button>
+            <button class="btn" style="width:34px;padding:0" aria-label="Réglages">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><line x1="4" y1="8" x2="20" y2="8"/><circle cx="9" cy="8" r="2.5" fill="var(--raised)"/><line x1="4" y1="16" x2="20" y2="16"/><circle cx="15" cy="16" r="2.5" fill="var(--raised)"/></svg>
+            </button>
+          </div>
+        </aside>
+
+        <section class="pane card">
+          <div style="display:flex;align-items:center;justify-content:space-between">
+            <div><strong style="font-size:17px">Bibliothèque</strong> <span style="color:var(--t2);font-size:12.5px;margin-left:6px">8 jeux détectés</span></div>
+            <div class="mini-seg"><span class="on">Liste</span><span>Grille</span></div>
+          </div>
+          <div style="display:flex;gap:8px">
+            <div class="search-pill">Rechercher un jeu ou un moteur…</div>
+            <button class="btn">Tri : Récents ▾</button>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:4px;flex:1;overflow:hidden">
+            <div class="game-row on">
+              <div class="cover c-cyan">MI</div>
+              <div style="min-width:0"><div class="gtitle">The Secret of Monkey Island</div><div class="gsub">LucasArts · 1990 · FR · 3 sauv.</div></div>
+              <div style="text-align:right"><span class="tag c-cyan">SCUMM</span><div style="font-size:11.5px;color:var(--t2);margin-top:3px">14 h 20</div></div>
+            </div>
+            <div class="game-row">
+              <div class="cover c-cyan">DT</div>
+              <div style="min-width:0"><div class="gtitle">Day of the Tentacle</div><div class="gsub">LucasArts · 1993 · FR · 2 sauv.</div></div>
+              <div style="text-align:right"><span class="tag c-cyan">SCUMM</span><div style="font-size:11.5px;color:var(--t2);margin-top:3px">8 h 45</div></div>
+            </div>
+            <div class="game-row">
+              <div class="cover c-lav">CB</div>
+              <div style="min-width:0"><div class="gtitle">Les Chevaliers de Baphomet</div><div class="gsub">Revolution · 1996 · FR · 2 sauv.</div></div>
+              <div style="text-align:right"><span class="tag c-lav">Revolution</span><div style="font-size:11.5px;color:var(--t2);margin-top:3px">11 h 10</div></div>
+            </div>
+            <div class="game-row">
+              <div class="cover c-peach">GF</div>
+              <div style="min-width:0"><div class="gtitle">Grim Fandango</div><div class="gsub">LucasArts · 1998 · FR · 2 sauv.</div></div>
+              <div style="text-align:right"><span class="tag c-peach">Grim</span><div style="font-size:11.5px;color:var(--t2);margin-top:3px">5 h 30</div></div>
+            </div>
+            <div class="game-row">
+              <div class="cover c-cyan">FT</div>
+              <div style="min-width:0"><div class="gtitle">Full Throttle</div><div class="gsub">LucasArts · 1995 · FR · 1 sauv.</div></div>
+              <div style="text-align:right"><span class="tag c-cyan">SCUMM</span><div style="font-size:11.5px;color:var(--t2);margin-top:3px">3 h 15</div></div>
+            </div>
+            <div class="game-row">
+              <div class="cover c-mint">GK</div>
+              <div style="min-width:0"><div class="gtitle">Gabriel Knight: Sins of the Fathers</div><div class="gsub">Sierra · 1993 · EN/FR · 1 sauv.</div></div>
+              <div style="text-align:right"><span class="tag c-mint">SCI</span><div style="font-size:11.5px;color:var(--t2);margin-top:3px">2 h 05</div></div>
+            </div>
+            <div class="game-row">
+              <div class="cover c-lilac">MY</div>
+              <div style="min-width:0"><div class="gtitle">Myst: Masterpiece Edition</div><div class="gsub">Cyan · 2000 · FR · 1 sauv.</div></div>
+              <div style="text-align:right"><span class="tag c-lilac">Mohawk</span><div style="font-size:11.5px;color:var(--t2);margin-top:3px">0 h 40</div></div>
+            </div>
+          </div>
+          <div style="display:flex;justify-content:space-between;font-size:11.5px;color:var(--t2);padding-top:6px;border-top:var(--bd)">
+            <span>8 jeux détectés</span><span>ScummVM 2026.4.0 · Apple Silicon natif</span>
+          </div>
+        </section>
+
+        <aside class="pane">
+          <div style="display:flex;gap:12px;align-items:center">
+            <div class="cover c-cyan" style="width:54px;height:54px;font-size:17px">MI</div>
+            <div><strong style="font-size:15px;display:block;line-height:1.25">The Secret of Monkey Island</strong><span style="font-size:12px;color:var(--t2)">LucasArts · 1990 · FR</span></div>
+          </div>
+          <div style="display:flex;gap:8px">
+            <button class="btn pri" style="flex:1;height:38px">▶ Reprendre · Slot 3</button>
+            <button class="btn" style="width:38px;height:38px;padding:0;background:var(--sel);color:var(--acctxt)">★</button>
+          </div>
+          <div class="dcard">
+            <div class="sec-label" style="margin:0">Sauvegardes locales</div>
+            <div class="save-row"><span>Slot 3 — Île de Mêlée</span><span style="color:var(--t2)">Hier, 22:14</span></div>
+            <div class="save-row"><span>Slot 2 — Manoir du gouv.</span><span style="color:var(--t2)">11 déc.</span></div>
+            <div class="save-row"><span>Slot 1 — Entrée du village</span><span style="color:var(--t2)">9 déc.</span></div>
+          </div>
+          <div class="dcard">
+            <div class="sec-label" style="margin:0">Configuration du jeu</div>
+            <div class="kv"><span>Moteur</span><b>SCUMM v5 (CD Talkie)</b></div>
+            <div class="kv"><span>Affichage</span><b>Pixels nets · 4:3</b></div>
+            <div class="kv"><span>Audio</span><b>MT-32 émulé</b></div>
+            <div class="kv"><span>Dossier</span><b class="val" style="font-family:var(--font-mono);font-size:11px">~/Jeux/ScummVM/monkey1-fr</b></div>
+            <button class="btn sm" style="margin-top:4px;align-self:center">Options de ce jeu…</button>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 2. MAC FEUILLE SCAN & AJOUT ==================== -->
+  <section class="screen" id="s-mac-scan">
+    <div class="win mac-main">
+      <div class="titlebar">
+        <div class="lights"><i></i><i></i><i></i></div>
+        <div class="brand"><img class="brand-logo" src="scummvm.svg" alt="ScummVM"><span><span class="m">m</span>SCUMM</span></div>
+      </div>
+      <div class="mac-grid" style="opacity:.45">
+        <aside class="pane"></aside><section class="pane card"></section><aside class="pane"></aside>
+      </div>
+      <div class="sheet-scrim">
+        <div class="sheet">
+          <div>
+            <h2>Analyser un dossier de jeux</h2>
+            <p class="desc">Détection directe par le moteur ScummVM 2026.4.0. Aucun fichier de jeu n'est déplacé ni modifié.</p>
+          </div>
+          <div style="display:flex;gap:8px;align-items:center">
+            <div class="search-pill" style="font-family:var(--font-mono);font-size:12px;color:var(--acctxt)">~/Jeux/ScummVM</div>
+            <button class="btn">Choisir un dossier…</button>
+            <button class="btn">Réanalyser</button>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:8px">
+            <div class="sec-label" style="margin:0">3 nouveaux jeux reconnus</div>
+            <div class="scan-row picked">
+              <span class="chk on">✓</span>
+              <span class="cover c-cyan" style="width:36px;height:36px;font-size:12px">IJ</span>
+              <div><div class="gtitle">Indiana Jones and the Fate of Atlantis</div><div class="gsub">SCUMM v5 · CD Talkie · Français · ./indy4-fr</div></div>
+              <span class="tag c-cyan">SCUMM</span>
+            </div>
+            <div class="scan-row picked">
+              <span class="chk on">✓</span>
+              <span class="cover c-cyan" style="width:36px;height:36px;font-size:12px">SM</span>
+              <div><div class="gtitle">Sam &amp; Max Hit the Road</div><div class="gsub">SCUMM v6 · CD Talkie · Français · ./samnmax-fr</div></div>
+              <span class="tag c-cyan">SCUMM</span>
+            </div>
+            <div class="scan-row">
+              <span class="chk"></span>
+              <span class="cover c-mint" style="width:36px;height:36px;font-size:12px">SQ</span>
+              <div><div class="gtitle">Space Quest IV: Roger Wilco and the Time Rippers</div><div class="gsub">SCI 1.1 · CD · Anglais · ./sq4-cd</div></div>
+              <span class="tag c-mint">SCI</span>
+            </div>
+          </div>
+          <div class="sheet-foot">
+            <button class="btn">Annuler</button>
+            <button class="btn pri">Ajouter 2 jeux à la bibliothèque</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 3. MAC RÉGLAGES (640 px) ==================== -->
+  <section class="screen" id="s-mac-settings">
+    <div class="win settings-win">
+      <div class="titlebar">
+        <div class="lights"><i></i><i></i><i></i></div>
+        <div class="brand" style="font-size:13.5px"><img class="brand-logo" src="scummvm.svg" alt="" style="width:16px;height:16px"><span>Réglages — <span class="m">m</span>SCUMM</span></div>
+      </div>
+      <div class="stab-bar">
+        <button class="stab on" data-st="gen">Général</button>
+        <button class="stab" data-st="gfx">Affichage</button>
+        <button class="stab" data-st="aud">Audio</button>
+        <button class="stab" data-st="upd">Mises à jour</button>
+      </div>
+      <div class="settings-body" id="settingsBody"></div>
+    </div>
+  </section>
+
+  <!-- ==================== 4. MAC À PROPOS (356 px) ==================== -->
+  <section class="screen" id="s-mac-about">
+    <div class="win about-win">
+      <div class="about-bar">
+        <div class="lights close-only"><i></i><i></i><i></i></div>
+      </div>
+      <div class="about-body">
+        <div class="app-icon-84"><img src="scummvm.svg" alt="Icône officielle ScummVM"></div>
+        <img class="scumm-wordmark" src="scummvm-logo.svg" alt="Logo officiel ScummVM" style="height:34px;margin-top:2px">
+        <div class="about-name"><span class="m">m</span>SCUMM</div>
+        <div class="about-ver">Version 1.0.0 (1)</div>
+        <p class="about-desc">Lanceur natif et fork personnel de ScummVM 2026.4.0 pour macOS et Huion Note E.</p>
+        <div class="about-authors">Starbudweiser &amp; Antigravity (Google)</div>
+        <p class="about-meta">Licence GPL-3.0. © 2026 Starbudweiser.<br>Collection DESKTOP MAC TOOLKIT.</p>
+        <p class="about-meta">Fourni en l'état, sans garantie.<br>Basé sur ScummVM 2026.4.0, sans affiliation officielle avec l'équipe ScummVM.</p>
+        <a class="about-support" href="#support" onclick="return false">♥ Soutenir le projet</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 5. HUION BIBLIOTHÈQUE ==================== -->
+  <section class="screen" id="s-huion-lib">
+    <div class="bezel">
+      <div class="win huion-win">
+        <div class="astatus">
+          <span>02:25</span>
+          <span class="tag c-cyan" style="padding:2px 9px">Stylet PW510 · Survol actif</span>
+          <span>Huion Note E · 1920×1200 · 94 %</span>
+        </div>
+        <div class="mac-grid" style="grid-template-columns:224px 1fr 286px;padding:8px">
+          <aside class="pane" style="padding:10px;gap:10px">
+            <div class="sidebar-logo-wrap" style="padding:2px 4px 6px">
+              <img class="scumm-wordmark" src="scummvm-logo.svg" alt="Logo officiel ScummVM" style="height:32px">
+            </div>
+            <div style="display:flex;align-items:center;justify-content:space-between;padding:0 6px">
+              <div class="brand" style="margin:0;font-size:13px"><span><span class="m">m</span>SCUMM</span></div>
+              <span style="font-size:11px;color:var(--t2)">Android 15</span>
+            </div>
+            <div>
+              <div class="sec-label" style="padding-left:8px">Bibliothèque</div>
+              <div class="nav-item on"><span>Tous les jeux</span><span class="cnt">8</span></div>
+              <div class="nav-item"><span>Favoris</span><span class="cnt">3</span></div>
+              <div class="nav-item"><span>Récents</span><span class="cnt">4</span></div>
+            </div>
+            <div>
+              <div class="sec-label" style="padding-left:8px">Moteurs</div>
+              <div class="eng-grid">
+                <div class="epill on">Tous</div><div class="epill">SCUMM</div>
+                <div class="epill">SCI</div><div class="epill">Revolution</div>
+                <div class="epill">Grim</div><div class="epill">Mohawk</div>
+              </div>
+            </div>
+            <div class="summary-card" style="padding:9px 8px;gap:5px">
+              <span class="sec-label" style="margin:0">Stockage tablette</span>
+              <span class="path">/Games/Scummvm</span>
+              <button class="btn sm">Scanner</button>
+            </div>
+            <div style="display:flex;gap:8px">
+              <button class="btn" style="flex:1;padding:0 8px">+ Ajouter un jeu…</button>
+              <button class="btn" style="width:34px;padding:0">⚙</button>
+            </div>
+          </aside>
+
+          <section class="pane card" style="padding:14px">
+            <div style="display:flex;align-items:center;justify-content:space-between">
+              <div><strong style="font-size:16px">Bibliothèque</strong> <span style="color:var(--t2);font-size:12px;margin-left:6px">8 jeux</span></div>
+              <div class="mini-seg"><span class="on">Liste</span><span>Grille</span></div>
+            </div>
+            <div class="search-pill" style="flex:none;height:34px">Rechercher dans /Games/Scummvm…</div>
+            <div style="display:flex;flex-direction:column;gap:4px;flex:1;overflow:hidden">
+              <div class="game-row on">
+                <div class="cover c-cyan">MI</div>
+                <div style="min-width:0"><div class="gtitle">The Secret of Monkey Island</div><div class="gsub">LucasArts · 1990 · FR · 3 sauv.</div></div>
+                <span class="tag c-cyan">SCUMM</span>
+              </div>
+              <div class="game-row">
+                <div class="cover c-cyan">DT</div>
+                <div style="min-width:0"><div class="gtitle">Day of the Tentacle</div><div class="gsub">LucasArts · 1993 · FR · 2 sauv.</div></div>
+                <span class="tag c-cyan">SCUMM</span>
+              </div>
+              <div class="game-row">
+                <div class="cover c-lav">CB</div>
+                <div style="min-width:0"><div class="gtitle">Les Chevaliers de Baphomet</div><div class="gsub">Revolution · 1996 · FR · 2 sauv.</div></div>
+                <span class="tag c-lav">Revolution</span>
+              </div>
+              <div class="game-row">
+                <div class="cover c-peach">GF</div>
+                <div style="min-width:0"><div class="gtitle">Grim Fandango</div><div class="gsub">LucasArts · 1998 · FR · 2 sauv.</div></div>
+                <span class="tag c-peach">Grim</span>
+              </div>
+              <div class="game-row">
+                <div class="cover c-cyan">FT</div>
+                <div style="min-width:0"><div class="gtitle">Full Throttle</div><div class="gsub">LucasArts · 1995 · FR · 1 sauv.</div></div>
+                <span class="tag c-cyan">SCUMM</span>
+              </div>
+              <div class="game-row">
+                <div class="cover c-mint">GK</div>
+                <div style="min-width:0"><div class="gtitle">Gabriel Knight: Sins of the Fathers</div><div class="gsub">Sierra · 1993 · EN/FR · 1 sauv.</div></div>
+                <span class="tag c-mint">SCI</span>
+              </div>
+            </div>
+            <div style="display:flex;justify-content:space-between;font-size:11px;color:var(--t2);padding-top:6px;border-top:var(--bd)">
+              <span>8 jeux locaux</span><span>arm64-v8a · OpenGL ES 3</span>
+            </div>
+          </section>
+
+          <aside class="pane" style="padding:12px;gap:9px">
+            <div style="display:flex;gap:10px;align-items:center">
+              <div class="cover c-cyan" style="width:46px;height:46px;font-size:15px">MI</div>
+              <div><strong style="font-size:14.5px;display:block;line-height:1.25">The Secret of Monkey Island</strong><span style="font-size:11.5px;color:var(--t2)">LucasArts · 1990 · FR</span></div>
+            </div>
+            <div style="display:flex;gap:8px">
+              <button class="btn pri" style="flex:1;height:34px">▶ Reprendre · Slot 3</button>
+              <button class="btn" style="width:34px;height:34px;padding:0;background:var(--sel);color:var(--acctxt)">★</button>
+            </div>
+            <div class="dcard" style="padding:9px 10px;gap:5px">
+              <div class="sec-label" style="margin:0">Sauvegardes locales</div>
+              <div class="save-row" style="padding:5px 8px;font-size:11.5px"><span>Slot 3 — Île de Mêlée</span><span style="color:var(--t2)">Hier</span></div>
+              <div class="save-row" style="padding:5px 8px;font-size:11.5px"><span>Slot 2 — Manoir du gouv.</span><span style="color:var(--t2)">11 déc.</span></div>
+            </div>
+            <div class="dcard" style="padding:9px 10px;gap:5px">
+              <div class="sec-label" style="margin:0">Configuration</div>
+              <div class="kv"><span>Moteur</span><b>SCUMM v5</b></div>
+              <div class="kv"><span>Affichage</span><b>Pixels nets · 4:3</b></div>
+              <div class="kv"><span>Dossier</span><b class="val" style="font-family:var(--font-mono);font-size:11px">/Games/Scummvm/monkey1-fr</b></div>
+            </div>
+            <div class="dcard" style="padding:9px 10px;gap:5px">
+              <div class="sec-label" style="margin:0">Stylet Huion PW510</div>
+              <div class="kv"><span>Curseur au survol</span><b class="val">Actif</b></div>
+              <div class="kv"><span>Bouton latéral</span><b>Clic droit</b></div>
+              <div class="kv"><span>Rejet de paume</span><b class="val">Actif</b></div>
+            </div>
+          </aside>
+        </div>
+        <div class="anav"><i></i></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 6. HUION SESSION DE JEU (HUD STYLET) ==================== -->
+  <section class="screen" id="s-huion-play">
+    <div class="bezel">
+      <div class="win huion-win" style="background:#0c0c0e">
+        <div class="game-session">
+          <!-- Bande gauche 16:10 : raccourcis stylet sans jamais recouvrir le 4:3 -->
+          <div class="hud-rail">
+            <button class="hud-btn acc">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M17 3a2.85 2.85 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/></svg>
+              <span>PW510</span>
+            </button>
+            <button class="hud-btn">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/></svg>
+              <span>Sauver</span>
+            </button>
+            <button class="hud-btn">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="4" width="18" height="14" rx="2"/><line x1="7" y1="9" x2="7.01" y2="9"/><line x1="11" y1="9" x2="11.01" y2="9"/><line x1="15" y1="9" x2="15.01" y2="9"/><line x1="8" y1="14" x2="16" y2="14"/></svg>
+              <span>Clavier</span>
+            </button>
+          </div>
+
+          <!-- Viewport ScummVM 4:3 natif (pixels nets) -->
+          <div class="game-viewport">
+            <div style="display:flex;justify-content:space-between;font-size:11px;color:#9aa7cc;font-family:var(--font-mono)">
+              <span>SCUMM v5 · 320×200 → 4:3</span>
+              <span>60 FPS · Rejet paume ON</span>
+            </div>
+            <div class="retro-scene">
+              <div class="retro-moon"></div>
+              <div style="font-family:var(--font-mono);font-size:15px;font-weight:700;color:#f9cf87">Île de Mêlée — Point de vue</div>
+              <div style="font-size:12px;color:#b8c4e4;max-width:340px">Survol du stylet PW510 : déplace le curseur sans cliquer. Pointe = clic gauche. Bouton latéral = clic droit.</div>
+            </div>
+            <div class="hover-cursor">
+              <div class="crosshair"></div>
+              <span class="hover-pill">Examiner « Scumm Bar »</span>
+            </div>
+            <div class="retro-verbs">
+              <div class="verbs-grid">
+                <span>Ouvrir</span><span>Fermer</span><span>Pousser</span>
+                <span>Tirer</span><span class="hot">Parler à</span><span>Prendre</span>
+                <span>Donner</span><span>Utiliser</span><span>Examiner</span>
+              </div>
+              <div class="inv-grid">
+                <span>Pièces de huit</span>
+                <span>Poulet en caoutchouc</span>
+                <span>Grog (chope)</span>
+                <span>Carte de l'île</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Bande droite 16:10 : menu F5, masquage HUD, retour bibliothèque -->
+          <div class="hud-rail">
+            <button class="hud-btn">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg>
+              <span>Menu F5</span>
+            </button>
+            <button class="hud-btn">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+              <span>Masquer</span>
+            </button>
+            <button class="hud-btn danger">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+              <span>Quitter</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 7. HUION RÉGLAGES & STYLET PW510 ==================== -->
+  <section class="screen" id="s-huion-settings">
+    <div class="bezel">
+      <div class="win huion-win">
+        <div class="astatus">
+          <span>02:26</span>
+          <span class="tag c-cyan" style="padding:2px 9px">Réglages · Huion Note E</span>
+          <span>Android 15 · 94 %</span>
+        </div>
+        <div class="huion-settings-grid">
+          <aside class="pane">
+            <div class="sidebar-logo-wrap" style="padding:2px 4px 8px">
+              <img class="scumm-wordmark" src="scummvm-logo.svg" alt="Logo officiel ScummVM" style="height:32px">
+            </div>
+            <div class="brand" style="margin:0 6px;font-size:13px"><span><span class="m">m</span>SCUMM</span></div>
+            <div class="nav-item on"><span>Stylet PW510 &amp; Tactile</span></div>
+            <div class="nav-item"><span>Stockage /Games/Scummvm</span></div>
+            <div class="nav-item"><span>Affichage (1920×1200)</span></div>
+            <div class="nav-item"><span>Audio &amp; MIDI</span></div>
+            <div class="nav-item"><span>Langue &amp; Thème</span></div>
+            <div style="margin-top:auto"><button class="btn" style="width:100%">← Retour bibliothèque</button></div>
+          </aside>
+          <section class="pane card" style="overflow-y:auto">
+            <strong style="font-size:16px">Stylet Huion PW510 &amp; Tactile</strong>
+            <div class="sgroup">
+              <div class="srow">
+                <div><div class="lbl">Curseur au survol (Hover)</div><div class="hint">Déplace le curseur du jeu en approchant la pointe sans toucher l'écran.</div></div>
+                <div class="switch on"><i></i></div>
+              </div>
+              <div class="srow">
+                <div><div class="lbl">Action du bouton latéral PW510</div><div class="hint">Bouton principal du stylet lors d'un clic ou au survol.</div></div>
+                <div class="mini-seg"><span class="on">Clic droit</span><span>Menu F5</span><span>Pause</span></div>
+              </div>
+              <div class="srow">
+                <div><div class="lbl">Rejet de paume actif</div><div class="hint">Ignore le contact de la main dès que le stylet est détecté à l'écran (grâce 350 ms).</div></div>
+                <div class="switch on"><i></i></div>
+              </div>
+              <div class="srow">
+                <div><div class="lbl">Mode tactile sans stylet</div><div class="hint">1 doigt = clic gauche, 2 doigts = clic droit, glisser = déplacer le curseur.</div></div>
+                <div class="switch on"><i></i></div>
+              </div>
+              <div class="srow">
+                <div><div class="lbl">Barres rapides latérales (16:10)</div><div class="hint">Place les raccourcis dans les marges noires autour des jeux 4:3.</div></div>
+                <div class="mini-seg"><span class="on">Visibles</span><span>Repliées</span><span>Masquées</span></div>
+              </div>
+            </div>
+
+            <div class="sgroup-title" style="margin-top:4px">Stockage local</div>
+            <div class="sgroup">
+              <div class="srow">
+                <div><div class="lbl">Dossier des jeux</div><div class="hint" style="font-family:var(--font-mono);color:var(--acctxt)">/storage/emulated/0/Games/Scummvm</div></div>
+                <span class="tag c-mint">Accès autorisé</span>
+              </div>
+              <div class="srow">
+                <div><div class="lbl">Dossier des sauvegardes</div><div class="hint" style="font-family:var(--font-mono);color:var(--acctxt)">/storage/emulated/0/Games/Scummvm/_saves</div></div>
+                <button class="btn sm">Modifier…</button>
+              </div>
+            </div>
+          </section>
+        </div>
+        <div class="anav"><i></i></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<script>
+const CAPTIONS = {
+  'mac-lib':      'Écran principal macOS (1160×720) — Flat Round Doux (rayon 10 px), barre de titre compacte 36 px, grille moteurs 2×3, dossier local et sauvegardes.',
+  'mac-scan':     'Feuille opaque Flat Round (rayon 20 px) de détection des jeux via le moteur ScummVM 2026.4.0 intégré.',
+  'mac-settings': 'Fenêtre Réglages macOS (640 px) aux couleurs Flat Round Doux, incluant le bloc Mises à jour (GitHub Releases).',
+  'mac-about':    'Fenêtre « À propos » (356 px), conforme à AboutWindow.swift : auteurs Starbudweiser & Antigravity (Google), GPL-3.0, lien Soutenir.',
+  'huion-lib':    'Écran principal Android 15 sur Huion Note E (8,4" IPS 1920×1200, 16:10) — dossier /Games/Scummvm et bloc Stylet PW510.',
+  'huion-play':   'Session de jeu ScummVM sur Huion Note E : rendu 4:3 centré et barre d\'actions stylet placée dans les marges 16:10 sans recouvrir le jeu.',
+  'huion-settings':'Réglages Android dédiés à la Huion Note E : survol PW510, bouton latéral, rejet de paume et accès direct à /Games/Scummvm.'
+};
+
+const SETTINGS_TABS = {
+  gen: `
+    <div>
+      <div class="sgroup-title">Apparence &amp; Langue</div>
+      <div class="sgroup">
+        <div class="srow"><div><div class="lbl">Thème</div><div class="hint">Sombre par défaut ou clair sable.</div></div><div class="mini-seg"><span class="on">Sombre</span><span>Clair sable</span><span>Auto</span></div></div>
+        <div class="srow"><div><div class="lbl">Langue de l'interface</div><div class="hint">Suit le système (FR, EN, ES, IT).</div></div><button class="btn sm">Français ▾</button></div>
+      </div>
+    </div>
+    <div>
+      <div class="sgroup-title">Bibliothèque locale</div>
+      <div class="sgroup">
+        <div class="srow"><div><div class="lbl">Dossier des jeux</div><div class="hint" style="font-family:var(--font-mono);color:var(--acctxt)">~/Jeux/ScummVM</div></div><button class="btn sm">Choisir…</button></div>
+        <div class="srow"><div><div class="lbl">Dossier des sauvegardes</div><div class="hint" style="font-family:var(--font-mono);color:var(--acctxt)">~/Library/Application Support/mSCUMM/Saves</div></div><button class="btn sm">Ouvrir</button></div>
+      </div>
+    </div>`,
+  gfx: `
+    <div>
+      <div class="sgroup-title">Rendu vidéo par défaut</div>
+      <div class="sgroup">
+        <div class="srow"><div><div class="lbl">Moteur d'affichage</div><div class="hint">OpenGL natif SDL2 / shaders ScummVM.</div></div><div class="mini-seg"><span class="on">OpenGL</span><span>Logiciel</span></div></div>
+        <div class="srow"><div><div class="lbl">Mise à l'échelle</div><div class="hint">Préserve la netteté des pixels d'origine.</div></div><div class="mini-seg"><span class="on">Pixels nets</span><span>Bilinéaire</span><span>CRT subtil</span></div></div>
+        <div class="srow"><div><div class="lbl">Correction du ratio 4:3</div><div class="hint">Rétablit les proportions des écrans CRT 320×200.</div></div><div class="switch on"><i></i></div></div>
+        <div class="srow"><div><div class="lbl">Lancer en plein écran</div></div><div class="switch"><i></i></div></div>
+      </div>
+    </div>`,
+  aud: `
+    <div>
+      <div class="sgroup-title">Synthèse musicale &amp; Audio</div>
+      <div class="sgroup">
+        <div class="srow"><div><div class="lbl">Synthétiseur MIDI par défaut</div><div class="hint">Priorité pour les classiques DOS / LucasArts / Sierra.</div></div><div class="mini-seg"><span class="on">MT-32</span><span>FluidSynth</span><span>AdLib</span></div></div>
+        <div class="srow"><div><div class="lbl">Banque SoundFont (.sf2)</div><div class="hint" style="font-family:var(--font-mono);color:var(--acctxt)">FluidR3_GM.sf2 (intégrée)</div></div><button class="btn sm">Changer…</button></div>
+        <div class="srow"><div><div class="lbl">Sous-titres et voix</div></div><div class="mini-seg"><span class="on">Les deux</span><span>Voix</span><span>Sous-titres</span></div></div>
+      </div>
+    </div>`,
+  upd: `
+    <div>
+      <div class="sgroup-title">Mises à jour de mSCUMM</div>
+      <div class="sgroup">
+        <div class="srow"><div><div class="lbl">Installer automatiquement</div><div class="hint">Vérifie chaque jour les releases signées GitHub (jamais pendant un jeu).</div></div><div class="switch on"><i></i></div></div>
+        <div class="srow"><div><div class="lbl">Version installée</div><div class="hint">mSCUMM 1.0.0 (ScummVM 2026.4.0) · À jour</div></div><button class="btn sm">Vérifier maintenant</button></div>
+      </div>
+    </div>`
+};
+
+const canvas = document.getElementById('canvas');
+const caption = document.getElementById('caption');
+const settingsBody = document.getElementById('settingsBody');
+
+function showScreen(id){
+  document.querySelectorAll('.screen').forEach(s => s.classList.toggle('on', s.id === 's-' + id));
+  document.querySelectorAll('#screenTabs button').forEach(b => b.classList.toggle('on', b.dataset.s === id));
+  caption.textContent = CAPTIONS[id];
+}
+function showSettingsTab(t){
+  settingsBody.innerHTML = SETTINGS_TABS[t];
+  document.querySelectorAll('.stab').forEach(b => b.classList.toggle('on', b.dataset.st === t));
+}
+
+document.querySelectorAll('#screenTabs button').forEach(b => b.onclick = () => showScreen(b.dataset.s));
+document.querySelectorAll('#themeSeg button').forEach(b => b.onclick = () => {
+  canvas.dataset.th = b.dataset.th;
+  document.querySelectorAll('#themeSeg button').forEach(x => x.classList.toggle('on', x === b));
+});
+document.querySelectorAll('.stab').forEach(b => b.onclick = () => showSettingsTab(b.dataset.st));
+
+showSettingsTab('gen');
+showScreen('mac-lib');
+</script>
+</body>
+</html>

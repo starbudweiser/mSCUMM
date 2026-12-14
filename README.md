@@ -1,0 +1,47 @@
+# mSCUMM
+
+Personal fork and native launcher for ScummVM 2026.4.0, built for macOS (SwiftUI) and the Huion Note E tablet (Android 15, arm64-v8a, PW510 stylus).
+
+## About
+
+mSCUMM is a native macOS and Android frontend wrapping a personal build of ScummVM 2026.4.0 with all stable engines.
+
+- **Authors**: Starbudweiser & Antigravity (Google)
+- **License**: GPL-3.0. © 2026 Starbudweiser. Part of the DESKTOP MAC TOOLKIT.
+- **Disclaimer**: Provided as is, without warranty.
+- **Origin**: Based on ScummVM 2026.4.0, without affiliation with the ScummVM team.
+- **In-app**: Open **mSCUMM → About mSCUMM** from the menu bar.
+
+## Fonctionnalités
+
+### macOS (Swift 6 / SwiftUI)
+- Interface **Flat Round Doux** (rayon 10 px), thèmes **Sombre** et **Clair sable**, 4 langues (français, anglais, espagnol, italien).
+- Moteur **ScummVM 2026.4.0** compilé nativement pour Apple Silicon (`arm64`, tous les moteurs stables) embarqué dans `mSCUMM.app`.
+- Détection récursive des jeux via le moteur intégré (`--detect`), lecture/écriture de `mscumm.ini`, reprise directe sur un emplacement de sauvegarde, réglages globaux et par jeu (OpenGL, pixels nets / CRT, 4:3, MT-32 / FluidSynth / AdLib).
+- Auto-détection au lancement, auto-scan immédiat dès la sélection d'un dossier et configuration automatique par jeu via la base de profils optimaux (`database/optimal-configs.json` : 32 titres exacts + 18 profils moteurs), avec bouton `Config auto`, optimisation globale et mise à jour distante de la base.
+- Rendu inédit **Gouache HDR + HD-2D Lumière Vivante** (`shaders/mscumm_hd2d.glsl`, intégré nativement au pipeline OpenGL de `SCUMMVM`) : dédithering chromatique directionnel, normales de surface, détection multi-sources de lumières émissives avec bloom, micro-parallaxe au curseur et profondeur de champ hors zone UI (`⌥G` en plein jeu).
+- Mises à jour automatiques vérifiées par signature Developer ID (GitHub Releases).
+
+### Android — Huion Note E (Kotlin / Jetpack Compose + NDK `arm64-v8a`)
+- Moteur natif `libscummvm.so` compilé pour `arm64-v8a` avec audio **AAudio** natif Android 15 et OpenGL ES 3.
+- Lecture locale directe de `/Games/Scummvm` (sauvegardes dans `/Games/Scummvm/_saves`), détection automatique des nouveaux dossiers au lancement et application automatique des configurations optimales depuis `optimal-configs.json` (avec mise à jour distante à la demande dans Réglages). Aucune synchronisation des jeux ni des sauvegardes.
+- Prise en charge dédiée du stylet **Huion PW510 (PenTech 3.0)** : curseur au survol sans appui, action configurable sur le bouton latéral (clic droit, Menu F5 ou Pause), rejet de paume actif (fenêtre de grâce 350 ms) et secours tactile.
+- Barres rapides repliables logées dans les marges noires 16:10 (1920×1200) autour des jeux 4:3, avec **bascule à chaud du rendu** (`Classique` / `Gouache` / `HD-2D` / `Gouache+`) en cours de partie via OpenGL ES 3.
+
+## Compilation
+
+```sh
+# macOS : moteur + application (prod ou .dev)
+./dev/tools/macos/stage_engine.sh
+./build_app.sh          # production -> ~/Applications/Applications Personnelles/mSCUMM.app
+DEV=1 ./build_app.sh    # édition de test vierge -> mSCUMM Dev.app
+
+# Android (Huion Note E) : libscummvm.so + APK arm64-v8a
+./dev/tools/android/build_scummvm_android.sh
+./dev/tools/android/build_apk.sh
+adb install -r dev/work/android-out/mSCUMM-huion-arm64.apk
+```
+
+## Support / Soutenir
+
+Si ce projet vous est utile : [♥ Soutenir le projet sur GitHub Sponsors](https://github.com/sponsors/starbudweiser).
