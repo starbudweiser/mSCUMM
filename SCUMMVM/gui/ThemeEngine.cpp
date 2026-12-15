@@ -741,6 +741,219 @@ bool ThemeEngine::addDrawData(const Common::String &data, bool cached) {
 /**********************************************************
  * Theme XML loading
  *********************************************************/
+static void setDrawStepColor(Graphics::DrawStep::Color &c, uint8 r, uint8 g, uint8 b) {
+	c.r = r;
+	c.g = g;
+	c.b = b;
+	c.set = true;
+}
+
+static void setThemeTextColor(TextColorData *textColors[kTextColorMAX], TextColor id, uint8 r, uint8 g, uint8 b) {
+	if (!textColors[id])
+		textColors[id] = new TextColorData;
+	textColors[id]->r = r;
+	textColors[id]->g = g;
+	textColors[id]->b = b;
+}
+
+static void applyMSCUMMFlatRoundTheme(TextColorData *textColors[kTextColorMAX], WidgetDrawData *widgets[kDrawDataMAX]) {
+	// mSCUMM Flat Round Doux (dark surface #131316 / #1C1C1F, pastel accent #84C2FF, ink #E8E8ED / #062847)
+	setThemeTextColor(textColors, kTextColorNormal, 232, 232, 237);
+	setThemeTextColor(textColors, kTextColorNormalInverted, 6, 40, 71);
+	setThemeTextColor(textColors, kTextColorNormalHover, 132, 194, 255);
+	setThemeTextColor(textColors, kTextColorNormalDisabled, 118, 118, 130);
+	setThemeTextColor(textColors, kTextColorAlternative, 132, 194, 255);
+	setThemeTextColor(textColors, kTextColorAlternativeInverted, 6, 40, 71);
+	setThemeTextColor(textColors, kTextColorAlternativeHover, 166, 212, 255);
+	setThemeTextColor(textColors, kTextColorAlternativeDisabled, 104, 104, 116);
+	setThemeTextColor(textColors, kTextColorOverride, 132, 194, 255);
+	setThemeTextColor(textColors, kTextColorOverrideInverted, 6, 40, 71);
+	setThemeTextColor(textColors, kTextColorOverrideHover, 166, 212, 255);
+	setThemeTextColor(textColors, kTextColorOverrideDisabled, 104, 104, 116);
+	setThemeTextColor(textColors, kTextColorButton, 232, 232, 237);
+	setThemeTextColor(textColors, kTextColorButtonHover, 6, 40, 71);
+	setThemeTextColor(textColors, kTextColorButtonDisabled, 118, 118, 130);
+
+	for (int i = 0; i < kDrawDataMAX; ++i) {
+		WidgetDrawData *w = widgets[i];
+		if (!w)
+			continue;
+
+		uint8 fillR = 35, fillG = 35, fillB = 39;
+		uint8 strokeR = 53, strokeG = 53, strokeB = 62;
+		uint8 glyphR = 232, glyphG = 232, glyphB = 237;
+		uint8 targetRadius = 10;
+
+		switch ((DrawData)i) {
+		case kDDMainDialogBackground:
+		case kDDSpecialColorBackground:
+		case kDDPlainColorBackground:
+		case kDDDefaultBackground:
+		case kDDTabBackground:
+			fillR = 28; fillG = 28; fillB = 31;       // #1C1C1F
+			strokeR = 53; strokeG = 53; strokeB = 62; // #35353E
+			targetRadius = 10;
+			break;
+		case kDDTooltipBackground:
+			fillR = 35; fillG = 35; fillB = 39;       // #232327
+			strokeR = 58; strokeG = 58; strokeB = 68; // #3A3A44
+			targetRadius = 8;
+			break;
+		case kDDWidgetBackgroundDefault:
+		case kDDWidgetBackgroundSmall:
+		case kDDWidgetBackgroundEditText:
+		case kDDThumbnailBackground:
+			fillR = 19; fillG = 19; fillB = 22;       // #131316
+			strokeR = 46; strokeG = 46; strokeB = 54; // #2E2E36
+			targetRadius = 10;
+			break;
+		case kDDWidgetBackgroundSlider:
+		case kDDScrollbarBase:
+			fillR = 19; fillG = 19; fillB = 22;
+			strokeR = 46; strokeG = 46; strokeB = 54;
+			targetRadius = 6;
+			break;
+		case kDDButtonIdle:
+		case kDDDropDownButtonIdle:
+		case kDDDropDownButtonIdleRTL:
+		case kDDPopUpIdle:
+		case kDDPopUpIdleRTL:
+		case kDDTabInactive:
+		case kDDGridItemIdle:
+			fillR = 40; fillG = 40; fillB = 46;       // #28282E
+			strokeR = 62; strokeG = 62; strokeB = 72; // #3E3E48
+			targetRadius = 10;
+			break;
+		case kDDScrollbarButtonIdle:
+		case kDDScrollbarHandleIdle:
+		case kDDCheckboxDefault:
+		case kDDRadiobuttonDefault:
+			fillR = 35; fillG = 35; fillB = 39;
+			strokeR = 62; strokeG = 62; strokeB = 72;
+			targetRadius = 5;
+			break;
+		case kDDButtonDisabled:
+		case kDDDropDownButtonDisabled:
+		case kDDDropDownButtonDisabledRTL:
+		case kDDPopUpDisabled:
+		case kDDPopUpDisabledRTL:
+			fillR = 24; fillG = 24; fillB = 27;       // #18181B
+			strokeR = 39; strokeG = 39; strokeB = 45;
+			glyphR = 118; glyphG = 118; glyphB = 130;
+			targetRadius = 10;
+			break;
+		case kDDSliderDisabled:
+		case kDDCheckboxDisabled:
+		case kDDCheckboxDisabledSelected:
+		case kDDRadiobuttonDisabled:
+			fillR = 24; fillG = 24; fillB = 27;
+			strokeR = 39; strokeG = 39; strokeB = 45;
+			glyphR = 118; glyphG = 118; glyphB = 130;
+			targetRadius = 5;
+			break;
+		case kDDButtonHover:
+		case kDDDropDownButtonHoverLeft:
+		case kDDDropDownButtonHoverRight:
+		case kDDDropDownButtonHoverLeftRTL:
+		case kDDDropDownButtonHoverRightRTL:
+		case kDDPopUpHover:
+		case kDDPopUpHoverRTL:
+		case kDDTabActive:
+		case kDDTextSelectionBackground:
+		case kDDTextSelectionFocusBackground:
+		case kDDGridItemHover:
+			fillR = 132; fillG = 194; fillB = 255;    // #84C2FF
+			strokeR = 132; strokeG = 194; strokeB = 255;
+			glyphR = 6; glyphG = 40; glyphB = 71;     // #062847
+			targetRadius = 10;
+			w->_textColorId = kTextColorNormalInverted;
+			break;
+		case kDDSliderFull:
+		case kDDSliderHover:
+		case kDDCheckboxSelected:
+		case kDDRadiobuttonSelected:
+		case kDDScrollbarButtonHover:
+		case kDDScrollbarHandleHover:
+			fillR = 132; fillG = 194; fillB = 255;
+			strokeR = 132; strokeG = 194; strokeB = 255;
+			glyphR = 6; glyphG = 40; glyphB = 71;
+			targetRadius = 5;
+			break;
+		case kDDButtonPressed:
+		case kDDDropDownButtonPressedLeft:
+		case kDDDropDownButtonPressedRight:
+		case kDDDropDownButtonPressedLeftRTL:
+		case kDDDropDownButtonPressedRightRTL:
+			fillR = 104; fillG = 168; fillB = 232;    // #68A8E8
+			strokeR = 104; strokeG = 168; strokeB = 232;
+			glyphR = 6; glyphG = 40; glyphB = 71;
+			targetRadius = 10;
+			w->_textColorId = kTextColorButtonHover;
+			break;
+		case kDDCaret:
+			fillR = 132; fillG = 194; fillB = 255;
+			strokeR = 132; strokeG = 194; strokeB = 255;
+			glyphR = 132; glyphG = 194; glyphB = 255;
+			targetRadius = 0;
+			break;
+		case kDDSeparator:
+			fillR = 46; fillG = 46; fillB = 54;
+			strokeR = 46; strokeG = 46; strokeB = 54;
+			glyphR = 46; glyphG = 46; glyphB = 54;
+			targetRadius = 0;
+			break;
+		default:
+			break;
+		}
+
+		const bool isButton = (i == kDDButtonIdle || i == kDDButtonHover ||
+		                       i == kDDButtonDisabled || i == kDDButtonPressed);
+
+		for (Common::List<Graphics::DrawStep>::iterator step = w->_steps.begin(); step != w->_steps.end(); ++step) {
+			step->shadow = 0;
+			step->bevel = 0;
+			if (isButton && step->autoWidth && step->autoHeight) {
+				step->padding.top += 2;
+				step->padding.bottom += 2;
+				step->padding.left += 2;
+				step->padding.right += 2;
+			}
+			if (step->drawingCall == &Graphics::VectorRenderer::drawCallback_BEVELSQ) {
+				step->drawingCall = &Graphics::VectorRenderer::drawCallback_VOID;
+				step->stroke = 0;
+				step->fillMode = Graphics::VectorRenderer::kFillDisabled;
+			} else if (step->drawingCall == &Graphics::VectorRenderer::drawCallback_TRIANGLE ||
+			           step->drawingCall == &Graphics::VectorRenderer::drawCallback_CROSS ||
+			           step->drawingCall == &Graphics::VectorRenderer::drawCallback_LINE) {
+				setDrawStepColor(step->fgColor, glyphR, glyphG, glyphB);
+				setDrawStepColor(step->bgColor, glyphR, glyphG, glyphB);
+			} else if (step->drawingCall == &Graphics::VectorRenderer::drawCallback_SQUARE ||
+			           step->drawingCall == &Graphics::VectorRenderer::drawCallback_ROUNDSQ ||
+			           step->drawingCall == &Graphics::VectorRenderer::drawCallback_TAB ||
+			           step->drawingCall == &Graphics::VectorRenderer::drawCallback_CIRCLE) {
+				if (step->drawingCall == &Graphics::VectorRenderer::drawCallback_SQUARE && targetRadius > 0) {
+					step->drawingCall = &Graphics::VectorRenderer::drawCallback_ROUNDSQ;
+					step->radius = targetRadius;
+				} else if (step->drawingCall == &Graphics::VectorRenderer::drawCallback_ROUNDSQ ||
+				           step->drawingCall == &Graphics::VectorRenderer::drawCallback_TAB) {
+					if (targetRadius > 0)
+						step->radius = targetRadius;
+				}
+				if (step->fillMode == Graphics::VectorRenderer::kFillGradient ||
+				    step->fillMode == Graphics::VectorRenderer::kFillBackground) {
+					step->fillMode = Graphics::VectorRenderer::kFillBackground;
+					setDrawStepColor(step->bgColor, fillR, fillG, fillB);
+					setDrawStepColor(step->fgColor, strokeR, strokeG, strokeB);
+				} else if (step->fillMode == Graphics::VectorRenderer::kFillForeground) {
+					setDrawStepColor(step->fgColor, fillR, fillG, fillB);
+				} else {
+					setDrawStepColor(step->fgColor, strokeR, strokeG, strokeB);
+				}
+			}
+		}
+	}
+}
+
 void ThemeEngine::loadTheme(const Common::String &themeId) {
 	unloadTheme();
 
@@ -757,6 +970,8 @@ void ThemeEngine::loadTheme(const Common::String &themeId) {
 		warning("Failed to load theme '%s'", themeId.c_str());
 		return;
 	}
+
+	applyMSCUMMFlatRoundTheme(_textColors, _widgets);
 
 	for (int i = 0; i < kDrawDataMAX; ++i) {
 		if (_widgets[i] == nullptr) {

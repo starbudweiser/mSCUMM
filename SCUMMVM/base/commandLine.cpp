@@ -321,9 +321,9 @@ void registerDefaults() {
 	ConfMan.registerDefault("vsync", true);
 
 	// Sound & Music
-	ConfMan.registerDefault("music_volume", 192);
-	ConfMan.registerDefault("sfx_volume", 192);
-	ConfMan.registerDefault("speech_volume", 192);
+	ConfMan.registerDefault("music_volume", 256);
+	ConfMan.registerDefault("sfx_volume", 256);
+	ConfMan.registerDefault("speech_volume", 256);
 
 	ConfMan.registerDefault("music_mute", false);
 	ConfMan.registerDefault("sfx_mute", false);
@@ -334,7 +334,7 @@ void registerDefaults() {
 	ConfMan.registerDefault("native_mt32", false);
 	ConfMan.registerDefault("dump_midi", false);
 	ConfMan.registerDefault("enable_gs", false);
-	ConfMan.registerDefault("midi_gain", 100);
+	ConfMan.registerDefault("midi_gain", 240);
 
 	ConfMan.registerDefault("music_driver", "auto");
 	ConfMan.registerDefault("mt32_device", "null");

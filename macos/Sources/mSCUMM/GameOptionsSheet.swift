@@ -10,21 +10,34 @@ struct GameOptionsSheet: View {
     @Environment(\.dismiss) private var dismiss
 
     @State private var gfxMode: String
-    @State private var filterChoice: Int // 0 sharp, 1 bilinear, 2 crt
+    @State private var filterChoice: Int // 0 sharp, 1 bilinear, 2 xBRZ, 3 ScaleFX, 4 CRT Lottes, 5 CRT Geom, 6 Cartoon
+    @State private var scalerChoice: String // "normal|1", "hq|2", "hq|3", ...
     @State private var renderMode: String
     @State private var aspectRatio: Bool
     @State private var fullscreen: Bool
     @State private var musicDriver: String
     @State private var speechMode: Int // 0 both, 1 voice, 2 subs
     @State private var cdPaths: [String]
+    @State private var originalGui: Bool
 
     init(game: ScummGame) {
         self.game = game
         let s = LibraryStore.shared.metadata
         _gfxMode = State(initialValue: game.overrides.gfxMode ?? s.defaultGfxMode)
-        let crt = (game.overrides.shader?.isEmpty == false) || (game.overrides.shader == nil && s.defaultCRT)
+        let sh = game.overrides.shader ?? (s.defaultCRT ? "crt/crt-lottes.glslp" : "")
         let filt = game.overrides.filtering ?? s.defaultFiltering
-        _filterChoice = State(initialValue: crt ? 2 : (filt ? 1 : 0))
+        let fc: Int
+        if sh.contains("xbrz") { fc = 2 }
+        else if sh.contains("scalefx") { fc = 3 }
+        else if sh.contains("crt-lottes") { fc = 4 }
+        else if sh.contains("crt-geom") { fc = 5 }
+        else if sh.contains("advcartoon") { fc = 6 }
+        else if !sh.isEmpty { fc = 4 }
+        else { fc = filt ? 1 : 0 }
+        _filterChoice = State(initialValue: fc)
+        let sc = game.overrides.scaler ?? "normal"
+        let sf = game.overrides.scaleFactor ?? (sc == "normal" ? 1 : 2)
+        _scalerChoice = State(initialValue: "\(sc)|\(sf)")
         _renderMode = State(initialValue: game.overrides.renderMode ?? s.defaultRenderMode)
         _aspectRatio = State(initialValue: game.overrides.aspectRatio ?? s.defaultAspectRatio)
         _fullscreen = State(initialValue: game.overrides.fullscreen ?? s.defaultFullscreen)
@@ -33,6 +46,7 @@ struct GameOptionsSheet: View {
         let mute = game.overrides.speechMute ?? s.defaultSpeechMute
         _speechMode = State(initialValue: mute ? 2 : (subs ? 0 : 1))
         _cdPaths = State(initialValue: game.overrides.cdPaths ?? [])
+        _originalGui = State(initialValue: game.overrides.originalGui ?? false)
     }
 
     var body: some View {
@@ -51,10 +65,34 @@ struct GameOptionsSheet: View {
                 }
                 divider
                 optionRow(l10n.t("options.gfx.filter")) {
-                    intPillToggle(
-                        options: [(0, l10n.t("options.gfx.sharp")), (1, l10n.t("options.gfx.bilinear")), (2, l10n.t("options.gfx.crt"))],
-                        selection: $filterChoice
-                    )
+                    Picker("", selection: $filterChoice) {
+                        Text(l10n.t("options.gfx.sharp")).tag(0)
+                        Text(l10n.t("options.gfx.bilinear")).tag(1)
+                        Text(l10n.t("options.gfx.xbrz")).tag(2)
+                        Text(l10n.t("options.gfx.scalefx")).tag(3)
+                        Text(l10n.t("options.gfx.crt")).tag(4)
+                        Text(l10n.t("options.gfx.crt_geom")).tag(5)
+                        Text(l10n.t("options.gfx.cartoon")).tag(6)
+                    }
+                    .labelsHidden()
+                    .pickerStyle(.menu)
+                }
+                divider
+                optionRow(l10n.t("options.gfx.scaler")) {
+                    Picker("", selection: $scalerChoice) {
+                        Text(l10n.t("options.gfx.scaler.normal")).tag("normal|1")
+                        Text("HQ2x").tag("hq|2")
+                        Text("HQ3x").tag("hq|3")
+                        Text("AdvMAME 2×").tag("advmame|2")
+                        Text("AdvMAME 3×").tag("advmame|3")
+                        Text("SuperEagle").tag("supereagle|2")
+                        Text("2×SaI").tag("sai|2")
+                        Text("Super2×SaI").tag("supersai|2")
+                        Text("TV 2×").tag("tv|2")
+                        Text("DotMatrix").tag("dotmatrix|2")
+                    }
+                    .labelsHidden()
+                    .pickerStyle(.menu)
                 }
                 divider
                 optionRow(l10n.t("render.label")) {
@@ -75,6 +113,18 @@ struct GameOptionsSheet: View {
                 divider
                 optionRow(l10n.t("options.gfx.fullscreen")) {
                     Toggle("", isOn: $fullscreen).toggleStyle(.switch).labelsHidden().tint(FRD.accent)
+                }
+                if game.gameMenuConfigKey != nil {
+                    divider
+                    optionRow(l10n.t("options.gfx.game_menus")) {
+                        intPillToggle(
+                            options: [(0, l10n.t("options.gfx.game_menus.modern")), (1, l10n.t("options.gfx.game_menus.original"))],
+                            selection: Binding(
+                                get: { originalGui ? 1 : 0 },
+                                set: { originalGui = ($0 == 1) }
+                            )
+                        )
+                    }
                 }
                 divider
                 optionRow(l10n.t("options.audio.midi")) {
@@ -205,11 +255,24 @@ struct GameOptionsSheet: View {
                 .buttonStyle(.plain)
 
                 Button {
+                    let shaderPath: String = switch filterChoice {
+                    case 2: "xbrz/xbrz-freescale.glslp"
+                    case 3: "scalefx/scalefx.glslp"
+                    case 4: "crt/crt-lottes.glslp"
+                    case 5: "crt/crt-geom.glslp"
+                    case 6: "cel/advcartoon.glslp"
+                    default: ""
+                    }
+                    let scalerParts = scalerChoice.split(separator: "|")
+                    let scalerName = scalerParts.first.map(String.init) ?? "normal"
+                    let scaleFac = scalerParts.dropFirst().first.flatMap { Int($0) } ?? 1
                     let overrides = GameOverrides(
                         gfxMode: gfxMode,
                         stretchMode: filterChoice == 0 ? "pixel-perfect" : "fit",
                         filtering: filterChoice == 1,
-                        shader: filterChoice == 2 ? "crt-lottes" : "",
+                        shader: shaderPath,
+                        scaler: scalerName,
+                        scaleFactor: scaleFac,
                         renderMode: renderMode,
                         aspectRatio: aspectRatio,
                         fullscreen: fullscreen,
@@ -220,7 +283,8 @@ struct GameOptionsSheet: View {
                         enableGS: game.overrides.enableGS,
                         autoConfigured: game.overrides.autoConfigured,
                         profileVersion: game.overrides.profileVersion,
-                        cdPaths: cdPaths.isEmpty ? nil : cdPaths
+                        cdPaths: cdPaths.isEmpty ? nil : cdPaths,
+                        originalGui: game.gameMenuConfigKey != nil ? originalGui : nil
                     )
                     store.updateOverrides(for: game.target, overrides: overrides)
                     dismiss()

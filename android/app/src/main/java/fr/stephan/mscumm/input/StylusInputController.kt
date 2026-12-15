@@ -29,6 +29,14 @@ class StylusInputController(
     private var rightDown = false
     private var cursorHidden = false
 
+    // Toucher direct au doigt (1:1 sans avoir à attraper le curseur)
+    private var fingerDownX = 0f
+    private var fingerDownY = 0f
+    private var fingerDownTimeMs = 0L
+    private var fingerMoved = false
+    private var fingerRightClicked = false
+    private var fingerTwoFingerTap = false
+
     private fun setCursorHidden(hidden: Boolean) {
         if (cursorHidden == hidden) return
         cursorHidden = hidden
@@ -40,6 +48,8 @@ class StylusInputController(
 
     companion object {
         private const val PALM_GRACE_MS = 350L
+        private const val FINGER_TAP_SLOP_PX = 22f
+        private const val FINGER_LONG_PRESS_MS = 450L
     }
 
     private fun isStylus(e: MotionEvent): Boolean {
@@ -102,7 +112,55 @@ class StylusInputController(
             return true
         }
 
-        return fallbackEvents.onTouch(v, e)
+        return handleDirectFingerTouch(e)
+    }
+
+    private fun handleDirectFingerTouch(e: MotionEvent): Boolean {
+        val x = e.x.toInt()
+        val y = e.y.toInt()
+        val now = SystemClock.uptimeMillis()
+
+        when (e.actionMasked) {
+            MotionEvent.ACTION_DOWN -> {
+                fingerDownX = e.x
+                fingerDownY = e.y
+                fingerDownTimeMs = now
+                fingerMoved = false
+                fingerRightClicked = false
+                fingerTwoFingerTap = false
+                scummvm.pushEvent(ScummVMEvents.JE_MOUSE_MOVE, x, y, 0, 0, 0, 0)
+            }
+            MotionEvent.ACTION_POINTER_DOWN -> {
+                if (e.pointerCount == 2 && !fingerMoved && !fingerRightClicked) {
+                    fingerTwoFingerTap = true
+                }
+            }
+            MotionEvent.ACTION_MOVE -> {
+                val dx = e.x - fingerDownX
+                val dy = e.y - fingerDownY
+                if (dx * dx + dy * dy > FINGER_TAP_SLOP_PX * FINGER_TAP_SLOP_PX) {
+                    fingerMoved = true
+                }
+                scummvm.pushEvent(ScummVMEvents.JE_MOUSE_MOVE, x, y, 0, 0, 0, 0)
+            }
+            MotionEvent.ACTION_UP, MotionEvent.ACTION_CANCEL -> {
+                scummvm.pushEvent(ScummVMEvents.JE_MOUSE_MOVE, x, y, 0, 0, 0, 0)
+                if (e.actionMasked == MotionEvent.ACTION_UP && !fingerMoved) {
+                    val isRight = fingerTwoFingerTap || (now - fingerDownTimeMs) >= FINGER_LONG_PRESS_MS
+                    if (isRight) {
+                        scummvm.pushEvent(ScummVMEvents.JE_RMB_DOWN, x, y, 0, 0, 0, 0)
+                        scummvm.pushEvent(ScummVMEvents.JE_RMB_UP, x, y, 0, 0, 0, 0)
+                    } else {
+                        scummvm.pushEvent(ScummVMEvents.JE_LMB_DOWN, x, y, 0, 0, 0, 0)
+                        scummvm.pushEvent(ScummVMEvents.JE_LMB_UP, x, y, 0, 0, 0, 0)
+                    }
+                }
+                fingerMoved = false
+                fingerRightClicked = false
+                fingerTwoFingerTap = false
+            }
+        }
+        return true
     }
 
     private fun handleStylusTouch(e: MotionEvent): Boolean {
@@ -144,8 +202,8 @@ class StylusInputController(
         return true
     }
 
-    fun sendKeyTap(keyCode: Int) {
-        scummvm.pushEvent(ScummVMEvents.JE_SYS_KEY, KeyEvent.ACTION_DOWN, keyCode, 0, 0, 0, 0)
-        scummvm.pushEvent(ScummVMEvents.JE_SYS_KEY, KeyEvent.ACTION_UP, keyCode, 0, 0, 0, 0)
+    fun sendKeyTap(keyCode: Int, unicodeChar: Int = 0, metaState: Int = 0) {
+        scummvm.pushEvent(ScummVMEvents.JE_SYS_KEY, KeyEvent.ACTION_DOWN, keyCode, unicodeChar, metaState, 0, 0)
+        scummvm.pushEvent(ScummVMEvents.JE_SYS_KEY, KeyEvent.ACTION_UP, keyCode, unicodeChar, metaState, 0, 0)
     }
 }

@@ -94,10 +94,15 @@ fi
 if [ -f "$SCUMM_SRC/gui/themes/translations.dat" ]; then
   cp "$SCUMM_SRC/gui/themes/translations.dat" "$STAGE/Resources/"
 fi
-if [ -d "$SCUMM_SRC/gui/themes/shaders" ]; then
-  cp -R "$SCUMM_SRC/gui/themes/shaders" "$STAGE/Resources/"
+if [ -f "$SCUMM_SRC/gui/themes/shaders.dat" ]; then
+  cp "$SCUMM_SRC/gui/themes/shaders.dat" "$STAGE/Resources/"
 fi
-if [ -d "$SCUMM_SRC/gui/themes/scummmodern" ]; then
+if [ -f "$SCUMM_SRC/gui/themes/gui-icons.dat" ]; then
+  cp "$SCUMM_SRC/gui/themes/gui-icons.dat" "$STAGE/Resources/"
+fi
+if [ -f "$SCUMM_SRC/gui/themes/scummmodern.zip" ]; then
+  cp "$SCUMM_SRC/gui/themes/scummmodern.zip" "$STAGE/Resources/"
+elif [ -d "$SCUMM_SRC/gui/themes/scummmodern" ]; then
   (cd "$SCUMM_SRC/gui/themes/scummmodern" && zip -q -r "$STAGE/Resources/scummmodern.zip" .)
 fi
 if [ -d "$SCUMM_SRC/gui/themes/scummremastered" ]; then

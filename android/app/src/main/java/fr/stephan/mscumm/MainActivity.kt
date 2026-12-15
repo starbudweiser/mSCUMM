@@ -145,6 +145,14 @@ class MainActivity : ComponentActivity() {
                             store.toggleFavorite(game.target)
                             games = store.loadGames()
                         },
+                        onToggleGameMenus = { game ->
+                            val key = game.gameMenuConfigKey
+                            if (key != null) {
+                                val currentlyOriginal = game.originalGui ?: !prefs.modernGameMenus
+                                store.setGameOriginalGui(game.target, key, !currentlyOriginal)
+                                refreshNonce++
+                            }
+                        },
                         onAutoConfigGame = { game ->
                             val match = store.applyOptimalConfig(game.target, optimalDb)
                             refreshNonce++

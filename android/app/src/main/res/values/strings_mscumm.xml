@@ -98,4 +98,15 @@
     <string name="mscumm_cd_picker_image">Select an .iso / .bin disc image</string>
     <string name="mscumm_cd_use_this_folder">Use this folder</string>
     <string name="mscumm_cancel">Cancel</string>
+    <string name="mscumm_scaler_title">ScummVM Scaler</string>
+    <string name="mscumm_scaler_desc">Built-in pixel-art scaling engine (CPU)</string>
+    <string name="mscumm_scaler_normal">Normal</string>
+    <string name="mscumm_shader_title">ScummVM Shader</string>
+    <string name="mscumm_shader_desc">Built-in Libretro shader (overrides mSCUMM render)</string>
+    <string name="mscumm_shader_none">None</string>
+    <string name="mscumm_game_menus_title">In-game menus</string>
+    <string name="mscumm_game_menus_desc">Use mSCUMM Flat Round dialogs or original game menus (supported engines).</string>
+    <string name="mscumm_game_menus_short">Menus</string>
+    <string name="mscumm_game_menus_modern">Modern (mSCUMM)</string>
+    <string name="mscumm_game_menus_original">Original</string>
 </resources>

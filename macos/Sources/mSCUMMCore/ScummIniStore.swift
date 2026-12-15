@@ -67,11 +67,15 @@ public struct ScummIniDocument: Sendable {
             let lang = (kv["language"] ?? "en").uppercased()
             let platform = kv["platform"] ?? "pc"
             let extra = kv["extra"] ?? ""
+            let menuKey: String? = engineID.lowercased() == "scumm" ? "original_gui"
+                : (["sci", "agi", "sherlock", "groovie", "dreamweb", "neverhood", "drascula", "nancy", "trecision", "toltecs", "cine", "ultima", "zvision", "tot", "waynesworld"].contains(engineID.lowercased()) ? "originalsaveload" : nil)
             let overrides = GameOverrides(
                 gfxMode: kv["gfx_mode"],
                 stretchMode: kv["stretch_mode"],
                 filtering: kv["filtering"].map { $0 == "true" },
                 shader: kv["shader"],
+                scaler: kv["scaler"],
+                scaleFactor: kv["scale_factor"].flatMap(Int.init),
                 renderMode: kv["mscumm_render_mode"],
                 aspectRatio: kv["aspect_ratio"].map { $0 == "true" },
                 fullscreen: kv["fullscreen"].map { $0 == "true" },
@@ -82,7 +86,8 @@ public struct ScummIniDocument: Sendable {
                 enableGS: kv["enable_gs"].map { $0 == "true" },
                 autoConfigured: kv["mscumm_autoconfig"].map { $0 == "true" },
                 profileVersion: kv["mscumm_profile_ver"].flatMap(Int.init),
-                cdPaths: kv["cd_paths"].map { $0.split(separator: "|").map(String.init).filter { !$0.isEmpty } }
+                cdPaths: kv["cd_paths"].map { $0.split(separator: "|").map(String.init).filter { !$0.isEmpty } },
+                originalGui: menuKey.flatMap { kv[$0] }.map { $0 == "true" }
             )
             result.append(ScummGame(
                 target: sec,
@@ -123,6 +128,8 @@ public struct ScummIniDocument: Sendable {
         setOpt("stretch_mode", game.overrides.stretchMode)
         setBool("filtering", game.overrides.filtering)
         setOpt("shader", game.overrides.shader)
+        setOpt("scaler", game.overrides.scaler)
+        setOpt("scale_factor", game.overrides.scaleFactor.map(String.init))
         setOpt("mscumm_render_mode", game.overrides.renderMode)
         setBool("aspect_ratio", game.overrides.aspectRatio)
         setBool("fullscreen", game.overrides.fullscreen)
@@ -135,6 +142,9 @@ public struct ScummIniDocument: Sendable {
         setOpt("mscumm_profile_ver", game.overrides.profileVersion.map(String.init))
         let joinedCd = game.overrides.cdPaths?.filter { !$0.isEmpty }.joined(separator: "|")
         setOpt("cd_paths", joinedCd)
+        if let menuKey = game.gameMenuConfigKey {
+            setBool(menuKey, game.overrides.originalGui ?? false)
+        }
 
         sections[game.target] = kv
     }

@@ -296,6 +296,86 @@ fun SettingsScreen(
                     verticalAlignment = Alignment.CenterVertically
                 ) {
                     Column(modifier = Modifier.weight(1f).padding(end = 10.dp)) {
+                        Text(stringResource(R.string.mscumm_scaler_title), fontSize = 13.sp, fontWeight = FontWeight.Medium, color = c.text)
+                        Text(stringResource(R.string.mscumm_scaler_desc), fontSize = 11.5.sp, color = c.textMuted)
+                    }
+                    PillSelector(
+                        options = listOf(
+                            "normal|1" to stringResource(R.string.mscumm_scaler_normal),
+                            "hq|2" to "HQ2x",
+                            "hq|3" to "HQ3x",
+                            "advmame|2" to "AdvMAME",
+                            "supereagle|2" to "SuperEagle",
+                            "sai|2" to "2xSaI"
+                        ),
+                        selected = "${prefs.scaler}|${prefs.scaleFactor}"
+                    ) { choice ->
+                        val parts = choice.split("|")
+                        onUpdatePrefs(prefs.copy(
+                            scaler = parts.getOrNull(0) ?: "normal",
+                            scaleFactor = parts.getOrNull(1)?.toIntOrNull() ?: 1
+                        ))
+                    }
+                }
+
+                HorizontalDivider(thickness = 0.5.dp, color = c.border)
+
+                Row(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(horizontal = 14.dp, vertical = 10.dp),
+                    horizontalArrangement = Arrangement.SpaceBetween,
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    Column(modifier = Modifier.weight(1f).padding(end = 10.dp)) {
+                        Text(stringResource(R.string.mscumm_shader_title), fontSize = 13.sp, fontWeight = FontWeight.Medium, color = c.text)
+                        Text(stringResource(R.string.mscumm_shader_desc), fontSize = 11.5.sp, color = c.textMuted)
+                    }
+                    PillSelector(
+                        options = listOf(
+                            "" to stringResource(R.string.mscumm_shader_none),
+                            "xbrz/xbrz-freescale.glslp" to "xBRZ",
+                            "scalefx/scalefx.glslp" to "ScaleFX",
+                            "crt/crt-lottes.glslp" to "CRT Lottes",
+                            "crt/crt-geom.glslp" to "CRT Geom",
+                            "cel/advcartoon.glslp" to "Cartoon"
+                        ),
+                        selected = prefs.shader
+                    ) { onUpdatePrefs(prefs.copy(shader = it)) }
+                }
+
+                HorizontalDivider(thickness = 0.5.dp, color = c.border)
+
+                Row(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(horizontal = 14.dp, vertical = 10.dp),
+                    horizontalArrangement = Arrangement.SpaceBetween,
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    Column(modifier = Modifier.weight(1f).padding(end = 10.dp)) {
+                        Text(stringResource(R.string.mscumm_game_menus_title), fontSize = 13.sp, fontWeight = FontWeight.Medium, color = c.text)
+                        Text(stringResource(R.string.mscumm_game_menus_desc), fontSize = 11.5.sp, color = c.textMuted)
+                    }
+                    PillSelector(
+                        options = listOf(
+                            true to stringResource(R.string.mscumm_game_menus_modern),
+                            false to stringResource(R.string.mscumm_game_menus_original)
+                        ),
+                        selected = prefs.modernGameMenus
+                    ) { onUpdatePrefs(prefs.copy(modernGameMenus = it)) }
+                }
+
+                HorizontalDivider(thickness = 0.5.dp, color = c.border)
+
+                Row(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(horizontal = 14.dp, vertical = 10.dp),
+                    horizontalArrangement = Arrangement.SpaceBetween,
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    Column(modifier = Modifier.weight(1f).padding(end = 10.dp)) {
                         Text(stringResource(R.string.mscumm_settings_games_dir), fontSize = 13.sp, fontWeight = FontWeight.Medium, color = c.text)
                         Text(prefs.gamesDirPath, fontSize = 11.sp, fontFamily = FontFamily.Monospace, color = c.accentText)
                     }

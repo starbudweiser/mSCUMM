@@ -72,7 +72,9 @@ public struct GameOverrides: Codable, Hashable, Sendable {
     public var gfxMode: String?       // "opengl", "surfacesdl"
     public var stretchMode: String?   // "pixel-perfect", "fit", "center"
     public var filtering: Bool?       // false = pixels nets, true = bilinéaire
-    public var shader: String?        // "" ou "crt-lottes"
+    public var shader: String?        // "", "crt/crt-lottes.glslp", "xbrz/xbrz-freescale.glslp", etc.
+    public var scaler: String?        // "normal", "hq", "advmame", "supereagle", "sai", "supersai", "tv", "dotmatrix"
+    public var scaleFactor: Int?      // 1, 2, 3
     public var renderMode: String?    // "classic", "gouache", "hd2d", "gouache_hd2d"
     public var aspectRatio: Bool?
     public var fullscreen: Bool?
@@ -84,12 +86,15 @@ public struct GameOverrides: Codable, Hashable, Sendable {
     public var autoConfigured: Bool?
     public var profileVersion: Int?
     public var cdPaths: [String]?
+    public var originalGui: Bool?
 
     public init(
         gfxMode: String? = nil,
         stretchMode: String? = nil,
         filtering: Bool? = nil,
         shader: String? = nil,
+        scaler: String? = nil,
+        scaleFactor: Int? = nil,
         renderMode: String? = nil,
         aspectRatio: Bool? = nil,
         fullscreen: Bool? = nil,
@@ -100,12 +105,15 @@ public struct GameOverrides: Codable, Hashable, Sendable {
         enableGS: Bool? = nil,
         autoConfigured: Bool? = nil,
         profileVersion: Int? = nil,
-        cdPaths: [String]? = nil
+        cdPaths: [String]? = nil,
+        originalGui: Bool? = nil
     ) {
         self.gfxMode = gfxMode
         self.stretchMode = stretchMode
         self.filtering = filtering
         self.shader = shader
+        self.scaler = scaler
+        self.scaleFactor = scaleFactor
         self.renderMode = renderMode
         self.aspectRatio = aspectRatio
         self.fullscreen = fullscreen
@@ -117,6 +125,7 @@ public struct GameOverrides: Codable, Hashable, Sendable {
         self.autoConfigured = autoConfigured
         self.profileVersion = profileVersion
         self.cdPaths = cdPaths
+        self.originalGui = originalGui
     }
 }
 
@@ -135,6 +144,17 @@ public struct ScummGame: Identifiable, Hashable, Sendable {
 
     public var category: EngineCategory {
         EngineCategory.from(engineID: engineID)
+    }
+
+    public var gameMenuConfigKey: String? {
+        let lower = engineID.lowercased()
+        if lower == "scumm" { return "original_gui" }
+        let saveLoadEngines: Set<String> = [
+            "sci", "agi", "sherlock", "groovie", "dreamweb", "neverhood",
+            "drascula", "nancy", "trecision", "toltecs", "cine", "ultima",
+            "zvision", "tot", "waynesworld"
+        ]
+        return saveLoadEngines.contains(lower) ? "originalsaveload" : nil
     }
 
     public var monogram: String {
@@ -193,6 +213,17 @@ public struct DetectedGame: Identifiable, Hashable, Sendable {
 
     public var category: EngineCategory {
         EngineCategory.from(engineID: engineID)
+    }
+
+    public var gameMenuConfigKey: String? {
+        let lower = engineID.lowercased()
+        if lower == "scumm" { return "original_gui" }
+        let saveLoadEngines: Set<String> = [
+            "sci", "agi", "sherlock", "groovie", "dreamweb", "neverhood",
+            "drascula", "nancy", "trecision", "toltecs", "cine", "ultima",
+            "zvision", "tot", "waynesworld"
+        ]
+        return saveLoadEngines.contains(lower) ? "originalsaveload" : nil
     }
 
     public init(

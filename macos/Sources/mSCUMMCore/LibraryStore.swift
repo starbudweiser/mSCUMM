@@ -496,6 +496,8 @@ public final class LibraryStore {
         iniDoc.setGlobal("soundfont", value: metadata.defaultSoundFont)
         iniDoc.setGlobal("subtitles", value: metadata.defaultSubtitles ? "true" : "false")
         iniDoc.setGlobal("speech_mute", value: metadata.defaultSpeechMute ? "true" : "false")
+        iniDoc.setGlobal("original_gui", value: "false")
+        iniDoc.setGlobal("originalsaveload", value: "false")
         if let romDir = mt32RomDir() {
             iniDoc.setGlobal("extrapath", value: romDir.path)
         }

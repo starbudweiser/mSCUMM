@@ -42,11 +42,15 @@ class ScummIniStore(private val context: Context) {
         hudMode = HudMode.fromKey(prefs.getString("hud_mode", null)),
         themeMode = ThemeMode.fromKey(prefs.getString("theme_mode", null)),
         renderMode = RenderMode.fromKey(prefs.getString("render_mode", null)),
+        scaler = prefs.getString("scaler", "normal") ?: "normal",
+        scaleFactor = prefs.getInt("scale_factor", 1),
+        shader = prefs.getString("shader", "") ?: "",
         gamesDirPath = prefs.getString("games_dir_path", HuionPaths.GAMES_DIR_PATH) ?: HuionPaths.GAMES_DIR_PATH,
         sharpPixels = prefs.getBoolean("sharp_pixels", true),
         aspectRatio43 = prefs.getBoolean("aspect_43", true),
         autoDetectOnLaunch = prefs.getBoolean("auto_detect", true),
-        autoConfigureOnDetect = prefs.getBoolean("auto_config", true)
+        autoConfigureOnDetect = prefs.getBoolean("auto_config", true),
+        modernGameMenus = prefs.getBoolean("modern_game_menus", true)
     )
 
     fun savePrefs(p: HuionPrefs) {
@@ -58,11 +62,15 @@ class ScummIniStore(private val context: Context) {
             .putString("hud_mode", p.hudMode.key)
             .putString("theme_mode", p.themeMode.key)
             .putString("render_mode", p.renderMode.key)
+            .putString("scaler", p.scaler)
+            .putInt("scale_factor", p.scaleFactor)
+            .putString("shader", p.shader)
             .putString("games_dir_path", p.gamesDirPath)
             .putBoolean("sharp_pixels", p.sharpPixels)
             .putBoolean("aspect_43", p.aspectRatio43)
             .putBoolean("auto_detect", p.autoDetectOnLaunch)
             .putBoolean("auto_config", p.autoConfigureOnDetect)
+            .putBoolean("modern_game_menus", p.modernGameMenus)
             .apply()
         syncGlobalsToIni(p)
     }
@@ -82,10 +90,18 @@ class ScummIniStore(private val context: Context) {
     fun loadGames(): List<ScummGame> {
         val file = activeIniFile()
         if (!file.exists()) {
-            syncGlobalsToIni(loadPrefs())
+            try {
+                syncGlobalsToIni(loadPrefs())
+            } catch (_: Exception) {
+            }
             return emptyList()
         }
-        val sections = parseIni(file.readText())
+        if (!file.canRead()) return emptyList()
+        val sections = try {
+            parseIni(file.readText())
+        } catch (_: Exception) {
+            return emptyList()
+        }
         val savesDir = activeSavesDir()
         val games = mutableListOf<ScummGame>()
         for ((sec, kv) in sections) {
@@ -113,6 +129,15 @@ class ScummIniStore(private val context: Context) {
                     autoConfigured = kv["mscumm_autoconfig"] == "true",
                     musicDriver = kv["music_driver"] ?: "auto",
                     aspectRatio43 = kv["aspect_ratio"]?.let { it == "true" } ?: true,
+                    originalGui = when {
+                        engineId.equals("scumm", ignoreCase = true) -> kv["original_gui"]?.let { it == "true" }
+                        engineId.lowercase() in setOf(
+                            "sci", "agi", "sherlock", "groovie", "dreamweb", "neverhood",
+                            "drascula", "nancy", "trecision", "toltecs", "cine", "ultima",
+                            "zvision", "tot", "waynesworld"
+                        ) -> kv["originalsaveload"]?.let { it == "true" }
+                        else -> null
+                    },
                     cdPaths = kv["cd_paths"]?.split('|')?.map { it.trim() }?.filter { it.isNotEmpty() } ?: emptyList(),
                     saves = scanSaves(sec, savesDir)
                 )
@@ -243,12 +268,49 @@ class ScummIniStore(private val context: Context) {
         global["savepath"] = activeSavesDir().absolutePath
         global["filtering"] = if (p.sharpPixels) "false" else "true"
         global["mscumm_render_mode"] = p.renderMode.key
+        global["scaler"] = p.scaler
+        global["scale_factor"] = p.scaleFactor.toString()
+        if (p.shader.isNotEmpty()) {
+            global["shader"] = p.shader
+        } else {
+            global.remove("shader")
+        }
         global["aspect_ratio"] = if (p.aspectRatio43) "true" else "false"
+        val origGuiVal = if (p.modernGameMenus) "false" else "true"
+        global["original_gui"] = origGuiVal
+        global["originalsaveload"] = origGuiVal
         global["touchpad_mouse_mode"] = "false"
         global["onscreen_control"] = "false"
         global["android_saf_dialog_shown"] = "true"
         global["rotation_mode"] = "1"
         global["gui_theme"] = "scummmodern"
+        global["gui_scale"] = "200"
+        global.putIfAbsent("music_volume", "256")
+        global.putIfAbsent("sfx_volume", "256")
+        global.putIfAbsent("speech_volume", "256")
+        if ((global["music_volume"]?.toIntOrNull() ?: 0) <= 192) global["music_volume"] = "256"
+        if ((global["sfx_volume"]?.toIntOrNull() ?: 0) <= 192) global["sfx_volume"] = "256"
+        if ((global["speech_volume"]?.toIntOrNull() ?: 0) <= 192) global["speech_volume"] = "256"
+        if ((global["midi_gain"]?.toIntOrNull() ?: 0) <= 100) global["midi_gain"] = "240"
+        for ((sec, kv) in sections) {
+            if (sec == "scummvm" || sec == "cloud") continue
+            if ((kv["music_volume"]?.toIntOrNull() ?: 256) <= 192) kv["music_volume"] = "256"
+            if ((kv["sfx_volume"]?.toIntOrNull() ?: 256) <= 192) kv["sfx_volume"] = "256"
+            if ((kv["speech_volume"]?.toIntOrNull() ?: 256) <= 192) kv["speech_volume"] = "256"
+            val eng = (kv["engineid"] ?: kv["gameid"] ?: "").lowercase()
+            val menuKey = when {
+                eng == "scumm" -> "original_gui"
+                eng in setOf(
+                    "sci", "agi", "sherlock", "groovie", "dreamweb", "neverhood",
+                    "drascula", "nancy", "trecision", "toltecs", "cine", "ultima",
+                    "zvision", "tot", "waynesworld"
+                ) -> "originalsaveload"
+                else -> null
+            }
+            if (menuKey != null && !kv.containsKey(menuKey)) {
+                kv[menuKey] = origGuiVal
+            }
+        }
         val romDir = mt32RomDir()
         if (romDir != null) {
             global["extrapath"] = romDir.absolutePath
@@ -287,6 +349,15 @@ class ScummIniStore(private val context: Context) {
             )
         }
         return slots.sortedWith(compareByDescending<GameSaveSlot> { it.modifiedAtMs }.thenByDescending { it.slot })
+    }
+
+    fun setGameOriginalGui(target: String, key: String, useOriginal: Boolean) {
+        val file = activeIniFile()
+        if (!file.exists() || !file.canRead()) return
+        val sections = parseIni(file.readText())
+        val kv = sections[target] ?: return
+        kv[key] = if (useOriginal) "true" else "false"
+        file.writeText(serializeIni(sections))
     }
 
     companion object {

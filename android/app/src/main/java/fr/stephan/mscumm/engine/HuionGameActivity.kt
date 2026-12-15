@@ -43,6 +43,10 @@ class HuionGameActivity : ScummVMActivity() {
     private var stretchFill = false
     private var hudCollapsed = false
     private var vkbVisible = false
+    private var azertyOverlay: LinearLayout? = null
+    private var shiftActive = false
+    private var shiftKeyBtn: TextView? = null
+    private val azertyLetterButtons = mutableListOf<Pair<TextView, Char>>()
 
     override fun setRequestedOrientation(requestedOrientation: Int) {
         // Verrouille le mode paysage 16:10 sur Huion Note E
@@ -227,8 +231,7 @@ class HuionGameActivity : ScummVMActivity() {
             stylusController?.sendKeyTap(KeyEvent.KEYCODE_F5)
         }, hudBtnParams())
         left.addView(makeHudButton(getString(R.string.mscumm_hud_keyboard)) {
-            vkbVisible = !vkbVisible
-            triggerVirtualKeyboardBridge(vkbVisible)
+            toggleAzertyKeyboard()
         }, hudBtnParams())
 
         right.addView(makeHudButton(getString(R.string.mscumm_hud_menu)) {
@@ -383,4 +386,203 @@ class HuionGameActivity : ScummVMActivity() {
 
     private fun dp(value: Int): Int =
         TypedValue.applyDimension(TypedValue.COMPLEX_UNIT_DIP, value.toFloat(), resources.displayMetrics).toInt()
+
+    private fun toggleAzertyKeyboard() {
+        vkbVisible = !vkbVisible
+        if (azertyOverlay == null) {
+            installAzertyKeyboard()
+        }
+        azertyOverlay?.visibility = if (vkbVisible) View.VISIBLE else View.GONE
+    }
+
+    private fun installAzertyKeyboard() {
+        val root = findViewById<ViewGroup>(android.R.id.content) ?: return
+        val panel = LinearLayout(this).apply {
+            orientation = LinearLayout.VERTICAL
+            gravity = Gravity.CENTER_HORIZONTAL
+            setPadding(dp(10), dp(8), dp(10), dp(10))
+            background = GradientDrawable().apply {
+                cornerRadius = dp(10).toFloat()
+                setColor(Color.parseColor("#EB131316"))
+                setStroke(1, Color.parseColor("#33FFFFFF"))
+            }
+            isClickable = true
+            isFocusable = false
+        }
+
+        fun makeKey(label: String, weight: Float = 1f, accent: Boolean = false, danger: Boolean = false, onTap: () -> Unit): TextView {
+            val btn = TextView(this).apply {
+                text = label
+                gravity = Gravity.CENTER
+                setTextSize(TypedValue.COMPLEX_UNIT_SP, 12f)
+                setTextColor(
+                    when {
+                        accent -> Color.parseColor("#062847")
+                        danger -> Color.parseColor("#F79D9D")
+                        else -> Color.parseColor("#E8E8ED")
+                    }
+                )
+                background = GradientDrawable().apply {
+                    cornerRadius = dp(8).toFloat()
+                    setColor(
+                        when {
+                            accent -> Color.parseColor("#84C2FF")
+                            danger -> Color.parseColor("#2C2C31")
+                            else -> Color.parseColor("#232327")
+                        }
+                    )
+                    if (!accent) setStroke(1, Color.parseColor("#22FFFFFF"))
+                }
+                setPadding(dp(4), dp(8), dp(4), dp(8))
+                setOnClickListener { onTap() }
+            }
+            return btn
+        }
+
+        fun addKeyRow(build: (LinearLayout) -> Unit) {
+            val row = LinearLayout(this).apply {
+                orientation = LinearLayout.HORIZONTAL
+                gravity = Gravity.CENTER
+            }
+            build(row)
+            panel.addView(row, LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT).apply {
+                topMargin = dp(4)
+            })
+        }
+
+        fun keyParams(weight: Float = 1f): LinearLayout.LayoutParams =
+            LinearLayout.LayoutParams(0, dp(38), weight).apply {
+                marginStart = dp(3)
+                marginEnd = dp(3)
+            }
+
+        fun sendChar(ch: Char, keyCode: Int) {
+            val outChar = if (shiftActive && ch.isLetter()) ch.uppercaseChar() else ch
+            val meta = if (shiftActive) KeyEvent.META_SHIFT_ON else 0
+            stylusController?.sendKeyTap(keyCode, outChar.code, meta)
+            if (shiftActive) {
+                shiftActive = false
+                refreshShiftUi()
+            }
+        }
+
+        fun charKeyCode(ch: Char): Int = when (ch.lowercaseChar()) {
+            'a' -> KeyEvent.KEYCODE_A; 'b' -> KeyEvent.KEYCODE_B; 'c' -> KeyEvent.KEYCODE_C
+            'd' -> KeyEvent.KEYCODE_D; 'e' -> KeyEvent.KEYCODE_E; 'f' -> KeyEvent.KEYCODE_F
+            'g' -> KeyEvent.KEYCODE_G; 'h' -> KeyEvent.KEYCODE_H; 'i' -> KeyEvent.KEYCODE_I
+            'j' -> KeyEvent.KEYCODE_J; 'k' -> KeyEvent.KEYCODE_K; 'l' -> KeyEvent.KEYCODE_L
+            'm' -> KeyEvent.KEYCODE_M; 'n' -> KeyEvent.KEYCODE_N; 'o' -> KeyEvent.KEYCODE_O
+            'p' -> KeyEvent.KEYCODE_P; 'q' -> KeyEvent.KEYCODE_Q; 'r' -> KeyEvent.KEYCODE_R
+            's' -> KeyEvent.KEYCODE_S; 't' -> KeyEvent.KEYCODE_T; 'u' -> KeyEvent.KEYCODE_U
+            'v' -> KeyEvent.KEYCODE_V; 'w' -> KeyEvent.KEYCODE_W; 'x' -> KeyEvent.KEYCODE_X
+            'y' -> KeyEvent.KEYCODE_Y; 'z' -> KeyEvent.KEYCODE_Z
+            '0' -> KeyEvent.KEYCODE_0; '1' -> KeyEvent.KEYCODE_1; '2' -> KeyEvent.KEYCODE_2
+            '3' -> KeyEvent.KEYCODE_3; '4' -> KeyEvent.KEYCODE_4; '5' -> KeyEvent.KEYCODE_5
+            '6' -> KeyEvent.KEYCODE_6; '7' -> KeyEvent.KEYCODE_7; '8' -> KeyEvent.KEYCODE_8
+            '9' -> KeyEvent.KEYCODE_9
+            ',' -> KeyEvent.KEYCODE_COMMA
+            '.' -> KeyEvent.KEYCODE_PERIOD
+            '-' -> KeyEvent.KEYCODE_MINUS
+            '/' -> KeyEvent.KEYCODE_SLASH
+            '\'' -> KeyEvent.KEYCODE_APOSTROPHE
+            else -> KeyEvent.KEYCODE_UNKNOWN
+        }
+
+        // Ligne 0 : Échap, F1..F8, flèches, Fermer
+        addKeyRow { row ->
+            row.addView(makeKey("Esc") { stylusController?.sendKeyTap(KeyEvent.KEYCODE_ESCAPE) }, keyParams(1.1f))
+            val fnCodes = listOf(
+                "F1" to KeyEvent.KEYCODE_F1, "F2" to KeyEvent.KEYCODE_F2,
+                "F3" to KeyEvent.KEYCODE_F3, "F4" to KeyEvent.KEYCODE_F4,
+                "F5" to KeyEvent.KEYCODE_F5, "F6" to KeyEvent.KEYCODE_F6,
+                "F7" to KeyEvent.KEYCODE_F7, "F8" to KeyEvent.KEYCODE_F8
+            )
+            for ((lbl, code) in fnCodes) {
+                row.addView(makeKey(lbl) { stylusController?.sendKeyTap(code) }, keyParams(0.9f))
+            }
+            row.addView(makeKey("◀") { stylusController?.sendKeyTap(KeyEvent.KEYCODE_DPAD_LEFT) }, keyParams(0.9f))
+            row.addView(makeKey("▲") { stylusController?.sendKeyTap(KeyEvent.KEYCODE_DPAD_UP) }, keyParams(0.9f))
+            row.addView(makeKey("▼") { stylusController?.sendKeyTap(KeyEvent.KEYCODE_DPAD_DOWN) }, keyParams(0.9f))
+            row.addView(makeKey("▶") { stylusController?.sendKeyTap(KeyEvent.KEYCODE_DPAD_RIGHT) }, keyParams(0.9f))
+            row.addView(makeKey("✕", danger = true) { toggleAzertyKeyboard() }, keyParams(1.0f))
+        }
+
+        // Ligne 1 : Chiffres + Retour arrière
+        addKeyRow { row ->
+            for (ch in listOf('1', '2', '3', '4', '5', '6', '7', '8', '9', '0')) {
+                row.addView(makeKey(ch.toString()) { sendChar(ch, charKeyCode(ch)) }, keyParams(1f))
+            }
+            row.addView(makeKey("⌫", weight = 1.5f) { stylusController?.sendKeyTap(KeyEvent.KEYCODE_DEL) }, keyParams(1.5f))
+        }
+
+        // Ligne 2 : A Z E R T Y U I O P
+        addKeyRow { row ->
+            for (ch in "azertyuiop") {
+                val b = makeKey(ch.toString()) { sendChar(ch, charKeyCode(ch)) }
+                azertyLetterButtons.add(b to ch)
+                row.addView(b, keyParams(1f))
+            }
+        }
+
+        // Ligne 3 : Q S D F G H J K L M
+        addKeyRow { row ->
+            for (ch in "qsdfghjklm") {
+                val b = makeKey(ch.toString()) { sendChar(ch, charKeyCode(ch)) }
+                azertyLetterButtons.add(b to ch)
+                row.addView(b, keyParams(1f))
+            }
+        }
+
+        // Ligne 4 : Shift, W X C V B N , ; : ! Entrée
+        addKeyRow { row ->
+            val sBtn = makeKey("⇧") {
+                shiftActive = !shiftActive
+                refreshShiftUi()
+            }
+            shiftKeyBtn = sBtn
+            row.addView(sBtn, keyParams(1.3f))
+            for (ch in "wxcvbn") {
+                val b = makeKey(ch.toString()) { sendChar(ch, charKeyCode(ch)) }
+                azertyLetterButtons.add(b to ch)
+                row.addView(b, keyParams(1f))
+            }
+            for (ch in listOf(',', ';', ':', '!')) {
+                row.addView(makeKey(ch.toString()) { sendChar(ch, charKeyCode(ch)) }, keyParams(0.85f))
+            }
+            row.addView(makeKey("⏎", accent = true) { stylusController?.sendKeyTap(KeyEvent.KEYCODE_ENTER) }, keyParams(1.6f))
+        }
+
+        // Ligne 5 : Tab, Espace, ponctuation & accents FR
+        addKeyRow { row ->
+            row.addView(makeKey("Tab") { stylusController?.sendKeyTap(KeyEvent.KEYCODE_TAB) }, keyParams(1.1f))
+            for (ch in listOf('\'', '-', '_')) {
+                row.addView(makeKey(ch.toString()) { sendChar(ch, charKeyCode(ch)) }, keyParams(0.8f))
+            }
+            row.addView(makeKey("Espace") { sendChar(' ', KeyEvent.KEYCODE_SPACE) }, keyParams(4.5f))
+            for (ch in listOf('.', '?', 'é', 'è', 'à', 'ç')) {
+                row.addView(makeKey(ch.toString()) { sendChar(ch, charKeyCode(ch)) }, keyParams(0.8f))
+            }
+        }
+
+        val lp = FrameLayout.LayoutParams(dp(640), FrameLayout.LayoutParams.WRAP_CONTENT, Gravity.BOTTOM or Gravity.CENTER_HORIZONTAL).apply {
+            bottomMargin = dp(12)
+        }
+        panel.visibility = View.GONE
+        root.addView(panel, lp)
+        azertyOverlay = panel
+    }
+
+    private fun refreshShiftUi() {
+        shiftKeyBtn?.let { btn ->
+            btn.background = GradientDrawable().apply {
+                cornerRadius = dp(8).toFloat()
+                setColor(Color.parseColor(if (shiftActive) "#84C2FF" else "#232327"))
+                if (!shiftActive) setStroke(1, Color.parseColor("#22FFFFFF"))
+            }
+            btn.setTextColor(Color.parseColor(if (shiftActive) "#062847" else "#E8E8ED"))
+        }
+        for ((btn, ch) in azertyLetterButtons) {
+            btn.text = if (shiftActive) ch.uppercaseChar().toString() else ch.toString()
+        }
+    }
 }

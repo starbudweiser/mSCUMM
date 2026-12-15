@@ -98,4 +98,15 @@
     <string name="mscumm_cd_picker_image">Scegli immagine .iso / .bin</string>
     <string name="mscumm_cd_use_this_folder">Usa questa cartella</string>
     <string name="mscumm_cancel">Annulla</string>
+    <string name="mscumm_scaler_title">Scaler ScummVM</string>
+    <string name="mscumm_scaler_desc">Motore di ridimensionamento pixel-art integrato</string>
+    <string name="mscumm_scaler_normal">Normale</string>
+    <string name="mscumm_shader_title">Shader ScummVM</string>
+    <string name="mscumm_shader_desc">Shader Libretro integrato (sostituisce il render mSCUMM)</string>
+    <string name="mscumm_shader_none">Nessuno</string>
+    <string name="mscumm_game_menus_title">Menu di gioco</string>
+    <string name="mscumm_game_menus_desc">Usa i menu Flat Round mSCUMM o i menu originali del gioco (motori compatibili).</string>
+    <string name="mscumm_game_menus_short">Menu</string>
+    <string name="mscumm_game_menus_modern">Moderni (mSCUMM)</string>
+    <string name="mscumm_game_menus_original">Originali</string>
 </resources>

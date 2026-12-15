@@ -78,6 +78,12 @@ enum class RenderMode(val key: String, val nativeId: Int) {
     }
 }
 
+private val SAVE_LOAD_MENU_ENGINES = setOf(
+    "sci", "agi", "sherlock", "groovie", "dreamweb", "neverhood",
+    "drascula", "nancy", "trecision", "toltecs", "cine", "ultima",
+    "zvision", "tot", "waynesworld"
+)
+
 data class GameSaveSlot(
     val slot: Int,
     val name: String,
@@ -99,10 +105,18 @@ data class ScummGame(
     val autoConfigured: Boolean = false,
     val musicDriver: String = "auto",
     val aspectRatio43: Boolean = true,
+    val originalGui: Boolean? = null,
     val cdPaths: List<String> = emptyList(),
     val saves: List<GameSaveSlot> = emptyList()
 ) {
     val category: EngineCategory get() = EngineCategory.fromEngineId(engineId)
+
+    val gameMenuConfigKey: String?
+        get() {
+            val lower = engineId.lowercase()
+            if (lower == "scumm") return "original_gui"
+            return if (lower in SAVE_LOAD_MENU_ENGINES) "originalsaveload" else null
+        }
 
     val monogram: String
         get() {
@@ -129,9 +143,13 @@ data class HuionPrefs(
     val hudMode: HudMode = HudMode.VISIBLE,
     val themeMode: ThemeMode = ThemeMode.DARK,
     val renderMode: RenderMode = RenderMode.CLASSIC,
+    val scaler: String = "normal",
+    val scaleFactor: Int = 1,
+    val shader: String = "",
     val gamesDirPath: String = HuionPaths.GAMES_DIR_PATH,
     val sharpPixels: Boolean = true,
     val aspectRatio43: Boolean = true,
     val autoDetectOnLaunch: Boolean = true,
-    val autoConfigureOnDetect: Boolean = true
+    val autoConfigureOnDetect: Boolean = true,
+    val modernGameMenus: Boolean = true
 )

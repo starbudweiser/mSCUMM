@@ -58,6 +58,7 @@ fun LibraryScreen(
     onOpenEngineMenu: () -> Unit,
     onOpenSettings: () -> Unit,
     onToggleFavorite: (ScummGame) -> Unit,
+    onToggleGameMenus: (ScummGame) -> Unit = {},
     onAutoConfigGame: (ScummGame) -> Unit,
     onUpdateCdPaths: (ScummGame, List<String>) -> Unit,
     onDiscoverCdPaths: (ScummGame) -> Unit,
@@ -522,6 +523,26 @@ fun LibraryScreen(
                     KvLine(stringResource(R.string.mscumm_engine), selectedGame.engineId.uppercase())
                     KvLine(stringResource(R.string.mscumm_display), renderLabel)
                     KvLine(stringResource(R.string.mscumm_audio), selectedGame.musicDriver.uppercase())
+                    if (selectedGame.gameMenuConfigKey != null) {
+                        val useOriginal = selectedGame.originalGui ?: !prefs.modernGameMenus
+                        Row(
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .clip(RoundedCornerShape(6.dp))
+                                .clickable { onToggleGameMenus(selectedGame) }
+                                .padding(vertical = 2.dp),
+                            horizontalArrangement = Arrangement.SpaceBetween,
+                            verticalAlignment = Alignment.CenterVertically
+                        ) {
+                            Text(stringResource(R.string.mscumm_game_menus_short), fontSize = 11.5.sp, color = c.textMuted)
+                            Text(
+                                text = if (useOriginal) stringResource(R.string.mscumm_game_menus_original) else stringResource(R.string.mscumm_game_menus_modern),
+                                fontSize = 11.5.sp,
+                                fontWeight = FontWeight.SemiBold,
+                                color = c.accentText
+                            )
+                        }
+                    }
                     KvLine(stringResource(R.string.mscumm_folder), selectedGame.shortPath, monoAccent = true)
                     Row(
                         modifier = Modifier
