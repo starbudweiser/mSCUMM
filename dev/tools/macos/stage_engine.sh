@@ -100,14 +100,10 @@ fi
 if [ -f "$SCUMM_SRC/gui/themes/gui-icons.dat" ]; then
   cp "$SCUMM_SRC/gui/themes/gui-icons.dat" "$STAGE/Resources/"
 fi
-if [ -f "$SCUMM_SRC/gui/themes/scummmodern.zip" ]; then
-  cp "$SCUMM_SRC/gui/themes/scummmodern.zip" "$STAGE/Resources/"
-elif [ -d "$SCUMM_SRC/gui/themes/scummmodern" ]; then
-  (cd "$SCUMM_SRC/gui/themes/scummmodern" && zip -q -r "$STAGE/Resources/scummmodern.zip" .)
-fi
-if [ -d "$SCUMM_SRC/gui/themes/scummremastered" ]; then
-  (cd "$SCUMM_SRC/gui/themes/scummremastered" && zip -q -r "$STAGE/Resources/scummremastered.zip" .)
-fi
+# Thèmes : les .zip du dépôt sont complets, les dossiers du même nom ne le sont pas.
+for theme in scummmodern scummremastered; do
+  cp "$SCUMM_SRC/gui/themes/$theme.zip" "$STAGE/Resources/"
+done
 
 # Signature locale temporaire (remplacée par Developer ID dans build_app.sh)
 for dylib in "$STAGE/MacOS/lib"/*.dylib(N); do

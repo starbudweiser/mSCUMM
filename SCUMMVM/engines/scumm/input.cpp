@@ -134,6 +134,11 @@ void ScummEngine::parseEvent(Common::Event event) {
 
 
 	case Common::EVENT_KEYDOWN:
+		if (event.kbd.keycode == Common::KEYCODE_o && event.kbd.hasFlags(Common::KBD_ALT)) {
+			showMSCUMMHotspots();
+			break;
+		}
+
 		if (event.kbd.keycode >= Common::KEYCODE_0 && event.kbd.keycode <= Common::KEYCODE_9 &&
 			((event.kbd.hasFlags(Common::KBD_ALT) && canSaveGameStateCurrently()) ||
 			(event.kbd.hasFlags(Common::KBD_CTRL) && canLoadGameStateCurrently()))) {

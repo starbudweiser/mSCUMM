@@ -99,6 +99,8 @@ public:
 #endif
 	static void setMSCUMMCursorHiddenLive(bool hidden);
 	static void setMSCUMMStretchFillLive(bool fill);
+	/** Rectangle de l'image du jeu, en fractions de l'overlay. */
+	static void getMSCUMMGameRect(float &left, float &top, float &width, float &height);
 
 	void beginGFXTransaction() override;
 	OSystem::TransactionError endGFXTransaction() override;

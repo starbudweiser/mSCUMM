@@ -23,6 +23,7 @@ public final class ScummEngineRunner: @unchecked Sendable {
         iniFile: URL,
         savesDir: URL,
         saveSlot: Int? = nil,
+        romDir: URL? = nil,
         onExit: @escaping @Sendable (TimeInterval) -> Void
     ) throws -> Process {
         guard let exe = Paths.engineExecutable else {
@@ -47,6 +48,8 @@ public final class ScummEngineRunner: @unchecked Sendable {
         }
         args.append(game.target)
         proc.arguments = args
+        // --extrapath écrase celui du .ini : les ROM MT-32 sont trouvées via le dossier courant.
+        proc.currentDirectoryURL = romDir
 
         let start = Date()
         do {

@@ -18,6 +18,7 @@ import fr.stephan.mscumm.engine.HuionGameActivity
 import fr.stephan.mscumm.ui.LibraryScreen
 import fr.stephan.mscumm.ui.MScummTheme
 import fr.stephan.mscumm.ui.SettingsScreen
+import fr.stephan.mscumm.ui.UpdatePrompt
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
@@ -91,7 +92,10 @@ class MainActivity : ComponentActivity() {
                 }
             }
 
+            LaunchedEffect(Unit) { Updater.autoCheck(this@MainActivity) }
+
             MScummTheme(mode = prefs.themeMode) {
+                UpdatePrompt()
                 if (showSettings) {
                     SettingsScreen(
                         prefs = prefs,
@@ -272,6 +276,7 @@ class MainActivity : ComponentActivity() {
         startActivity(
             Intent(this, HuionGameActivity::class.java).apply {
                 putExtra("mscumm_args", args.toTypedArray())
+                putExtra("mscumm_engine", game.engineId)
             }
         )
     }

@@ -22,7 +22,10 @@ mSCUMM is a native macOS and Android frontend wrapping a personal build of Scumm
 - Rendu inédit **Gouache HDR + HD-2D Lumière Vivante** (`shaders/mscumm_hd2d.glsl`, intégré nativement au pipeline OpenGL de `SCUMMVM`) : dédithering chromatique directionnel, normales de surface, détection multi-sources de lumières émissives avec bloom, micro-parallaxe au curseur et profondeur de champ hors zone UI (`⌥G` en plein jeu).
 - Mises à jour automatiques vérifiées par signature Developer ID (GitHub Releases).
 
+- Révélateur d'objets cliquables pour les jeux SCUMM (`⌥O` sur Mac, bouton `Objets` sur la tablette).
+
 ### Android — Huion Note E (Kotlin / Jetpack Compose + NDK `arm64-v8a`)
+- Mise à jour automatique depuis les releases GitHub.
 - Moteur natif `libscummvm.so` compilé pour `arm64-v8a` avec audio **AAudio** natif Android 15 et OpenGL ES 3.
 - Lecture locale directe de `/Games/Scummvm` (sauvegardes dans `/Games/Scummvm/_saves`), détection automatique des nouveaux dossiers au lancement et application automatique des configurations optimales depuis `optimal-configs.json` (avec mise à jour distante à la demande dans Réglages). Aucune synchronisation des jeux ni des sauvegardes.
 - Prise en charge dédiée du stylet **Huion PW510 (PenTech 3.0)** : curseur au survol sans appui, action configurable sur le bouton latéral (clic droit, Menu F5 ou Pause), rejet de paume actif (fenêtre de grâce 350 ms) et secours tactile.

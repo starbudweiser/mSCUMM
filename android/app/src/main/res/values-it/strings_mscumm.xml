@@ -109,4 +109,17 @@
     <string name="mscumm_game_menus_short">Menu</string>
     <string name="mscumm_game_menus_modern">Moderni (mSCUMM)</string>
     <string name="mscumm_game_menus_original">Originali</string>
+    <string name="mscumm_update_title">Aggiornamenti</string>
+    <string name="mscumm_update_auto">Aggiornamento automatico</string>
+    <string name="mscumm_update_auto_desc">Controlla GitHub una volta al giorno</string>
+    <string name="mscumm_update_current">Versione %1$s</string>
+    <string name="mscumm_update_check">Controlla</string>
+    <string name="mscumm_update_install">Installa</string>
+    <string name="mscumm_update_later">Più tardi</string>
+    <string name="mscumm_update_checking">Controllo…</string>
+    <string name="mscumm_update_uptodate">L’app è aggiornata</string>
+    <string name="mscumm_update_available">La versione %1$s è disponibile</string>
+    <string name="mscumm_update_downloading">Download…</string>
+    <string name="mscumm_update_failed">Aggiornamento non riuscito</string>
+    <string name="mscumm_hud_objects">Oggetti</string>
 </resources>

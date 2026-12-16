@@ -786,6 +786,15 @@ static bool g_mscummCursorHiddenDirty = false;
 static int g_mscummStretchFillLive = -1;
 static bool g_mscummStretchFillDirty = false;
 
+static float g_mscummGameRect[4] = { 0.0f, 0.0f, 1.0f, 1.0f };
+
+void OpenGLGraphicsManager::getMSCUMMGameRect(float &left, float &top, float &width, float &height) {
+	left = g_mscummGameRect[0];
+	top = g_mscummGameRect[1];
+	width = g_mscummGameRect[2];
+	height = g_mscummGameRect[3];
+}
+
 void OpenGLGraphicsManager::setMSCUMMCursorHiddenLive(bool hidden) {
 	if (g_mscummCursorHiddenLive != hidden) {
 		g_mscummCursorHiddenLive = hidden;
@@ -802,6 +811,12 @@ void OpenGLGraphicsManager::setMSCUMMStretchFillLive(bool fill) {
 }
 
 void OpenGLGraphicsManager::updateScreen() {
+	if (_overlayDrawRect.width() > 0 && _overlayDrawRect.height() > 0) {
+		g_mscummGameRect[0] = (float)(_gameDrawRect.left - _overlayDrawRect.left) / _overlayDrawRect.width();
+		g_mscummGameRect[1] = (float)(_gameDrawRect.top - _overlayDrawRect.top) / _overlayDrawRect.height();
+		g_mscummGameRect[2] = (float)_gameDrawRect.width() / _overlayDrawRect.width();
+		g_mscummGameRect[3] = (float)_gameDrawRect.height() / _overlayDrawRect.height();
+	}
 	if ((!_gameScreen
 #if defined(USE_OPENGL_GAME) || defined(USE_OPENGL_SHADERS)
 		&& !_renderer3d

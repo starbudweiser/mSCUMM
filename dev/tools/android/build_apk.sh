@@ -31,12 +31,10 @@ if [ -d "$SCUMM_SRC/gui/themes/shaders" ]; then
   mkdir -p "$ASSETS/assets/shaders"
   cp -R "$SCUMM_SRC/gui/themes/shaders/"* "$ASSETS/assets/shaders/"
 fi
-if [ -d "$SCUMM_SRC/gui/themes/scummmodern" ]; then
-  (cd "$SCUMM_SRC/gui/themes/scummmodern" && zip -q -r "$ASSETS/assets/scummmodern.zip" .)
-fi
-if [ -d "$SCUMM_SRC/gui/themes/scummremastered" ]; then
-  (cd "$SCUMM_SRC/gui/themes/scummremastered" && zip -q -r "$ASSETS/assets/scummremastered.zip" .)
-fi
+# Les .zip du dépôt sont complets, les dossiers du même nom ne le sont pas.
+for theme in scummmodern scummremastered; do
+  cp "$SCUMM_SRC/gui/themes/$theme.zip" "$ASSETS/assets/"
+done
 cp "$SCUMM_SRC/README.md" "$SCUMM_SRC/COPYING" "$ASSETS/doc/" 2>/dev/null || true
 
 (cd "$ASSETS" && find assets doc -type f | sort | while read -r f; do

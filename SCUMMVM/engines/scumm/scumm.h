@@ -1288,6 +1288,7 @@ public:
 protected:
 
 	int getObjActToObjActDist(int a, int b); // Not sure how to handle
+	void showMSCUMMHotspots();	// mSCUMM : ⌥O
 	const byte *getObjOrActorName(int obj);		 // these three..
 	void setObjectName(int obj);
 

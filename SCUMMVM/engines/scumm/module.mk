@@ -15,6 +15,7 @@ MODULE_OBJS := \
 	cursor.o \
 	debugger.o \
 	dialogs.o \
+	mscumm_hotspots.o \
 	file.o \
 	file_engine.o \
 	file_nes.o \

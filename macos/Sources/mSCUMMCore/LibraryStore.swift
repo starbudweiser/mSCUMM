@@ -466,7 +466,7 @@ public final class LibraryStore {
         runningTarget = game.target
         let target = game.target
         do {
-            _ = try runner.launch(game: game, iniFile: Paths.iniFile, savesDir: savesURL, saveSlot: saveSlot) { elapsed in
+            _ = try runner.launch(game: game, iniFile: Paths.iniFile, savesDir: savesURL, saveSlot: saveSlot, romDir: mt32RomDir()) { elapsed in
                 Task { @MainActor in
                     var m = self.metadata.perGame[target] ?? GameMetadata()
                     m.playtimeSeconds += max(0, Int(elapsed))

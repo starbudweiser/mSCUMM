@@ -28,6 +28,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.compose.runtime.*
 import fr.stephan.mscumm.data.*
 import org.scummvm.scummvm.R
 
@@ -185,6 +186,8 @@ fun SettingsScreen(
                     ) { onUpdatePrefs(prefs.copy(hudMode = it)) }
                 }
             }
+
+            UpdateSection()
 
             // Base de configurations optimales
             Text(stringResource(R.string.mscumm_db_title).uppercase(), fontSize = 11.sp, fontWeight = FontWeight.SemiBold, color = c.textMuted)
@@ -494,6 +497,56 @@ private fun <T> PillSelector(options: List<Pair<T, String>>, selected: T, onSele
                 contentAlignment = Alignment.Center
             ) {
                 Text(label, fontSize = 11.5.sp, fontWeight = if (on) FontWeight.SemiBold else FontWeight.Medium, color = if (on) c.onAccent else c.textMuted)
+            }
+        }
+    }
+}
+
+@Composable
+private fun UpdateSection() {
+    val c = LocalFrdColors.current
+    val ctx = LocalContext.current
+    var auto by remember { mutableStateOf(Updater.isAuto(ctx)) }
+    val state = Updater.state
+
+    Text(stringResource(R.string.mscumm_update_title).uppercase(), fontSize = 11.sp, fontWeight = FontWeight.SemiBold, color = c.textMuted)
+    SettingsGroup {
+        SwitchRow(
+            title = stringResource(R.string.mscumm_update_auto),
+            hint = stringResource(R.string.mscumm_update_auto_desc),
+            checked = auto
+        ) {
+            auto = it
+            Updater.setAuto(ctx, it)
+        }
+        HorizontalDivider(thickness = 0.5.dp, color = c.border)
+        Row(
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(horizontal = 14.dp, vertical = 10.dp),
+            verticalAlignment = Alignment.CenterVertically
+        ) {
+            Column(modifier = Modifier.weight(1f)) {
+                Text(stringResource(R.string.mscumm_update_current, Updater.currentVersion(ctx)), fontSize = 13.sp, fontWeight = FontWeight.Medium, color = c.text)
+                val status = updateStatus(state)
+                if (status != null) Text(status, fontSize = 11.5.sp, color = c.accentText)
+            }
+            val available = state is UpdateState.Available
+            Box(
+                modifier = Modifier
+                    .height(30.dp)
+                    .clip(RoundedCornerShape(FrdDimens.radiusControl))
+                    .background(c.accent)
+                    .clickable { if (available) Updater.install(ctx) else Updater.check(ctx) }
+                    .padding(horizontal = 11.dp),
+                contentAlignment = Alignment.Center
+            ) {
+                Text(
+                    stringResource(if (available) R.string.mscumm_update_install else R.string.mscumm_update_check),
+                    fontSize = 11.5.sp,
+                    fontWeight = FontWeight.SemiBold,
+                    color = c.onAccent
+                )
             }
         }
     }

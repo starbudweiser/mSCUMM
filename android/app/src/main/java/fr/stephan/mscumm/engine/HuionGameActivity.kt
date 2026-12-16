@@ -227,6 +227,11 @@ class HuionGameActivity : ScummVMActivity() {
         }
         renderBtn = rBtn
         left.addView(rBtn, hudBtnParams())
+        if (intent.getStringExtra("mscumm_engine") == "scumm") {
+            left.addView(makeHudButton(getString(R.string.mscumm_hud_objects)) {
+                stylusController?.sendKeyTap(KeyEvent.KEYCODE_O, 'o'.code, KeyEvent.META_ALT_ON)
+            }, hudBtnParams())
+        }
         left.addView(makeHudButton(getString(R.string.mscumm_hud_save)) {
             stylusController?.sendKeyTap(KeyEvent.KEYCODE_F5)
         }, hudBtnParams())

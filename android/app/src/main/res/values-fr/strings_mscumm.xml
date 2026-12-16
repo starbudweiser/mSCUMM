@@ -109,4 +109,17 @@
     <string name="mscumm_game_menus_short">Menus</string>
     <string name="mscumm_game_menus_modern">Modernes (mSCUMM)</string>
     <string name="mscumm_game_menus_original">Origine</string>
+    <string name="mscumm_update_title">Mises à jour</string>
+    <string name="mscumm_update_auto">Mise à jour automatique</string>
+    <string name="mscumm_update_auto_desc">Vérifie GitHub une fois par jour</string>
+    <string name="mscumm_update_current">Version %1$s</string>
+    <string name="mscumm_update_check">Vérifier</string>
+    <string name="mscumm_update_install">Installer</string>
+    <string name="mscumm_update_later">Plus tard</string>
+    <string name="mscumm_update_checking">Vérification…</string>
+    <string name="mscumm_update_uptodate">Vous êtes à jour</string>
+    <string name="mscumm_update_available">La version %1$s est disponible</string>
+    <string name="mscumm_update_downloading">Téléchargement…</string>
+    <string name="mscumm_update_failed">Échec de la mise à jour</string>
+    <string name="mscumm_hud_objects">Objets</string>
 </resources>
