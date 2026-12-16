@@ -105,6 +105,11 @@ for theme in scummmodern scummremastered; do
   cp "$SCUMM_SRC/gui/themes/$theme.zip" "$STAGE/Resources/"
 done
 
+# Traducteur en direct : bibliothèque et modèle (voir dev/tools/traducteur).
+cp "$ROOT/dev/work/traducteur/mac/libmscumm_mt.dylib" "$STAGE/MacOS/lib/"
+mkdir -p "$STAGE/Resources/mt"
+cp "$HOME/Modèles IA/Bergamot-en-fr/modele/"* "$STAGE/Resources/mt/"
+
 # Signature locale temporaire (remplacée par Developer ID dans build_app.sh)
 for dylib in "$STAGE/MacOS/lib"/*.dylib(N); do
   codesign --force --sign - "$dylib" 2>/dev/null || true

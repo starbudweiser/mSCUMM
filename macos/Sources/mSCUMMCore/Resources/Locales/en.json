@@ -173,5 +173,7 @@
   "options.cd.empty": "No extra discs configured (CD1…CD9 folders and .iso/.bin files inside the game folder are also mounted automatically).",
   "options.cd.add_folder": "+ Folder",
   "options.cd.add_image": "+ Disc image",
-  "options.cd.detect": "Detect"
+  "options.cd.detect": "Detect",
+  "settings.translation": "Live translation",
+  "settings.translation.desc": "Translates English SCUMM games into French, offline"
 }

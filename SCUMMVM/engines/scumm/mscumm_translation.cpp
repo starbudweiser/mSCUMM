@@ -3,7 +3,9 @@
 #include "common/file.h"
 #include "common/tokenizer.h"
 #include "common/ustr.h"
+#include "common/util.h"
 
+#include "scumm/mscumm_mt_loader.h"
 #include "scumm/scumm.h"
 
 namespace Scumm {
@@ -54,22 +56,136 @@ Common::String encode(const Common::String &utf8, bool v2) {
 	return out;
 }
 
-// Codes à deux octets d'argument (voix, animation, variables) : tout sauf 1, 2, 3 et 8.
-bool hasArgument(byte code) {
-	return code != 1 && code != 2 && code != 3 && code != 8;
+// Verbes des jeux LucasArts : colonnes étroites, jamais confiés au traducteur.
+const char *const kVerbs[][2] = {
+	{"Push", "Pousse"}, {"Pull", "Tire"}, {"Give", "Donne"}, {"Open", "Ouvrir"}, {"Close", "Fermer"},
+	{"Read", "Lire"}, {"Walk to", "Aller à"}, {"Pick up", "Prendre"}, {"What is", "Voir"},
+	{"Unlock", "Déverr."}, {"New kid", "Perso"}, {"Use", "Utilise"}, {"Turn on", "Allumer"},
+	{"Turn off", "Eteindre"}, {"Fix", "Réparer"}, {"Look at", "Examiner"}, {"Talk to", "Parler"},
+	{"with", "avec"}, {"to", "à"}, {"on", "sur"}, {"in", "dans"}
+};
+
+// V1/V2 : 38 colonnes et 2 lignes par page, le surplus passe à la page suivante.
+Common::String wrap(const Common::String &text) {
+	Common::StringTokenizer words(text, " ");
+	Common::String out, line;
+	int lines = 0;
+	while (!words.empty()) {
+		const Common::String word = words.nextToken();
+		if (!line.empty() && line.decode(Common::kUtf8).size() + 1 + word.decode(Common::kUtf8).size() > 38) {
+			out += line;
+			out += (++lines % 2) ? "\\001" : "\\003";
+			line.clear();
+		}
+		if (!line.empty())
+			line += ' ';
+		line += word;
+	}
+	return out + line;
+}
+
+// Noms propres du générique (« Hal Barwood and Noah Falstein ») : à garder tels quels.
+bool isProperNames(const Common::String &key) {
+	const char *const common[] = {"The", "A", "An", "Of", "I", "You", "It", "He", "She", "We", "They",
+		"This", "That", "My", "Your", "No", "Yes", "Oh", "Hey", "What", "How", "Why", "Who", "Where", "New"};
+	Common::StringTokenizer words(key, " ");
+	int names = 0;
+	while (!words.empty()) {
+		const Common::String word = words.nextToken();
+		bool letters = false;
+		for (uint i = 0; i < word.size(); ++i)
+			letters |= Common::isAlpha(word[i]);
+		if (!letters || word == "and")
+			continue; // « & », remplissage
+		if (!Common::isUpper(word[0]) || word.findFirstOf(",!?:;\\^\"") != Common::String::npos)
+			return false;
+		for (const char *c : common)
+			if (word.equalsIgnoreCase(c))
+				return false;
+		++names;
+	}
+	return names >= 2 && names <= 4;
+}
+
+// « find that STATUE » : les mots criés perdent le traducteur, on les repasse en minuscules.
+Common::String soften(const Common::String &text) {
+	bool mixed = false;
+	for (uint i = 0; i < text.size(); ++i)
+		mixed |= Common::isLower(text[i]);
+	if (!mixed)
+		return text;
+	Common::String out = text;
+	for (uint i = 0, start = 0; i <= text.size(); ++i) {
+		if (i < text.size() && Common::isAlpha(text[i]))
+			continue;
+		uint upper = start;
+		while (upper < i && Common::isUpper(text[upper]))
+			++upper;
+		if (upper == i && i - start >= 3)
+			for (uint j = start; j < i; ++j)
+				out.setChar(tolower(out[j]), j);
+		start = i + 1;
+	}
+	return out;
+}
+
+// Traduit une clé (avec ses codes de ligne et de page) par le traducteur embarqué.
+Common::String translateLive(const Common::String &key, bool v2) {
+	for (const auto &verb : kVerbs)
+		if (key == verb[0])
+			return verb[1];
+
+	if (isProperNames(key)) {
+		Common::String names = key;
+		Common::replace(names, " and ", " et ");
+		return names;
+	}
+
+	const bool name = !key.empty() && key.size() < 30 && key.findFirstOf(".!?^:") == Common::String::npos;
+	Common::String result, page;
+	for (uint i = 0; i <= key.size(); ++i) {
+		const bool code = i + 3 < key.size() && key[i] == '\\' && key[i + 1] == '0' && key[i + 2] == '0';
+		if (i == key.size() || (code && key[i + 3] == '3')) {
+			if (!page.empty()) {
+				Common::String french = Scumm::MscummMT::translate(soften(page));
+				if (french.empty())
+					return Common::String();
+				if (name && french.lastChar() == '.')
+					french.deleteLastChar();
+				result += v2 ? wrap(french) : french;
+			}
+			page.clear();
+			if (code) {
+				result += "\\003";
+				i += 3;
+			}
+		} else if (code) {
+			page += ' ';
+			i += 3;
+		} else if (key[i] == '^') {
+			page += "...";
+		} else {
+			page += key[i];
+		}
+	}
+	return result;
 }
 
 } // End of anonymous namespace
 
 void ScummEngine::loadMSCUMMTranslation() {
 	_mscummTranslation.clear();
+	_mscummLive = false;
 	if (_game.version > 6 || _game.heversion != 0 || _useCJKMode ||
 	    (_language != Common::EN_ANY && _language != Common::UNK_LANG))
 		return;
 
 	Common::File file;
-	if (!file.open("mscumm_fr.tsv"))
+	if (!file.open("mscumm_fr.tsv")) {
+		// Pas de fichier préparé : traduction en direct, si demandée.
+		_mscummLive = MscummMT::load();
 		return;
+	}
 
 	while (!file.eos()) {
 		const Common::String line = file.readLine();
@@ -82,7 +198,7 @@ void ScummEngine::loadMSCUMMTranslation() {
 }
 
 const byte *ScummEngine::mscummTranslate(const byte *msg) {
-	if (!msg || _mscummTranslation.empty())
+	if (!msg || !isMSCUMMTranslated())
 		return msg;
 
 	// Les codes de tête (voix, animation) sont recopiés devant la traduction.
@@ -117,8 +233,19 @@ const byte *ScummEngine::mscummTranslate(const byte *msg) {
 	}
 
 	Common::StringMap::const_iterator it = _mscummTranslation.find(key);
-	if (it == _mscummTranslation.end())
-		return msg;
+	if (it == _mscummTranslation.end()) {
+		// En direct : au moins deux lettres à traduire ; le résultat est gardé.
+		int letters = 0;
+		for (uint i = 0; i < key.size() && letters < 2; ++i)
+			letters = Common::isAlpha(key[i]) ? letters + 1 : 0;
+		if (!_mscummLive || letters < 2)
+			return msg;
+		const Common::String french = translateLive(key, _game.version <= 2);
+		if (french.empty())
+			return msg;
+		_mscummTranslation[key] = encode(french, _game.version <= 2);
+		it = _mscummTranslation.find(key);
+	}
 
 	// Plusieurs tampons : un nom d'objet peut être demandé pendant une autre traduction.
 	Common::Array<byte> &out = _mscummBuffers[_mscummBuffer = (_mscummBuffer + 1) % ARRAYSIZE(_mscummBuffers)];

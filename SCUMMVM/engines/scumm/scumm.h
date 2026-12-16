@@ -1296,10 +1296,11 @@ protected:
 	/** Texte traduit (codage du jeu) vers Unicode, pour l'interface. */
 	Common::U32String mscummDecode(const Common::String &text) const;
 	Common::StringMap _mscummTranslation;
+	bool _mscummLive = false;
 	Common::Array<byte> _mscummBuffers[4];
 	uint _mscummBuffer = 0;
 public:
-	bool isMSCUMMTranslated() const { return !_mscummTranslation.empty(); }
+	bool isMSCUMMTranslated() const { return _mscummLive || !_mscummTranslation.empty(); }
 protected:
 	const byte *getObjOrActorNameUntranslated(int obj);
 	const byte *getObjOrActorName(int obj);		 // these three..

@@ -173,5 +173,7 @@
   "options.cd.empty": "Nessun disco aggiuntivo configurato (le cartelle CD1…CD9 e i file .iso/.bin nella cartella del gioco vengono montati automaticamente).",
   "options.cd.add_folder": "+ Cartella",
   "options.cd.add_image": "+ Immagine",
-  "options.cd.detect": "Rileva"
+  "options.cd.detect": "Rileva",
+  "settings.translation": "Traduzione in diretta",
+  "settings.translation.desc": "Traduce in francese i giochi SCUMM in inglese, offline"
 }

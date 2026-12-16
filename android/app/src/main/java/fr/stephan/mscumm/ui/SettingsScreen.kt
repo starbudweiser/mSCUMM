@@ -371,6 +371,14 @@ fun SettingsScreen(
 
                 HorizontalDivider(thickness = 0.5.dp, color = c.border)
 
+                SwitchRow(
+                    title = stringResource(R.string.mscumm_translation_title),
+                    hint = stringResource(R.string.mscumm_translation_desc),
+                    checked = prefs.liveTranslation
+                ) { onUpdatePrefs(prefs.copy(liveTranslation = it)) }
+
+                HorizontalDivider(thickness = 0.5.dp, color = c.border)
+
                 Row(
                     modifier = Modifier
                         .fillMaxWidth()

@@ -49,7 +49,10 @@ struct GameOptionsSheet: View {
         _originalGui = State(initialValue: game.overrides.originalGui ?? false)
     }
 
+    @State private var contentHeight: CGFloat = 560
+
     var body: some View {
+        VStack(spacing: 0) {
         ScrollView {
         VStack(alignment: .leading, spacing: 16) {
             Text(l10n.f("options.title", game.title))
@@ -231,6 +234,17 @@ struct GameOptionsSheet: View {
             .background(FRD.raised, in: RoundedRectangle(cornerRadius: FRD.radiusPanel, style: .continuous))
             .overlay(RoundedRectangle(cornerRadius: FRD.radiusPanel, style: .continuous).strokeBorder(FRD.border, lineWidth: 0.5))
 
+        }
+        .padding(24)
+        .background(GeometryReader { geo in
+            Color.clear
+                .onAppear { contentHeight = geo.size.height }
+                .onChange(of: geo.size.height) { _, h in contentHeight = h }
+        })
+        }
+        // Toute la hauteur utile du contenu, dans la limite de l'écran ; les boutons restent visibles.
+        .frame(height: min(contentHeight, (NSScreen.main?.visibleFrame.height ?? 800) - 180))
+        Rectangle().fill(FRD.border).frame(height: 0.5)
             HStack {
                 Button {
                     store.updateOverrides(for: game.target, overrides: GameOverrides())
@@ -298,11 +312,10 @@ struct GameOptionsSheet: View {
                 }
                 .buttonStyle(.plain)
             }
-        }
-        .padding(24)
+        .padding(.horizontal, 24)
+        .padding(.vertical, 14)
         }
         .frame(width: 580)
-        .frame(maxHeight: 620)
         .background(FRD.card)
     }
 

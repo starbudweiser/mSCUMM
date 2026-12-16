@@ -13,8 +13,8 @@ android {
         applicationId = "fr.stephan.mscumm"
         minSdk = 31
         targetSdk = 35
-        versionCode = 26040006
-        versionName = "1.0.4"
+        versionCode = 26040007
+        versionName = "1.0.5"
 
         ndk {
             abiFilters += listOf("arm64-v8a")
@@ -58,6 +58,10 @@ android {
 
     lint {
         abortOnError = false
+    }
+
+    androidResources {
+        noCompress += listOf("bin", "spm")
     }
 
     packaging {

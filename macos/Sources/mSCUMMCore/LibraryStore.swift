@@ -243,6 +243,7 @@ public final class LibraryStore {
         scanFolder = folder
         isScanning = true
         scanError = nil
+        removeMissingGames(in: folder)
         let existing = Set(games.map { URL(fileURLWithPath: $0.path).standardizedFileURL.path })
         do {
             let found = try await GameDetector.detect(in: folder, existingPaths: existing)
@@ -331,6 +332,7 @@ public final class LibraryStore {
         isAutoDetecting = true
         defer { isAutoDetecting = false }
 
+        removeMissingGames(in: folder)
         let existing = Set(games.map { URL(fileURLWithPath: $0.path).standardizedFileURL.path })
         guard let found = try? await GameDetector.detect(in: folder, existingPaths: existing) else {
             return
@@ -457,6 +459,20 @@ public final class LibraryStore {
         persistMetadata()
     }
 
+    /// Retire les jeux dont le dossier a disparu de `folder`. Rien n'est retiré si ce dossier
+    /// est illisible (disque débranché, accès refusé).
+    func removeMissingGames(in folder: URL) {
+        let fm = FileManager.default
+        guard let content = try? fm.contentsOfDirectory(atPath: folder.path), !content.isEmpty else { return }
+        let root = folder.standardizedFileURL.path + "/"
+        for game in games {
+            let path = URL(fileURLWithPath: game.path).standardizedFileURL.path
+            if path.hasPrefix(root), !fm.fileExists(atPath: path) {
+                removeGame(game.target)
+            }
+        }
+    }
+
     public func launch(_ game: ScummGame, saveSlot: Int? = nil) {
         guard runningTarget == nil else { return }
         syncGlobalsToIni()
@@ -496,6 +512,8 @@ public final class LibraryStore {
         iniDoc.setGlobal("soundfont", value: metadata.defaultSoundFont)
         iniDoc.setGlobal("subtitles", value: metadata.defaultSubtitles ? "true" : "false")
         iniDoc.setGlobal("speech_mute", value: metadata.defaultSpeechMute ? "true" : "false")
+        let translator = metadata.translatesLive ? Paths.engineDataDir?.appendingPathComponent("mt").path : nil
+        iniDoc.setGlobal("mscumm_mt_dir", value: translator ?? "")
         iniDoc.setGlobal("original_gui", value: "false")
         iniDoc.setGlobal("originalsaveload", value: "false")
         if let romDir = mt32RomDir() {

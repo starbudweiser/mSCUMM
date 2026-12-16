@@ -15,3 +15,12 @@
 - [x] Version 1.0.2 (2026-12-16) : révélateur d'objets cliquables (SCUMM), shaders Gouache / HD-2D portés de mDOSBOX, mise à jour automatique Android, correctifs thèmes des menus ScummVM et ROM MT-32 sur Mac.
 - [x] Version 1.0.3 (2026-12-16) : traduction préparée en français pour les jeux SCUMM V1/V2 (essai sur Maniac Mansion).
 - [x] Version 1.0.4 (2026-12-16) : traduction préparée étendue aux jeux SCUMM V3 à V6, lettres accentuées composées ; doublage des voix abandonné.
+
+## Traduction en direct (2026-12-16, publiée en 1.0.5)
+- Bergamot + modèle Mozilla en-fr embarqués (`dev/tools/traducteur`), réglage « Traduction en direct ». Sert quand le jeu n'a pas de `mscumm_fr.tsv` (SCUMM en anglais).
+- Mesuré : Mac 7 à 13 ms par réplique (0,5 s la première) ; tablette 26 à 36 ms (0,3 s la première).
+- Testé sur Atlantis anglais (Mac et tablette). Noms propres conservés ; erreurs de vocabulaire possibles.
+- Ensuite : jeux Sierra (GK1, PQ4, GK2), extraction SCI déjà compilée, pas encore lancée.
+- Publication : créditer Bergamot (MPL-2.0).
+- 1.0.5 (2026-12-16) : publie la traduction en direct et corrige la détection des jeux sur Mac (la liste du moteur, à trois colonnes, était ignorée).
+- 1.0.5 contient aussi : fenêtre d'options du jeu entière (boutons toujours visibles), retour à mSCUMM (plus au lanceur ScummVM) après un jeu ou une erreur, retrait des jeux dont le dossier a disparu.

@@ -61,6 +61,20 @@ final class mSCUMMCoreTests: XCTestCase {
         XCTAssertTrue(detected[1].alreadyInLibrary)
     }
 
+    func testDetectOutputThreeColumnsWithLongDescription() {
+        let sample = """
+        GameID                         Description                                                Full Path
+        ------------------------------ ---------------------------------------------------------- ----
+        agos:simon2                    Simon the Sorcerer II: The Lion, the Wizard and the Wardrobe (CD/DOS/English) /Volumes/T7/Simon 2
+        scumm:dig                      The Dig (French)                                           /Volumes/T7/The Dig
+        """
+        let detected = GameDetector.parseDetectOutput(sample)
+        XCTAssertEqual(detected.map(\.gameID), ["simon2", "dig"])
+        XCTAssertEqual(detected.map(\.language), ["EN", "FR"])
+        XCTAssertEqual(detected[0].platform, "dos")
+        XCTAssertEqual(detected[0].path, "/Volumes/T7/Simon 2")
+    }
+
     func testSaveScannerParsesSlots() throws {
         let dir = FileManager.default.temporaryDirectory.appendingPathComponent("mscumm-save-test-\(UUID().uuidString)")
         try FileManager.default.createDirectory(at: dir, withIntermediateDirectories: true)

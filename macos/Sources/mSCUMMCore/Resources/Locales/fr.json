@@ -173,5 +173,7 @@
   "options.cd.empty": "Aucun disque additionnel configuré (les dossiers CD1…CD9 et .iso/.bin du dossier du jeu sont aussi détectés automatiquement).",
   "options.cd.add_folder": "+ Dossier",
   "options.cd.add_image": "+ Image disque",
-  "options.cd.detect": "Détecter"
+  "options.cd.detect": "Détecter",
+  "settings.translation": "Traduction en direct",
+  "settings.translation.desc": "Traduit en français les jeux SCUMM en anglais, hors ligne"
 }

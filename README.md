@@ -25,6 +25,9 @@ mSCUMM is a native macOS and Android frontend wrapping a personal build of Scumm
 - Révélateur d'objets cliquables pour les jeux SCUMM (`⌥O` sur Mac, bouton `Objets` sur la tablette).
 - Traduction française préparée d'avance pour les jeux SCUMM jusqu'à la version 6 (essayée sur *Maniac Mansion* et *Fate of Atlantis*) : un fichier `mscumm_fr.tsv` dans le dossier du jeu, produit avec `dev/tools/traduction/traduire.py` à partir de l'export ScummTR.
 
+- Traduction en direct, sur Mac et tablette : un jeu SCUMM en anglais sans `mscumm_fr.tsv` est traduit en français pendant la partie, hors ligne. La qualité reste inférieure à celle d'un fichier préparé. Elle s'active dans les réglages.
+  Elle utilise [Bergamot](https://github.com/browsermt/bergamot-translator) et un modèle anglais-français de Mozilla (MPL-2.0). `dev/tools/traducteur` contient ce qu'il faut pour les compiler.
+
 ### Android — Huion Note E (Kotlin / Jetpack Compose + NDK `arm64-v8a`)
 - Mise à jour automatique depuis les releases GitHub.
 - Moteur natif `libscummvm.so` compilé pour `arm64-v8a` avec audio **AAudio** natif Android 15 et OpenGL ES 3.

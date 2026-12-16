@@ -50,7 +50,8 @@ class ScummIniStore(private val context: Context) {
         aspectRatio43 = prefs.getBoolean("aspect_43", true),
         autoDetectOnLaunch = prefs.getBoolean("auto_detect", true),
         autoConfigureOnDetect = prefs.getBoolean("auto_config", true),
-        modernGameMenus = prefs.getBoolean("modern_game_menus", true)
+        modernGameMenus = prefs.getBoolean("modern_game_menus", true),
+        liveTranslation = prefs.getBoolean("live_translation", java.util.Locale.getDefault().language == "fr")
     )
 
     fun savePrefs(p: HuionPrefs) {
@@ -71,6 +72,7 @@ class ScummIniStore(private val context: Context) {
             .putBoolean("auto_detect", p.autoDetectOnLaunch)
             .putBoolean("auto_config", p.autoConfigureOnDetect)
             .putBoolean("modern_game_menus", p.modernGameMenus)
+            .putBoolean("live_translation", p.liveTranslation)
             .apply()
         syncGlobalsToIni(p)
     }
@@ -101,6 +103,19 @@ class ScummIniStore(private val context: Context) {
             parseIni(file.readText())
         } catch (_: Exception) {
             return emptyList()
+        }
+        // Retire les jeux dont le dossier a disparu (sauf si le dossier des jeux est illisible).
+        val root = activeGamesDir()
+        if (!root.list().isNullOrEmpty()) {
+            val gone = sections.filter { (sec, kv) ->
+                val path = kv["path"]
+                sec != "scummvm" && sec != "cloud" && path != null &&
+                    path.startsWith(root.absolutePath + "/") && !File(path).exists()
+            }.keys.toList()
+            if (gone.isNotEmpty() && file.canWrite()) {
+                gone.forEach { sections.remove(it) }
+                file.writeText(serializeIni(sections))
+            }
         }
         val savesDir = activeSavesDir()
         val games = mutableListOf<ScummGame>()
@@ -259,12 +274,29 @@ class ScummIniStore(private val context: Context) {
             .map { it.absolutePath }
     }
 
+    /** Copie le modèle de traduction de l'APK vers un vrai dossier (le moteur lit des fichiers). */
+    private fun translatorDir(): String {
+        val target = File(context.filesDir, "mt")
+        return try {
+            target.mkdirs()
+            for (name in context.assets.list("mt").orEmpty()) {
+                val out = File(target, name)
+                val size = context.assets.openFd("mt/$name").use { it.length }
+                if (out.length() != size) context.assets.open("mt/$name").use { input -> out.outputStream().use { input.copyTo(it) } }
+            }
+            target.absolutePath
+        } catch (_: java.io.IOException) {
+            ""
+        }
+    }
+
     fun syncGlobalsToIni(p: HuionPrefs) {
         val file = activeIniFile()
         file.parentFile?.mkdirs()
         val sections = if (file.exists()) parseIni(file.readText()) else linkedMapOf()
         val global = sections.getOrPut("scummvm") { linkedMapOf() }
         global["versioninfo"] = "2026.4.0"
+        global["mscumm_mt_dir"] = if (p.liveTranslation) translatorDir() else ""
         global["savepath"] = activeSavesDir().absolutePath
         global["filtering"] = if (p.sharpPixels) "false" else "true"
         global["mscumm_render_mode"] = p.renderMode.key

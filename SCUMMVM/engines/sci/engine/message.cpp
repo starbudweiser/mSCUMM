@@ -27,6 +27,7 @@
 #include "sci/engine/tts.h"
 #include "sci/engine/workarounds.h"
 #include "sci/util.h"
+#include "common/file.h"
 
 namespace Sci {
 
@@ -309,6 +310,64 @@ bool MessageState::getRecord(CursorStack &stack, bool recurse, MessageRecord &re
 
 		delete reader;
 		return true;
+	}
+}
+
+void MessageState::dumpMSCUMM(const Common::String &path) {
+	Common::DumpFile out;
+	if (!out.open(Common::Path(path, '/')))
+		return;
+
+	ResourceManager *resMan = g_sci->getResMan();
+	const Common::List<ResourceId> messages = resMan->listResources(kResourceTypeMessage);
+	for (Common::List<ResourceId>::const_iterator id = messages.begin(); id != messages.end(); ++id) {
+		Resource *res = resMan->findResource(*id, false);
+		if (!res || res->size() < 10)
+			continue;
+		const int version = res->getUint32SEAt(0) / 1000;
+		const uint header = version == 2 ? 6 : version == 3 ? 8 : 10;
+		const uint record = version == 2 ? 4 : version == 3 ? 10 : 11;
+		const uint offset = version == 2 ? 2 : 5;
+		const uint count = res->getUint16SEAt(header - 2);
+		for (uint i = 0; i < count && header + (i + 1) * record <= res->size(); ++i) {
+			const uint at = header + i * record + offset;
+			const uint16 text = version <= 3 ? res->getUint16LEAt(at) : res->getUint16SEAt(at);
+			if (text >= res->size())
+				continue;
+			const char *raw = (const char *)res->getUnsafeDataAt(text, res->size() - text);
+			const Common::String processed = processString(raw, Common::strnlen(raw, res->size() - text));
+			Common::String line;
+			for (uint c = 0; c < processed.size(); ++c) {
+				if (processed[c] == '\n')
+					line += "\\n";
+				else if (processed[c] == '\r')
+					line += "\\r";
+				else if (processed[c] == '\t')
+					line += ' ';
+				else
+					line += processed[c];
+			}
+			line += '\n';
+			out.writeString(line);
+		}
+	}
+
+	// Lettres accentuées présentes dans chaque police (page de codes DOS 850).
+	const Common::List<ResourceId> fonts = resMan->listResources(kResourceTypeFont);
+	for (Common::List<ResourceId>::const_iterator id = fonts.begin(); id != fonts.end(); ++id) {
+		Resource *res = resMan->findResource(*id, false);
+		if (!res || res->size() < 6)
+			continue;
+		const uint count = res->getUint16LEAt(2);
+		Common::String have;
+		for (byte chr : { 0x82, 0x85, 0x87, 0x88, 0x8a, 0x93, 0x97 }) {
+			if (chr < count && 6 + chr * 2u + 2 <= res->size()) {
+				const uint16 at = res->getUint16LEAt(6 + chr * 2);
+				if (at + 2u <= res->size() && res->getUint8At(at) && res->getUint8At(at + 1))
+					have += Common::String::format(" %02x", chr);
+			}
+		}
+		warning("mSCUMM police %d : %u caracteres, accents%s", id->getNumber(), count, have.c_str());
 	}
 }
 

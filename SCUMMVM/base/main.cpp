@@ -815,6 +815,9 @@ extern "C" int scummvm_main(int argc, const char * const argv[]) {
 			extensionSupportString[neonSupport].c_str());
 	}
 
+	// mSCUMM : un jeu demandé par l'appli ne doit jamais retomber sur le lanceur de ScummVM.
+	const bool mscummDirect = nullptr != ConfMan.getActiveDomain();
+
 	// Unless a game was specified, show the launcher dialog
 	if (nullptr == ConfMan.getActiveDomain() && !ConfMan.hasKey("dump_all_dialogs"))
 		launcherDialog();
@@ -956,6 +959,9 @@ extern "C" int scummvm_main(int argc, const char * const argv[]) {
 
 			ChainedGamesMan.pop(chainedGame, saveSlot);
 
+			if (mscummDirect && chainedGame.empty())
+				break; // retour à mSCUMM
+
 			// Discard any command line options. It's unlikely that the user
 			// wanted to apply them to *all* games ever launched.
 			ConfMan.getDomain(Common::ConfigManager::kTransientDomain)->clear();
@@ -977,6 +983,9 @@ extern "C" int scummvm_main(int argc, const char * const argv[]) {
 			DebugMan.removeAllDebugChannels();
 
 			GUI::displayErrorDialog(result, _("Error running game:"));
+
+			if (mscummDirect)
+				break; // retour à mSCUMM
 
 			// Clear the active domain
 			ConfMan.setActiveDomain("");

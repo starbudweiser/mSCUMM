@@ -151,5 +151,6 @@ data class HuionPrefs(
     val aspectRatio43: Boolean = true,
     val autoDetectOnLaunch: Boolean = true,
     val autoConfigureOnDetect: Boolean = true,
-    val modernGameMenus: Boolean = true
+    val modernGameMenus: Boolean = true,
+    val liveTranslation: Boolean = java.util.Locale.getDefault().language == "fr"
 )

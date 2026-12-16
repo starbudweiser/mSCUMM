@@ -148,7 +148,7 @@ void ScummEngine::showMSCUMMHotspots() {
 		Hotspot spot;
 		spot.x = (float)x / _screenWidth;
 		spot.y = (float)(y + camY) / _screenHeight;
-		spot.name = _mscummTranslation.empty() ? Common::U32String(name, page) : mscummDecode(name);
+		spot.name = !isMSCUMMTranslated() ? Common::U32String(name, page) : mscummDecode(name);
 		spots.push_back(spot);
 	};
 

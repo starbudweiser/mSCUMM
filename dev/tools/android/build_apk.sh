@@ -35,6 +35,10 @@ fi
 for theme in scummmodern scummremastered; do
   cp "$SCUMM_SRC/gui/themes/$theme.zip" "$ASSETS/assets/"
 done
+# Traducteur en direct : bibliothèque et modèle (voir dev/tools/traducteur).
+mkdir -p "$ASSETS/mt"
+cp "$HOME/Modèles IA/Bergamot-en-fr/modele/"* "$ASSETS/mt/"
+cp "$ROOT/dev/work/traducteur/android/libmscumm_mt.so" "$ANDROID_DIR/app/src/main/jniLibs/arm64-v8a/"
 cp "$SCUMM_SRC/README.md" "$SCUMM_SRC/COPYING" "$ASSETS/doc/" 2>/dev/null || true
 
 (cd "$ASSETS" && find assets doc -type f | sort | while read -r f; do

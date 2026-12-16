@@ -272,6 +272,13 @@ struct SettingsView: View {
                 .padding(2)
                 .background(FRD.control, in: Capsule())
             }
+            sep
+            row(l10n.t("settings.translation"), hint: l10n.t("settings.translation.desc")) {
+                Toggle("", isOn: Binding(
+                    get: { store.metadata.translatesLive },
+                    set: { store.metadata.liveTranslation = $0; store.updateGlobalSettings() }
+                )).toggleStyle(.switch).labelsHidden().tint(FRD.accent)
+            }
         }
     }
 

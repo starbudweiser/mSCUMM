@@ -274,6 +274,9 @@ public struct AppMetadataFile: Codable, Sendable {
     public var defaultSoundFont: String = ""
     public var defaultSubtitles: Bool = true
     public var defaultSpeechMute: Bool = false
+    /// Traduction en direct des jeux en anglais ; absente : activée si le Mac est en français.
+    public var liveTranslation: Bool?
+    public var translatesLive: Bool { liveTranslation ?? (Locale.preferredLanguages.first?.hasPrefix("fr") ?? false) }
     public var autoDetectOnLaunch: Bool = true
     public var autoConfigureOnDetect: Bool = true
     public var perGame: [String: GameMetadata] = [:]

@@ -21,3 +21,4 @@ android/app/src/main/jniLibs/
 *.ROM
 *.rom
 dev/tools/scummtr/
+android/app/src/main/assets/mt/

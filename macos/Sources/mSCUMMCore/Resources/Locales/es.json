@@ -173,5 +173,7 @@
   "options.cd.empty": "Sin discos adicionales configurados (las carpetas CD1…CD9 y archivos .iso/.bin del juego también se montan automáticamente).",
   "options.cd.add_folder": "+ Carpeta",
   "options.cd.add_image": "+ Imagen",
-  "options.cd.detect": "Detectar"
+  "options.cd.detect": "Detectar",
+  "settings.translation": "Traducción en directo",
+  "settings.translation.desc": "Traduce al francés los juegos SCUMM en inglés, sin conexión"
 }

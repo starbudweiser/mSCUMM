@@ -458,6 +458,11 @@ Common::Error SciEngine::run() {
 		warning("Fan made script patch detected");
 	}
 
+	if (ConfMan.hasKey("mscumm_dump")) {
+		_gamestate->_msgState->dumpMSCUMM(ConfMan.get("mscumm_dump"));
+		return Common::kNoError;
+	}
+
 	runGame();
 
 	ConfMan.flushToDisk();

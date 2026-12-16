@@ -67,46 +67,35 @@ public enum GameDetector {
         guard let sepIdx = lines.firstIndex(where: { $0.hasPrefix("---") && $0.contains(" ") }) else {
             return []
         }
-        let sepLine = lines[sepIdx]
-        // Calcule les tranches de colonnes à partir des groupes de tirets
-        var ranges: [(start: Int, end: Int)] = []
-        let chars = Array(sepLine)
-        var i = 0
-        while i < chars.count {
-            if chars[i] == "-" {
-                let start = i
-                while i < chars.count && chars[i] == "-" { i += 1 }
-                ranges.append((start, i))
-            } else {
-                i += 1
-            }
-        }
-        guard ranges.count >= 5 else { return [] }
-
         var results: [DetectedGame] = []
         var seen = Set<String>()
 
-        for lineIdx in (sepIdx + 1)..<lines.count {
-            let line = lines[lineIdx]
+        // Le moteur ne tronque pas les descriptions longues : découper par colonnes fixes
+        // ne marche pas. Identifiant = premier mot, chemin = à partir du premier « /  » précédé d'un espace.
+        for line in lines[(sepIdx + 1)...] {
             let trimmed = line.trimmingCharacters(in: .whitespaces)
-            if trimmed.isEmpty || trimmed.hasPrefix("WARNING:") || trimmed.hasPrefix("User picked") { continue }
-            let lineChars = Array(line)
-            if lineChars.count <= ranges[0].start { continue }
+            guard !trimmed.hasPrefix("WARNING:"),
+                  let idEnd = trimmed.firstIndex(of: " "),
+                  let pathStart = trimmed.range(of: " /") else { continue }
+            let rawID = String(trimmed[..<idEnd])
+            guard rawID.contains(":"), idEnd <= pathStart.lowerBound else { continue }
+            let path = "/" + trimmed[pathStart.upperBound...]
+            let middle = trimmed[idEnd..<pathStart.lowerBound].trimmingCharacters(in: .whitespaces)
 
-            func slice(_ col: Int, toEnd: Bool = false) -> String {
-                let s = ranges[col].start
-                guard s < lineChars.count else { return "" }
-                let e = toEnd ? lineChars.count : min(ranges[col].end, lineChars.count)
-                guard s < e else { return "" }
-                return String(lineChars[s..<e]).trimmingCharacters(in: .whitespaces)
+            // Ancien format : colonnes Language et Platform séparées.
+            let columns = middle.components(separatedBy: "  ")
+                .map { $0.trimmingCharacters(in: .whitespaces) }
+                .filter { !$0.isEmpty }
+            let desc = columns.first ?? ""
+            var lang = columns.count == 3 ? columns[1] : ""
+            var plat = columns.count == 3 ? columns[2] : ""
+            // Format actuel : « Titre (CD/DOS/French) ».
+            if columns.count < 3, desc.hasSuffix(")"), let open = desc.lastIndex(of: "(") {
+                for tag in desc[desc.index(after: open)...].dropLast().split(separator: "/").map(String.init) {
+                    if ["French", "English", "German", "Spanish", "Italian"].contains(where: tag.hasPrefix) { lang = tag }
+                    if ["DOS", "Windows", "Macintosh", "Amiga", "FM-TOWNS", "Atari ST"].contains(tag) { plat = tag }
+                }
             }
-
-            let rawID = slice(0)
-            let desc = slice(1)
-            let lang = slice(2)
-            let plat = slice(3)
-            let path = slice(4, toEnd: true)
-            guard !rawID.isEmpty, !path.isEmpty else { continue }
 
             let parts = rawID.split(separator: ":", maxSplits: 1).map(String.init)
             let engineID = parts.count == 2 ? parts[0] : rawID

@@ -122,4 +122,6 @@
     <string name="mscumm_update_downloading">Téléchargement…</string>
     <string name="mscumm_update_failed">Échec de la mise à jour</string>
     <string name="mscumm_hud_objects">Objets</string>
+    <string name="mscumm_translation_title">Traduction en direct</string>
+    <string name="mscumm_translation_desc">Traduit en français les jeux SCUMM en anglais, hors ligne</string>
 </resources>
