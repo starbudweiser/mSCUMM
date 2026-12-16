@@ -22,6 +22,9 @@ rm -rf "$ASSETS/assets" "$ASSETS/doc" "$ASSETS/MD5SUMS"
 mkdir -p "$ASSETS/assets" "$ASSETS/doc"
 cp -R "$SCUMM_SRC/dists/engine-data/"* "$ASSETS/assets/" 2>/dev/null || true
 [ -f "$SCUMM_SRC/gui/themes/translations.dat" ] && cp "$SCUMM_SRC/gui/themes/translations.dat" "$ASSETS/assets/"
+for dat in gui-icons.dat shaders.dat; do
+  cp "$SCUMM_SRC/gui/themes/$dat" "$ASSETS/assets/"
+done
 [ -f "$SCUMM_SRC/dists/android/android-help.zip" ] && cp "$SCUMM_SRC/dists/android/android-help.zip" "$ASSETS/assets/"
 [ -f "$SCUMM_SRC/dists/android/gamepad.svg" ] && cp "$SCUMM_SRC/dists/android/gamepad.svg" "$ASSETS/assets/"
 if [ -d "$SCUMM_SRC/gui/themes/shaders" ]; then

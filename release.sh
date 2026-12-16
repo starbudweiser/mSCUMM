@@ -11,9 +11,12 @@ if [ ! -x "$NOTARIZE" ]; then
 fi
 "$NOTARIZE" "mSCUMM.app"
 
-VER="$(/usr/libexec/PlistBuddy -c 'Print :CFBundleShortVersionString' mSCUMM.app/Contents/Info.plist)"
+# L'app agrafée est la copie de _TOOLS/notarized, pas mSCUMM.app du projet.
+NOTARIZED="$(dirname "$NOTARIZE")/notarized/mSCUMM.app"
+xcrun stapler validate "$NOTARIZED"
+VER="$(/usr/libexec/PlistBuddy -c 'Print :CFBundleShortVersionString' "$NOTARIZED/Contents/Info.plist")"
 mkdir -p dev/work/releases
 OUT="dev/work/releases/mSCUMM-${VER}.zip"
 rm -f "$OUT"
-/usr/bin/ditto -c -k --sequesterRsrc --keepParent "mSCUMM.app" "$OUT"
+/usr/bin/ditto -c -k --sequesterRsrc --keepParent "$NOTARIZED" "$OUT"
 echo "Archive notarisée prête : $OUT"
