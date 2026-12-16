@@ -23,6 +23,7 @@ mSCUMM is a native macOS and Android frontend wrapping a personal build of Scumm
 - Mises à jour automatiques vérifiées par signature Developer ID (GitHub Releases).
 
 - Révélateur d'objets cliquables pour les jeux SCUMM (`⌥O` sur Mac, bouton `Objets` sur la tablette).
+- Traduction française préparée d'avance pour les jeux SCUMM les plus anciens (*Maniac Mansion*, *Zak McKracken*) : un fichier `mscumm_fr.tsv` dans le dossier du jeu, produit avec `dev/tools/traduction/traduire.py` à partir de l'export ScummTR.
 
 ### Android — Huion Note E (Kotlin / Jetpack Compose + NDK `arm64-v8a`)
 - Mise à jour automatique depuis les releases GitHub.

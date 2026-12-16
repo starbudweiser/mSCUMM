@@ -3466,6 +3466,7 @@ void ScummEngine_v7::actorTalk(const byte *msg) {
 void ScummEngine::actorTalk(const byte *msg) {
 	Actor *a;
 
+	msg = mscummTranslate(msg);
 	convertMessageToString(msg, _charsetBuffer, sizeof(_charsetBuffer));
 
 	// I have commented out this workaround, since it did cause another

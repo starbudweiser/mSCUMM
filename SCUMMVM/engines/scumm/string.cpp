@@ -1363,6 +1363,7 @@ void ScummEngine::drawString(int a, const byte *msg, Common::TextToSpeechManager
 	// drawString is not used in SCUMM v7 and v8
 	assert(_game.version < 7);
 
+	msg = mscummTranslate(msg);
 	convertMessageToString(msg, buf, sizeof(buf));
 
 	if (_isRTL)

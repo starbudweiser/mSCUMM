@@ -22,6 +22,7 @@
 #ifndef SCUMM_SCUMM_H
 #define SCUMM_SCUMM_H
 
+#include "common/hash-str.h"
 #include "engines/engine.h"
 
 #include "common/endian.h"
@@ -1289,6 +1290,11 @@ protected:
 
 	int getObjActToObjActDist(int a, int b); // Not sure how to handle
 	void showMSCUMMHotspots();	// mSCUMM : ⌥O
+	// mSCUMM : textes traduits d'avance (mscumm_fr.tsv).
+	void loadMSCUMMTranslation();
+	const byte *mscummTranslate(const byte *msg);
+	Common::StringMap _mscummTranslation;
+	const byte *getObjOrActorNameUntranslated(int obj);
 	const byte *getObjOrActorName(int obj);		 // these three..
 	void setObjectName(int obj);
 

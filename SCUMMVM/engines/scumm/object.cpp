@@ -1256,6 +1256,10 @@ void ScummEngine::markObjectRectAsDirty(int obj) {
 }
 
 const byte *ScummEngine::getObjOrActorName(int obj) {
+	return mscummTranslate(getObjOrActorNameUntranslated(obj));
+}
+
+const byte *ScummEngine::getObjOrActorNameUntranslated(int obj) {
 	byte *objptr;
 	int i;
 
