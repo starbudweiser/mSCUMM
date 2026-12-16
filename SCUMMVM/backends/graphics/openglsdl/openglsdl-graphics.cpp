@@ -552,7 +552,10 @@ bool OpenGLSdlGraphicsManager::loadVideoMode(uint requestedWidth, uint requested
 			requestedWidth  = _lastRequestedWidth  * _graphicsScale;
 			requestedHeight = _lastRequestedHeight * _graphicsScale;
 
-		} else if (ConfMan.hasKey("last_window_width", Common::ConfigManager::kApplicationDomain) && ConfMan.hasKey("last_window_height", Common::ConfigManager::kApplicationDomain)) {
+		} else if (ConfMan.hasKey("last_window_width", Common::ConfigManager::kApplicationDomain) && ConfMan.hasKey("last_window_height", Common::ConfigManager::kApplicationDomain) &&
+		           // mSCUMM : l'ancien défaut (moitié de la largeur) est recalculé.
+		           !(ConfMan.getInt("last_window_width", Common::ConfigManager::kApplicationDomain) == desktopRes.width() / 2 &&
+		             ConfMan.getInt("last_window_height", Common::ConfigManager::kApplicationDomain) == desktopRes.width() / 2 * 3 / 4)) {
 			// Load previously stored window dimensions.
 			requestedWidth  = ConfMan.getInt("last_window_width", Common::ConfigManager::kApplicationDomain);
 			requestedHeight = ConfMan.getInt("last_window_height", Common::ConfigManager::kApplicationDomain);
@@ -560,7 +563,8 @@ bool OpenGLSdlGraphicsManager::loadVideoMode(uint requestedWidth, uint requested
 		} else {
 			// Set the basic window size based on the desktop resolution
 			// since we have no values stored, e.g. on first launch.
-			requestedWidth  = MAX<uint>(desktopRes.width() / 2, 640);
+			// mSCUMM : deux tiers de la hauteur, pour ne pas envahir un écran ultra-large.
+			requestedWidth  = MAX<uint>(MIN<uint>(desktopRes.width() / 2, desktopRes.height() * 8 / 9), 640);
 			requestedHeight = requestedWidth * 3 / 4;
 
 			// Save current window dimensions

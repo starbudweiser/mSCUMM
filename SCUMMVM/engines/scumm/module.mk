@@ -16,7 +16,6 @@ MODULE_OBJS := \
 	debugger.o \
 	dialogs.o \
 	mscumm_hotspots.o \
-	mscumm_mt_loader.o \
 	mscumm_translation.o \
 	file.o \
 	file_engine.o \

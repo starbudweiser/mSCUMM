@@ -6,9 +6,8 @@
 #include "common/config-manager.h"
 #include "common/debug.h"
 
-#include "scumm/mscumm_mt_loader.h"
+#include "common/mscumm_mt_loader.h"
 
-namespace Scumm {
 namespace MscummMT {
 
 typedef int (*LoadFunc)(const char *);
@@ -50,4 +49,3 @@ Common::String translate(const Common::String &english) {
 }
 
 } // End of namespace MscummMT
-} // End of namespace Scumm

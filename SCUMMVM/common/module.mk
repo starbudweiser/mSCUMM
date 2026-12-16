@@ -22,6 +22,7 @@ MODULE_OBJS := \
 	memory.o \
 	memorypool.o \
 	md5.o \
+	mscumm_mt_loader.o \
 	mutex.o \
 	osd_message_queue.o \
 	path.o \

@@ -273,6 +273,14 @@ struct SettingsView: View {
                 .background(FRD.control, in: Capsule())
             }
             sep
+            row(l10n.t("settings.mouse.f5"), hint: l10n.t("settings.mouse.f5.desc")) {
+                mousePicker(store.metadata.buttonF5) { store.metadata.mouseF5 = $0; store.updateGlobalSettings() }
+            }
+            sep
+            row(l10n.t("settings.mouse.panel"), hint: l10n.t("settings.mouse.panel.desc")) {
+                mousePicker(store.metadata.buttonPanel) { store.metadata.mousePanel = $0; store.updateGlobalSettings() }
+            }
+            sep
             row(l10n.t("settings.translation"), hint: l10n.t("settings.translation.desc")) {
                 Toggle("", isOn: Binding(
                     get: { store.metadata.translatesLive },
@@ -368,6 +376,14 @@ struct SettingsView: View {
         .padding(.horizontal, 14)
         .padding(.vertical, 10)
         .frame(minHeight: 44)
+    }
+
+    private func mousePicker(_ value: String, _ set: @escaping (String) -> Void) -> some View {
+        Picker("", selection: Binding(get: { value }, set: set)) {
+            ForEach(["none", "middle", "x1", "x2"], id: \.self) { Text(l10n.t("settings.mouse.\($0)")).tag($0) }
+        }
+        .labelsHidden()
+        .frame(width: 180)
     }
 
     private func themePill(_ mode: ThemeMode, _ label: String) -> some View {

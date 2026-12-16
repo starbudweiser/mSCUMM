@@ -18,6 +18,7 @@ MODULE_OBJS := \
 	launcher.o \
 	massadd.o \
 	message.o \
+	mscumm-panel.o \
 	MetadataParser.o \
 	object.o \
 	options.o \

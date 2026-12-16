@@ -13,8 +13,8 @@ android {
         applicationId = "fr.stephan.mscumm"
         minSdk = 31
         targetSdk = 35
-        versionCode = 26040007
-        versionName = "1.0.5"
+        versionCode = 26040008
+        versionName = "1.0.6"
 
         ndk {
             abiFilters += listOf("arm64-v8a")

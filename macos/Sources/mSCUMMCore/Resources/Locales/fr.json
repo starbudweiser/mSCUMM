@@ -175,5 +175,13 @@
   "options.cd.add_image": "+ Image disque",
   "options.cd.detect": "Détecter",
   "settings.translation": "Traduction en direct",
-  "settings.translation.desc": "Traduit en français les jeux SCUMM en anglais, hors ligne"
+  "settings.translation.desc": "Traduit en français les jeux SCUMM et Sierra en anglais, hors ligne",
+  "settings.mouse.f5": "Bouton de souris pour F5",
+  "settings.mouse.f5.desc": "Ouvre le menu de sauvegarde du jeu",
+  "settings.mouse.panel": "Bouton de souris pour les réglages",
+  "settings.mouse.panel.desc": "Panneau des rendus en pleine partie, aussi avec ⌥G",
+  "settings.mouse.none": "Aucun",
+  "settings.mouse.middle": "Clic molette",
+  "settings.mouse.x1": "Bouton précédent",
+  "settings.mouse.x2": "Bouton suivant"
 }

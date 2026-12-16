@@ -514,6 +514,9 @@ public final class LibraryStore {
         iniDoc.setGlobal("speech_mute", value: metadata.defaultSpeechMute ? "true" : "false")
         let translator = metadata.translatesLive ? Paths.engineDataDir?.appendingPathComponent("mt").path : nil
         iniDoc.setGlobal("mscumm_mt_dir", value: translator ?? "")
+        iniDoc.setGlobal("mscumm_mouse_f5", value: metadata.buttonF5)
+        iniDoc.setGlobal("mscumm_mouse_panel", value: metadata.buttonPanel)
+        iniDoc.setGlobal("mscumm_ui_lang", value: L10n.shared.activeCode)
         iniDoc.setGlobal("original_gui", value: "false")
         iniDoc.setGlobal("originalsaveload", value: "false")
         if let romDir = mt32RomDir() {

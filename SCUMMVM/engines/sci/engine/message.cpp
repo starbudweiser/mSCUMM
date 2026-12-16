@@ -28,6 +28,8 @@
 #include "sci/engine/workarounds.h"
 #include "sci/util.h"
 #include "common/file.h"
+#include "common/mscumm_mt_loader.h"
+#include "common/ustr.h"
 
 namespace Sci {
 
@@ -313,6 +315,84 @@ bool MessageState::getRecord(CursorStack &stack, bool recurse, MessageRecord &re
 	}
 }
 
+Common::String MessageState::mscummTranslate(const Common::String &text) {
+	if (getSciVersion() < SCI_VERSION_2 || g_sci->getLanguage() != Common::EN_ANY)
+		return text;
+
+	if (!_mscummReady) {
+		_mscummReady = true;
+		Common::File file;
+		if (file.open("mscumm_fr.tsv")) {
+			while (!file.eos()) {
+				const Common::String line = file.readLine();
+				const size_t tab = line.findFirstOf('\t');
+				if (tab != Common::String::npos)
+					_mscummFrench[Common::String(line.c_str(), tab)] = Common::String(line.c_str() + tab + 1);
+			}
+		} else {
+			_mscummLive = MscummMT::load();
+		}
+	}
+
+	// Clé : le texte tel qu'extrait par dumpMSCUMM.
+	Common::String key;
+	int letters = 0;
+	for (uint i = 0; i < text.size(); ++i) {
+		const char c = text[i];
+		if (c == '\n')
+			key += "\\n";
+		else if (c == '\r')
+			key += "\\r";
+		else if (c == '\t')
+			key += ' ';
+		else
+			key += c;
+		letters += Common::isAlpha(c) ? 1 : 0;
+	}
+
+	Common::String french;
+	Common::StringMap::const_iterator it = _mscummFrench.find(key);
+	if (it != _mscummFrench.end()) {
+		french = it->_value;
+	} else {
+		// « | » : codes de police et de couleur, que le traducteur abîmerait.
+		if (!_mscummLive || letters < 2 || text.contains('|'))
+			return text;
+		Common::String flat = text;
+		for (uint i = 0; i < flat.size(); ++i)
+			if (flat[i] == '\n' || flat[i] == '\r' || flat[i] == '\t')
+				flat.setChar(' ', i);
+		french = MscummMT::translate(flat);
+		if (french.empty())
+			return text;
+		_mscummFrench[key] = french;
+	}
+
+	// UTF-8 vers la page de codes des polices (DOS 850), sauts de ligne rétablis.
+	const Common::U32String wide = french.decode(Common::kUtf8);
+	Common::String out;
+	for (uint i = 0; i < wide.size(); ++i) {
+		const uint32 c = wide[i];
+		if (c == '\\' && i + 1 < wide.size() && (wide[i + 1] == 'n' || wide[i + 1] == 'r'))
+			out += wide[++i] == 'n' ? '\n' : '\r';
+		else if (c == 0x2019)
+			out += '\'';
+		else if (c == 0x2026)
+			out += "...";
+		else if (c == 0x153 || c == 0x152)
+			out += c == 0x153 ? "oe" : "Oe";
+		else if (c == 0xAB || c == 0xBB || c == 0x201C || c == 0x201D)
+			out += '"';
+		else if (c == 0xA0 || c == 0x202F)
+			out += ' ';
+		else if (c < 0x80)
+			out += (char)c;
+		else
+			out += Common::U32String(wide.c_str() + i, 1).encode(Common::kDos850);
+	}
+	return out;
+}
+
 void MessageState::dumpMSCUMM(const Common::String &path) {
 	Common::DumpFile out;
 	if (!out.open(Common::Path(path, '/')))
@@ -381,7 +461,7 @@ int MessageState::nextMessage(reg_t buf) {
 
 	if (!buf.isNull()) {
 		if (getRecord(_cursorStack, true, record)) {
-			outputString(buf, processString(record.string, record.length));
+			outputString(buf, mscummTranslate(processString(record.string, record.length)));
 			_lastReturned = record.tuple;
 			_lastReturnedModule = _cursorStack.getModule();
 			_cursorStack.top().seq++;
@@ -412,7 +492,11 @@ int MessageState::messageSize(int module, MessageTuple &t) {
 
 	stack.init(module, t);
 	if (getRecord(stack, true, record))
+		{
+		if (getSciVersion() >= SCI_VERSION_2)
+			return mscummTranslate(processString(record.string, record.length)).size() + 1;
 		return record.length + 1;
+	}
 	else
 		return 0;
 }

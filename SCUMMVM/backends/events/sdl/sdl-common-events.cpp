@@ -137,7 +137,29 @@ bool SdlEventSource::handleMouseMotion(SDL_Event &ev, Common::Event &event) {
 	return processMouseEvent(event, ev.motion.x, ev.motion.y, ev.motion.xrel, ev.motion.yrel);
 }
 
+// mSCUMM : bouton de souris choisi dans l'appli pour F5 ou pour le panneau en jeu.
+static bool mscummMouseIs(const char *key, int button) {
+	if (!ConfMan.hasKey(key))
+		return false;
+	const Common::String name = ConfMan.get(key);
+	return (name == "middle" && button == SDL_BUTTON_MIDDLE)
+#if defined(SDL_BUTTON_X1)
+	       || (name == "x1" && button == SDL_BUTTON_X1)
+	       || (name == "x2" && button == SDL_BUTTON_X2)
+#endif
+	       ;
+}
+
 bool SdlEventSource::handleMouseButtonDown(SDL_Event &ev, Common::Event &event) {
+	if (mscummMouseIs("mscumm_mouse_f5", ev.button.button)) {
+		event.type = Common::EVENT_KEYDOWN;
+		event.kbd = Common::KeyState(Common::KEYCODE_F5, Common::ASCII_F5);
+		return true;
+	}
+	if (mscummMouseIs("mscumm_mouse_panel", ev.button.button)) {
+		event.type = Common::EVENT_MSCUMM_PANEL;
+		return true;
+	}
 	if (ev.button.button == SDL_BUTTON_LEFT)
 		event.type = Common::EVENT_LBUTTONDOWN;
 	else if (ev.button.button == SDL_BUTTON_RIGHT)
@@ -167,6 +189,13 @@ bool SdlEventSource::handleMouseButtonDown(SDL_Event &ev, Common::Event &event) 
 }
 
 bool SdlEventSource::handleMouseButtonUp(SDL_Event &ev, Common::Event &event) {
+	if (mscummMouseIs("mscumm_mouse_f5", ev.button.button)) {
+		event.type = Common::EVENT_KEYUP;
+		event.kbd = Common::KeyState(Common::KEYCODE_F5, Common::ASCII_F5);
+		return true;
+	}
+	if (mscummMouseIs("mscumm_mouse_panel", ev.button.button))
+		return false;
 	if (ev.button.button == SDL_BUTTON_LEFT)
 		event.type = Common::EVENT_LBUTTONUP;
 	else if (ev.button.button == SDL_BUTTON_RIGHT)

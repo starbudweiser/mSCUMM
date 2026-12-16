@@ -24,3 +24,11 @@
 - Publication : créditer Bergamot (MPL-2.0).
 - 1.0.5 (2026-12-16) : publie la traduction en direct et corrige la détection des jeux sur Mac (la liste du moteur, à trois colonnes, était ignorée).
 - 1.0.5 contient aussi : fenêtre d'options du jeu entière (boutons toujours visibles), retour à mSCUMM (plus au lanceur ScummVM) après un jeu ou une erreur, retrait des jeux dont le dossier a disparu.
+
+## Sierra (2026-12-16, après la 1.0.5, non publié)
+- Traduction SCI32 (fichier ou direct) et accents composés pour les polices sans accents : essayé en direct sur Gabriel Knight 1 (tablette). Qualité en direct inégale.
+- Traduction préparée de GK1 (10 981 textes) : `traduire.py … en.txt mscumm_fr.tsv gk1`, résultat dans `dev/work/traduction/gk1`.
+- Fenêtre de jeu Mac par défaut réduite (deux tiers de la hauteur d'écran).
+- Ensuite : PQ4 et GK2.
+- Mac : panneau en jeu (⌥G ou bouton de souris : rendus mSCUMM, scaler, shader, lissage, 4:3, plein écran, menu complet ScummVM) et F5 sur un bouton de souris (réglages). Choix du panneau valables pour la partie en cours. Non publié.
+- 1.0.6 (2026-12-17) : publie la traduction Sierra, la fenêtre de jeu réduite, le panneau en jeu et F5 à la souris.

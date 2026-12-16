@@ -70,6 +70,9 @@ public:
 private:
 	uint8 getCharHeight(uint16 chr) override;
 	SciSpan<const byte> getCharData(uint16 chr);
+	// mSCUMM : lettre accentuée absente de la police, composée sur sa lettre de base.
+	bool mscummAccent(uint16 chr, byte &base, int &accent) const;
+	bool mscummAccentPixel(uint16 base, int accent, int x, int y);
 
 	ResourceManager *_resMan;
 	GfxScreen *_screen;

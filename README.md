@@ -19,14 +19,17 @@ mSCUMM is a native macOS and Android frontend wrapping a personal build of Scumm
 - Moteur **ScummVM 2026.4.0** compilé nativement pour Apple Silicon (`arm64`, tous les moteurs stables) embarqué dans `mSCUMM.app`.
 - Détection récursive des jeux via le moteur intégré (`--detect`), lecture/écriture de `mscumm.ini`, reprise directe sur un emplacement de sauvegarde, réglages globaux et par jeu (OpenGL, pixels nets / CRT, 4:3, MT-32 / FluidSynth / AdLib).
 - Auto-détection au lancement, auto-scan immédiat dès la sélection d'un dossier et configuration automatique par jeu via la base de profils optimaux (`database/optimal-configs.json` : 32 titres exacts + 18 profils moteurs), avec bouton `Config auto`, optimisation globale et mise à jour distante de la base.
-- Rendu inédit **Gouache HDR + HD-2D Lumière Vivante** (`shaders/mscumm_hd2d.glsl`, intégré nativement au pipeline OpenGL de `SCUMMVM`) : dédithering chromatique directionnel, normales de surface, détection multi-sources de lumières émissives avec bloom, micro-parallaxe au curseur et profondeur de champ hors zone UI (`⌥G` en plein jeu).
+- Rendu inédit **Gouache HDR + HD-2D Lumière Vivante** (`shaders/mscumm_hd2d.glsl`, intégré nativement au pipeline OpenGL de `SCUMMVM`) : dédithering chromatique directionnel, normales de surface, détection multi-sources de lumières émissives avec bloom, micro-parallaxe au curseur et profondeur de champ hors zone UI (au choix dans le panneau en jeu).
 - Mises à jour automatiques vérifiées par signature Developer ID (GitHub Releases).
 
 - Révélateur d'objets cliquables pour les jeux SCUMM (`⌥O` sur Mac, bouton `Objets` sur la tablette).
 - Traduction française préparée d'avance pour les jeux SCUMM jusqu'à la version 6 (essayée sur *Maniac Mansion* et *Fate of Atlantis*) : un fichier `mscumm_fr.tsv` dans le dossier du jeu, produit avec `dev/tools/traduction/traduire.py` à partir de l'export ScummTR.
 
-- Traduction en direct, sur Mac et tablette : un jeu SCUMM en anglais sans `mscumm_fr.tsv` est traduit en français pendant la partie, hors ligne. La qualité reste inférieure à celle d'un fichier préparé. Elle s'active dans les réglages.
+- Traduction en direct, sur Mac et tablette : un jeu SCUMM ou Sierra (SCI32) en anglais sans `mscumm_fr.tsv` est traduit en français pendant la partie, hors ligne. La qualité reste inférieure à celle d'un fichier préparé. Elle s'active dans les réglages.
   Elle utilise [Bergamot](https://github.com/browsermt/bergamot-translator) et un modèle anglais-français de Mozilla (MPL-2.0). `dev/tools/traducteur` contient ce qu'il faut pour les compiler.
+
+- Jeux Sierra SCI32 : traduction préparée avec `traduire.py` à partir des textes extraits par le moteur (essayée sur *Gabriel Knight*), lettres accentuées dessinées par mSCUMM.
+- Sur Mac, en pleine partie : `⌥G` ou un bouton de souris ouvre les réglages (rendu mSCUMM, scaler, shader, lissage, 4:3, plein écran, menu complet de ScummVM), et un bouton de souris peut envoyer F5.
 
 ### Android — Huion Note E (Kotlin / Jetpack Compose + NDK `arm64-v8a`)
 - Mise à jour automatique depuis les releases GitHub.

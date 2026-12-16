@@ -25,6 +25,8 @@
 #include "sci/resource/resource.h"
 #include "sci/engine/vm_types.h"
 #include "common/stack.h"
+#include "common/hashmap.h"
+#include "common/hash-str.h"
 
 namespace Sci {
 
@@ -82,6 +84,11 @@ private:
 	bool getRecord(CursorStack &stack, bool recurse, MessageRecord &record);
 	void outputString(reg_t buf, const Common::String &str);
 	Common::String processString(const char *s, uint32 maxLength);
+	// mSCUMM : mscumm_fr.tsv, sinon traducteur en direct (jeux SCI32 en anglais).
+	Common::String mscummTranslate(const Common::String &text);
+	Common::StringMap _mscummFrench;
+	bool _mscummReady = false;
+	bool _mscummLive = false;
 	int hexDigitToWrongInt(char h);
 	bool stringHex(Common::String &outStr, const Common::String &inStr, uint &index);
 	bool stringLit(Common::String &outStr, const Common::String &inStr, uint &index);

@@ -19,6 +19,9 @@ JEUX = {
     "zakv2": "Zak McKracken (LucasArts, 1988), comédie de science-fiction",
     "atlantis": "Indiana Jones and the Fate of Atlantis (LucasArts, 1992), aventure archéologique",
     "monkey2": "Monkey Island 2 (LucasArts, 1991), comédie de pirates",
+    "gk1": "Gabriel Knight : Sins of the Fathers (Sierra, 1993), enquête surnaturelle à La Nouvelle-Orléans",
+    "gk2": "Gabriel Knight 2 : The Beast Within (Sierra, 1995), enquête sur des loups-garous en Bavière",
+    "pq4": "Police Quest IV : Open Season (Sierra, 1993), polar à Los Angeles",
 }
 
 CONSIGNE = (
@@ -33,6 +36,7 @@ VOCABULAIRE = {
     "maniacv1": "stamp = timbre ; uncanceled = non oblitéré ; grating = la grille ; doorbell = la sonnette ; "
     "package = le colis ; developer = révélateur ; tentacle = le Tentacule (masculin) ; Weird Ed = Ed le Dingue ; "
     "les jeunes se tutoient",
+    "gk1": "Schattenjäger reste tel quel ; Grace est l'assistante de Gabriel et ils se vouvoient ; narrateur au vouvoiement neutre",
     "atlantis": "orichalcum = orichalque ; whip = le fouet ; dig site = le site de fouilles ; Indy tutoie Sophia",
 }
 
@@ -67,7 +71,7 @@ def traduire(modele, tok, texte, jeu):
         consigne += f" Vocabulaire : {VOCABULAIRE[jeu]}."
     messages = [{"role": "user", "content": f"{consigne}\n\nTexte : {texte}"}]
     prompt = tok.apply_chat_template(messages, add_generation_prompt=True)
-    sortie = generate(modele, tok, prompt=prompt, max_tokens=120, verbose=False)
+    sortie = generate(modele, tok, prompt=prompt, max_tokens=400, verbose=False)
     sortie = sortie.strip().split("\n")[0].strip(" \"«»")
     return sortie.replace("’", "'").replace("…", "^").replace("\t", " ")
 
@@ -87,6 +91,12 @@ def normaliser(ligne):
     return ligne if re.search(r"[A-Za-z]{2}", ligne) else None
 
 
+def sources_sci(chemin):
+    """Extrait produit par mscumm_dump (jeux Sierra SCI32) : une clé par ligne, \\n et \\r échappés."""
+    lignes = open(chemin, encoding="cp850").read().splitlines()
+    return list(dict.fromkeys(l for l in lignes if re.search(r"[A-Za-z]{2}", l) and "|" not in l))
+
+
 def mettre_en_page(pages, coupe):
     """V1/V2 : recoupe chaque page en lignes, le surplus passe à la page suivante."""
     if not coupe:
@@ -102,6 +112,18 @@ def mettre_en_page(pages, coupe):
 def main():
     jeu = sys.argv[4]
     coupe = jeu.endswith(("v1", "v2"))
+    if jeu in ("gk1", "gk2", "pq4"):
+        modele, tok = load(sys.argv[1])
+        sources = sources_sci(sys.argv[2])
+        with open(sys.argv[3], "w", encoding="utf-8") as out:
+            for n, source in enumerate(sources, 1):
+                texte = re.sub(r"(\\[nr])+", " ", source).strip()
+                out.write(f"{source}\t{traduire(modele, tok, texte, jeu)}\n")
+                out.flush()
+                if n % 100 == 0:
+                    print(f"{n}/{len(sources)}", flush=True)
+        print("fini")
+        return
     modele, tok = load(sys.argv[1])
     lignes = open(sys.argv[2], encoding="cp1252").read().splitlines()
     cles = (normaliser(l) for l in lignes if not l.startswith(";;"))

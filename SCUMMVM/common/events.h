@@ -101,6 +101,8 @@ enum EventType {
 
 	EVENT_CUSTOM_BACKEND_HARDWARE = 28,
 	EVENT_DEBUGGER = 29,
+	/** mSCUMM : panneau des réglages en jeu. */
+	EVENT_MSCUMM_PANEL = 40,
 
 	/**
 	 * Additional mouse events, details in Event::mouse.

@@ -261,11 +261,78 @@ uint8 GfxFontFromResource::getHeight() {
 	return _fontHeight;
 }
 
+namespace {
+enum { kAcute, kGrave, kCircumflex, kDiaeresis, kCedilla };
+
+const struct {
+	byte chr, base, accent;
+} kMscummAccents[] = {
+	{0x82, 'e', kAcute}, {0x85, 'a', kGrave}, {0x83, 'a', kCircumflex}, {0x87, 'c', kCedilla},
+	{0x88, 'e', kCircumflex}, {0x89, 'e', kDiaeresis}, {0x8A, 'e', kGrave}, {0x8B, 'i', kDiaeresis},
+	{0x8C, 'i', kCircumflex}, {0x93, 'o', kCircumflex}, {0x96, 'u', kCircumflex}, {0x97, 'u', kGrave},
+	{0x81, 'u', kDiaeresis}, {0x90, 'E', kAcute}, {0xB7, 'A', kGrave}, {0x80, 'C', kCedilla},
+	{0xD4, 'E', kGrave}, {0xD2, 'E', kCircumflex}
+};
+} // End of anonymous namespace
+
+bool GfxFontFromResource::mscummAccent(uint16 chr, byte &base, int &accent) const {
+	if (chr < 0x80 || (chr < _numChars && _chars[chr].width && _chars[chr].height))
+		return false;
+	for (const auto &a : kMscummAccents) {
+		if (a.chr == chr && a.base < _numChars) {
+			base = a.base;
+			accent = a.accent;
+			return true;
+		}
+	}
+	return false;
+}
+
+// Pixel (x, y) du signe, y compté depuis le haut de la lettre de base.
+bool GfxFontFromResource::mscummAccentPixel(uint16 base, int accent, int x, int y) {
+	const int width = _chars[base].width, height = _chars[base].height;
+	SciSpan<const byte> data = getCharData(base);
+	const int bytesPerRow = (width + 7) / 8;
+	int top = -1, bottom = 0;
+	for (int row = 0; row < height; ++row) {
+		bool used = false;
+		for (int b = 0; b < bytesPerRow; ++b)
+			used |= data[row * bytesPerRow + b] != 0;
+		if (used) {
+			if (top < 0)
+				top = row;
+			bottom = row;
+		}
+	}
+	const int left = MAX(0, width / 2 - 2);
+	const int dx = x - left, dy = y - (accent == kCedilla ? bottom + 1 : MAX(0, top - 3));
+	switch (accent) {
+	case kAcute:
+		return (dy == 0 && dx == 2) || (dy == 1 && dx == 1);
+	case kGrave:
+		return (dy == 0 && dx == 0) || (dy == 1 && dx == 1);
+	case kCircumflex:
+		return (dy == 0 && dx == 1) || (dy == 1 && (dx == 0 || dx == 2));
+	case kDiaeresis:
+		return dy == 1 && (dx == 0 || dx == 2);
+	default:
+		return dy == 0 && dx == 1;
+	}
+}
+
 uint8 GfxFontFromResource::getCharWidth(uint16 chr) {
+	byte base;
+	int accent;
+	if (mscummAccent(chr, base, accent))
+		return _chars[base].width;
 	return chr < _numChars ? _chars[chr].width : 0;
 }
 
 uint8 GfxFontFromResource::getCharHeight(uint16 chr) {
+	byte base;
+	int accent;
+	if (mscummAccent(chr, base, accent))
+		return _chars[base].height;
 	return chr < _numChars ? _chars[chr].height : 0;
 }
 
@@ -280,6 +347,11 @@ SciSpan<const byte> GfxFontFromResource::getCharData(uint16 chr) {
 }
 
 void GfxFontFromResource::draw(uint16 chr, int16 top, int16 left, byte color, bool greyedOutput) {
+	byte base = 0;
+	int accent = -1;
+	const bool composed = mscummAccent(chr, base, accent);
+	if (composed)
+		chr = base;
 	if (chr >= _numChars) {
 		// SSCI silently ignores attempts to draw characters that do not exist
 		// in the font; for now, emit warnings if this happens, to learn if
@@ -315,12 +387,19 @@ void GfxFontFromResource::draw(uint16 chr, int16 top, int16 left, byte color, bo
 				}
 			}
 			b = b << 1;
+			if (composed && mscummAccentPixel(base, accent, x, y) && left + x < screenWidth && top + y < screenHeight)
+				_screen->putFontPixel(top, left + x, y, color);
 		}
 	}
 }
 
 #ifdef ENABLE_SCI32
 void GfxFontFromResource::drawToBuffer(uint16 chr, int16 top, int16 left, byte color, bool greyedOutput, byte *buffer, int16 bufWidth, int16 bufHeight) {
+	byte base = 0;
+	int accent = -1;
+	const bool composed = mscummAccent(chr, base, accent);
+	if (composed)
+		chr = base;
 	if (chr >= _numChars) {
 		// SSCI silently ignores attempts to draw characters that do not exist
 		// in the font; for now, emit warnings if this happens, to learn if
@@ -352,6 +431,8 @@ void GfxFontFromResource::drawToBuffer(uint16 chr, int16 top, int16 left, byte c
 				}
 			}
 			b = b << 1;
+			if (composed && mscummAccentPixel(base, accent, x, y) && left + x < bufWidth && top + y < bufHeight)
+				buffer[(top + y) * bufWidth + left + x] = color;
 		}
 	}
 }

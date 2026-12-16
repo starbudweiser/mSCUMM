@@ -903,8 +903,8 @@ bool SdlEventSource::handleKeyDown(SDL_Event &ev, Common::Event &event) {
 
 #if defined(USE_OPENGL) && !USE_FORCED_GLES
 	if (!ev.key.repeat && key == Common::KEYCODE_g && (event.kbd.flags & Common::KBD_ALT)) {
-		OpenGL::OpenGLGraphicsManager::cycleMSCUMMRenderModeLive();
-		return false;
+		event.type = Common::EVENT_MSCUMM_PANEL;
+		return true;
 	}
 #endif
 

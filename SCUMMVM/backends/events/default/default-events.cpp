@@ -19,6 +19,7 @@
  *
  */
 
+#include "gui/mscumm-panel.h"
 #include "common/scummsys.h"
 
 #if !defined(DISABLE_DEFAULT_EVENTMANAGER)
@@ -156,6 +157,14 @@ bool DefaultEventManager::pollEvent(Common::Event &event) {
 	case Common::EVENT_RBUTTONUP:
 		_mousePos = event.mouse;
 		_buttonState &= ~RBUTTON;
+		break;
+
+	case Common::EVENT_MSCUMM_PANEL:
+		GUI::runMSCUMMPanel();
+		if (_shouldQuit)
+			event.type = Common::EVENT_QUIT;
+		else if (_shouldReturnToLauncher)
+			event.type = Common::EVENT_RETURN_TO_LAUNCHER;
 		break;
 
 	case Common::EVENT_MAINMENU:

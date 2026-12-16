@@ -175,5 +175,13 @@
   "options.cd.add_image": "+ Disc image",
   "options.cd.detect": "Detect",
   "settings.translation": "Live translation",
-  "settings.translation.desc": "Translates English SCUMM games into French, offline"
+  "settings.translation.desc": "Translates English SCUMM and Sierra games into French, offline",
+  "settings.mouse.f5": "Mouse button for F5",
+  "settings.mouse.f5.desc": "Opens the game's save menu",
+  "settings.mouse.panel": "Mouse button for settings",
+  "settings.mouse.panel.desc": "In-game rendering panel, also with ⌥G",
+  "settings.mouse.none": "None",
+  "settings.mouse.middle": "Middle click",
+  "settings.mouse.x1": "Back button",
+  "settings.mouse.x2": "Forward button"
 }

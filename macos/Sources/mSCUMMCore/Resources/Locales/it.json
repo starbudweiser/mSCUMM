@@ -175,5 +175,13 @@
   "options.cd.add_image": "+ Immagine",
   "options.cd.detect": "Rileva",
   "settings.translation": "Traduzione in diretta",
-  "settings.translation.desc": "Traduce in francese i giochi SCUMM in inglese, offline"
+  "settings.translation.desc": "Traduce in francese i giochi SCUMM e Sierra in inglese, offline",
+  "settings.mouse.f5": "Pulsante del mouse per F5",
+  "settings.mouse.f5.desc": "Apre il menu di salvataggio del gioco",
+  "settings.mouse.panel": "Pulsante del mouse per le impostazioni",
+  "settings.mouse.panel.desc": "Pannello di resa in partita, anche con ⌥G",
+  "settings.mouse.none": "Nessuno",
+  "settings.mouse.middle": "Clic centrale",
+  "settings.mouse.x1": "Pulsante indietro",
+  "settings.mouse.x2": "Pulsante avanti"
 }

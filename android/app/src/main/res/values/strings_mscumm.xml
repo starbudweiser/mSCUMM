@@ -123,5 +123,5 @@
     <string name="mscumm_update_failed">Update failed</string>
     <string name="mscumm_hud_objects">Objects</string>
     <string name="mscumm_translation_title">Live translation</string>
-    <string name="mscumm_translation_desc">Translates English SCUMM games into French, offline</string>
+    <string name="mscumm_translation_desc">Translates English SCUMM and Sierra games into French, offline</string>
 </resources>

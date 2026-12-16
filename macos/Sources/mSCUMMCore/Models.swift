@@ -277,6 +277,11 @@ public struct AppMetadataFile: Codable, Sendable {
     /// Traduction en direct des jeux en anglais ; absente : activée si le Mac est en français.
     public var liveTranslation: Bool?
     public var translatesLive: Bool { liveTranslation ?? (Locale.preferredLanguages.first?.hasPrefix("fr") ?? false) }
+    /// Boutons de souris en jeu : "none", "middle", "x1" (précédent) ou "x2" (suivant).
+    public var mouseF5: String?
+    public var mousePanel: String?
+    public var buttonF5: String { mouseF5 ?? "middle" }
+    public var buttonPanel: String { mousePanel ?? "x1" }
     public var autoDetectOnLaunch: Bool = true
     public var autoConfigureOnDetect: Bool = true
     public var perGame: [String: GameMetadata] = [:]

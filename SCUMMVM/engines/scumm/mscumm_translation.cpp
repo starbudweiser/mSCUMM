@@ -1,11 +1,11 @@
 /* mSCUMM — traduction préparée : mscumm_fr.tsv dans le dossier du jeu (GPL-3.0). */
 
 #include "common/file.h"
+#include "common/mscumm_mt_loader.h"
 #include "common/tokenizer.h"
 #include "common/ustr.h"
 #include "common/util.h"
 
-#include "scumm/mscumm_mt_loader.h"
 #include "scumm/scumm.h"
 
 namespace Scumm {
@@ -147,7 +147,7 @@ Common::String translateLive(const Common::String &key, bool v2) {
 		const bool code = i + 3 < key.size() && key[i] == '\\' && key[i + 1] == '0' && key[i + 2] == '0';
 		if (i == key.size() || (code && key[i + 3] == '3')) {
 			if (!page.empty()) {
-				Common::String french = Scumm::MscummMT::translate(soften(page));
+				Common::String french = MscummMT::translate(soften(page));
 				if (french.empty())
 					return Common::String();
 				if (name && french.lastChar() == '.')
