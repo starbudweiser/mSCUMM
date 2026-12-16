@@ -1293,7 +1293,14 @@ protected:
 	// mSCUMM : textes traduits d'avance (mscumm_fr.tsv).
 	void loadMSCUMMTranslation();
 	const byte *mscummTranslate(const byte *msg);
+	/** Texte traduit (codage du jeu) vers Unicode, pour l'interface. */
+	Common::U32String mscummDecode(const Common::String &text) const;
 	Common::StringMap _mscummTranslation;
+	Common::Array<byte> _mscummBuffers[4];
+	uint _mscummBuffer = 0;
+public:
+	bool isMSCUMMTranslated() const { return !_mscummTranslation.empty(); }
+protected:
 	const byte *getObjOrActorNameUntranslated(int obj);
 	const byte *getObjOrActorName(int obj);		 // these three..
 	void setObjectName(int obj);

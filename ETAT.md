@@ -14,3 +14,4 @@
 - [x] Version 1.0.1 (2026-12-16) : sous-moteur `monkey4`, dialogues ScummVM Flat Round Doux, option Menus Modernes / Origine, clavier AZERTY, rendus HD-2D / Gouache ajustés, plein écran 4:3 avec HUD, correctifs multi-CD SCI / ISO. Reprise du développement avec Claude Code.
 - [x] Version 1.0.2 (2026-12-16) : révélateur d'objets cliquables (SCUMM), shaders Gouache / HD-2D portés de mDOSBOX, mise à jour automatique Android, correctifs thèmes des menus ScummVM et ROM MT-32 sur Mac.
 - [x] Version 1.0.3 (2026-12-16) : traduction préparée en français pour les jeux SCUMM V1/V2 (essai sur Maniac Mansion).
+- [x] Version 1.0.4 (2026-12-16) : traduction préparée étendue aux jeux SCUMM V3 à V6, lettres accentuées composées ; doublage des voix abandonné.

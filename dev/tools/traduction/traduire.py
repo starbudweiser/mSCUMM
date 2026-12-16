@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """Traduit l'export ScummTR d'un jeu en mscumm_fr.tsv, avec un modèle local (mlx-lm).
 
-Usage : calcul-lourd "<venv>/bin/python" traduire.py <modèle> <export.txt> <mscumm_fr.tsv>
+Usage : calcul-lourd "<venv>/bin/python" traduire.py <modèle> <export.txt> <mscumm_fr.tsv> <jeu>
+<jeu> : identifiant ScummTR (maniacv1, atlantis…).
 """
 import re
 import sys
@@ -9,25 +10,39 @@ import textwrap
 
 from mlx_lm import generate, load
 
-LARGEUR, LIGNES = 38, 2  # zone de dialogue des jeux SCUMM V1/V2
+LARGEUR, LIGNES = 38, 2  # zone de dialogue des jeux SCUMM V1/V2 ; les suivants coupent seuls
+
+JEUX = {
+    "maniacv1": "Maniac Mansion (LucasArts, 1987), comédie d'horreur avec des adolescents",
+    "maniacv2": "Maniac Mansion (LucasArts, 1987), comédie d'horreur avec des adolescents",
+    "zakv1": "Zak McKracken (LucasArts, 1988), comédie de science-fiction",
+    "zakv2": "Zak McKracken (LucasArts, 1988), comédie de science-fiction",
+    "atlantis": "Indiana Jones and the Fate of Atlantis (LucasArts, 1992), aventure archéologique",
+    "monkey2": "Monkey Island 2 (LucasArts, 1991), comédie de pirates",
+}
 
 CONSIGNE = (
-    "Tu traduis en français le jeu d'aventure humoristique Maniac Mansion (LucasArts, 1987). "
-    "Garde les noms propres (Dave, Sandy, Dr Fred, Edna, Ed, Ted). Ton naturel, familier, drôle, "
-    "répliques courtes. Les jeunes se tutoient. Si le texte est un nom d'objet, réponds par le "
+    "Tu traduis en français le jeu d'aventure {jeu}. "
+    "Garde les noms propres. Ton naturel, vivant, "
+    "répliques courtes. Si le texte est un nom d'objet, réponds par le "
     "nom avec son article (ex. : « front door » devient « la porte d'entrée »). "
-    "Vocabulaire : stamp = timbre ; uncanceled = non oblitéré ; grating = la grille ; "
-    "doorbell = la sonnette ; package = le colis ; developer = révélateur ; "
-    "tentacle = le Tentacule (masculin) ; Weird Ed = Ed le Dingue. "
     "Réponds uniquement par la traduction, sans guillemets ni commentaire."
 )
 
-# Verbes de Maniac Mansion : colonnes étroites, longueurs comptées.
+VOCABULAIRE = {
+    "maniacv1": "stamp = timbre ; uncanceled = non oblitéré ; grating = la grille ; doorbell = la sonnette ; "
+    "package = le colis ; developer = révélateur ; tentacle = le Tentacule (masculin) ; Weird Ed = Ed le Dingue ; "
+    "les jeunes se tutoient",
+    "atlantis": "orichalcum = orichalque ; whip = le fouet ; dig site = le site de fouilles ; Indy tutoie Sophia",
+}
+
+# Verbes imposés : colonnes étroites, longueurs comptées.
 VERBES = {
     "Push": "Pousse", "Pull": "Tire", "Give": "Donne", "Open": "Ouvrir", "Close": "Fermer",
     "Read": "Lire", "Walk to": "Aller à", "Pick up": "Prendre", "What is": "Voir",
     "Unlock": "Déverr.", "New kid": "Perso", "Use": "Utilise", "Turn on": "Allumer",
     "Turn off": "Eteindre", "Fix": "Réparer",
+    "Look at": "Examiner", "Talk to": "Parler",
 }
 
 
@@ -46,16 +61,36 @@ def ajuster(source, fr):
     return fr
 
 
-def traduire(modele, tok, texte):
-    messages = [{"role": "user", "content": f"{CONSIGNE}\n\nTexte : {texte}"}]
+def traduire(modele, tok, texte, jeu):
+    consigne = CONSIGNE.format(jeu=JEUX.get(jeu, jeu))
+    if jeu in VOCABULAIRE:
+        consigne += f" Vocabulaire : {VOCABULAIRE[jeu]}."
+    messages = [{"role": "user", "content": f"{consigne}\n\nTexte : {texte}"}]
     prompt = tok.apply_chat_template(messages, add_generation_prompt=True)
     sortie = generate(modele, tok, prompt=prompt, max_tokens=120, verbose=False)
     sortie = sortie.strip().split("\n")[0].strip(" \"«»")
     return sortie.replace("’", "'").replace("…", "^").replace("\t", " ")
 
 
-def mettre_en_page(pages):
-    """Recoupe chaque page en lignes ; le surplus passe à la page suivante."""
+def normaliser(ligne):
+    """Clé d'un texte, identique à celle que calcule le moteur. None : non traduisible."""
+    # Codes de tête (voix, animation) : le moteur les garde de son côté.
+    ligne = re.sub(r"^(\\255\\(010|009)\\\d{3}\\\d{3})+", "", ligne)
+    ligne = ligne.replace("\\255\\001", "\\001").replace("\\255\\003", "\\003")
+    if "\\255" in ligne:  # variables, sons en cours de phrase
+        return None
+    codes = [int(c) for c in re.findall(r"\\(\d{3})", ligne)]
+    if any(c >= 32 for c in codes) or not ligne.isascii():
+        return None
+    ligne = re.sub(r"\\(?!001|003)\d{3}", " ", ligne.replace("@", ""))
+    ligne = re.sub(r" +", " ", ligne).strip()
+    return ligne if re.search(r"[A-Za-z]{2}", ligne) else None
+
+
+def mettre_en_page(pages, coupe):
+    """V1/V2 : recoupe chaque page en lignes, le surplus passe à la page suivante."""
+    if not coupe:
+        return "\\003".join(pages)
     resultat = []
     for page in pages:
         lignes = textwrap.wrap(page, LARGEUR) or [""]
@@ -65,18 +100,20 @@ def mettre_en_page(pages):
 
 
 def main():
+    jeu = sys.argv[4]
+    coupe = jeu.endswith(("v1", "v2"))
     modele, tok = load(sys.argv[1])
     lignes = open(sys.argv[2], encoding="cp1252").read().splitlines()
-    sources = list(dict.fromkeys(l for l in lignes if l and not l.startswith(";;")))
+    cles = (normaliser(l) for l in lignes if not l.startswith(";;"))
+    sources = list(dict.fromkeys(c for c in cles if c))
     with open(sys.argv[3], "w", encoding="utf-8") as out:
         for n, source in enumerate(sources, 1):
-            # Codes (variables, noms) et textes sans lettres : laissés tels quels.
-            codes = set(re.findall(r"\\(\d{3})", source))
-            if codes - {"001", "003"} or not re.search(r"[A-Za-z]{2}", source):
-                continue
             pages = [p.replace("\\001", " ").replace("^", "...").strip() for p in source.split("\\003")]
-            fr = mettre_en_page([traduire(modele, tok, p) if p else "" for p in pages])
-            out.write(f"{source.replace('@', '').rstrip()}\t{ajuster(source, fr)}\n")
+            if source in VERBES:
+                fr = VERBES[source]
+            else:
+                fr = ajuster(source, mettre_en_page([traduire(modele, tok, p, jeu) if p else "" for p in pages], coupe))
+            out.write(f"{source}\t{fr}\n")
             out.flush()
             if n % 100 == 0:
                 print(f"{n}/{len(sources)}", flush=True)

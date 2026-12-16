@@ -1977,11 +1977,12 @@ void ScummEngine_v7::setupScumm(const Common::Path &macResourceFile) {
 #endif
 
 void ScummEngine::setupCharsetRenderer(const Common::Path &macFontFile) {
+	loadMSCUMMTranslation();
+
 	if (_game.version <= 2) {
 		if (_game.platform == Common::kPlatformNES)
 			_charset = new CharsetRendererNES(this);
 		else
-			loadMSCUMMTranslation();
 			_charset = new CharsetRendererV2(this, _mscummTranslation.empty() ? _language : Common::FR_FRA);
 	} else if (_game.version == 3) {
 #ifdef USE_RGB_COLOR

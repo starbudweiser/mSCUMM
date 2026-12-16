@@ -457,12 +457,135 @@ int CharsetRendererCommon::getFontHeight() const {
 	}
 }
 
+// mSCUMM : les polices anglaises n'ont pas tous les accents français (page 850).
+namespace {
+enum Mark { kGrave, kAcute, kCircumflex, kDiaeresis, kCedilla };
+struct Composed {
+	byte chr, base;
+	Mark mark;
+};
+const Composed kComposed[] = {
+	{0x82, 'e', kAcute}, {0x88, 'e', kCircumflex}, {0x85, 'a', kGrave}, {0x83, 'a', kCircumflex}, {0x87, 'c', kCedilla}, {0x8A, 'e', kGrave},
+	{0x89, 'e', kDiaeresis}, {0x8B, 'i', kDiaeresis}, {0x8C, 'i', kCircumflex}, {0x93, 'o', kCircumflex},
+	{0x97, 'u', kGrave}, {0x96, 'u', kCircumflex}
+};
+
+const Composed *findComposed(const byte *font, uint16 chr) {
+	const uint16 count = READ_LE_UINT16(font + 2);
+	if (chr < count && READ_LE_UINT32(font + chr * 4 + 4))
+		return nullptr; // la police a déjà le caractère
+	for (const Composed &c : kComposed)
+		if (c.chr == chr && c.base < count && READ_LE_UINT32(font + c.base * 4 + 4))
+			return &c;
+	return nullptr;
+}
+} // End of anonymous namespace
+
+bool CharsetRendererClassic::composeGlyph(uint16 chr) {
+	const Composed *c = findComposed(_fontPtr, chr);
+	if (!c)
+		return false;
+
+	const byte *src = _fontPtr + READ_LE_UINT32(_fontPtr + c->base * 4 + 4);
+	const int w = src[0], h = src[1], bpp = _fontPtr[0];
+	if (w <= 0 || h <= 0 || bpp <= 0)
+		return false;
+
+	// Lecture des pixels : bits de poids fort d'abord, sans remplissage entre les lignes.
+	Common::Array<byte> pixels;
+	pixels.resize(w * h);
+	const byte *data = src + 4;
+	for (int i = 0, bit = 0; i < w * h; ++i, bit += bpp) {
+		int value = 0;
+		for (int b = 0; b < bpp; ++b)
+			value = (value << 1) | ((data[(bit + b) >> 3] >> (7 - ((bit + b) & 7))) & 1);
+		pixels[i] = value;
+	}
+
+	int skip = 0;
+	if (c->base == 'i') {
+		// Le point du i laisse la place à l'accent : on saute jusqu'à la première ligne vide, puis après.
+		int y = 0;
+		auto empty = [&](int row) {
+			for (int x = 0; x < w; ++x)
+				if (pixels[row * w + x])
+					return false;
+			return true;
+		};
+		while (y < h && !empty(y))
+			++y;
+		while (y < h && empty(y))
+			++y;
+		if (y < h)
+			skip = y;
+	}
+
+	const bool below = c->mark == kCedilla;
+	const int above = below ? 0 : 3;
+	const int rows = h - skip + (below ? 2 : above);
+	Common::Array<byte> out;
+	out.resize(w * rows);
+	Common::fill(out.begin(), out.end(), 0);
+	for (int y = skip; y < h; ++y)
+		for (int x = 0; x < w; ++x)
+			out[(y - skip + above) * w + x] = pixels[y * w + x];
+
+	const int mid = MAX(0, (w - 1) / 2);
+	auto dot = [&](int x, int y) {
+		out[y * w + CLIP(x, 0, w - 1)] = 1;
+	};
+	switch (c->mark) {
+	case kGrave:
+		dot(mid - 1, 0);
+		dot(mid, 1);
+		break;
+	case kAcute:
+		dot(mid + 1, 0);
+		dot(mid, 1);
+		break;
+	case kCircumflex:
+		dot(mid, 0);
+		dot(mid - 1, 1);
+		dot(mid + 1, 1);
+		break;
+	case kDiaeresis:
+		dot(mid - 1, 0);
+		dot(mid + 1, 0);
+		break;
+	case kCedilla:
+		dot(mid, h - skip);
+		dot(mid - 1, h - skip + 1);
+		break;
+	}
+
+	_composed.resize(4 + (w * rows * bpp + 7) / 8);
+	Common::fill(_composed.begin(), _composed.end(), 0);
+	_composed[0] = w;
+	_composed[1] = rows;
+	_composed[2] = src[2];
+	// Le haut du dessin monte de la hauteur de l'accent (et descend du point retiré).
+	_composed[3] = (byte)((signed char)src[3] - above + skip);
+	for (int i = 0, bit = 0; i < w * rows; ++i)
+		for (int b = bpp - 1; b >= 0; --b, ++bit)
+			if ((out[i] >> b) & 1)
+				_composed[4 + (bit >> 3)] |= 1 << (7 - (bit & 7));
+	return true;
+}
+
 // do spacing for variable width old-style font
 int CharsetRendererClassic::getCharWidth(uint16 chr) const {
 	int spacing = 0;
 
 	if (_vm->_useCJKMode && chr >= 0x80)
 		return _vm->_2byteWidth / 2;
+
+	if (_vm->isMSCUMMTranslated()) {
+		const Composed *c = findComposed(_fontPtr, chr);
+		if (c)
+			chr = c->base;
+		if (chr >= READ_LE_UINT16(_fontPtr + 2))
+			return 0;
+	}
 
 	int offs = READ_LE_UINT32(_fontPtr + chr * 4 + 4);
 	if (offs)
@@ -1363,11 +1486,17 @@ bool CharsetRendererClassic::prepareDraw(uint16 chr) {
 		setShadowMode(kNoShadowType);
 	}
 
-	uint32 charOffs = READ_LE_UINT32(_fontPtr + chr * 4 + 4);
-	assert(charOffs < 0x14000);
-	if (!charOffs)
-		return false;
-	_charPtr = _fontPtr + charOffs;
+	if (_vm->isMSCUMMTranslated() && composeGlyph(chr)) {
+		_charPtr = &_composed[0];
+	} else {
+		if (_vm->isMSCUMMTranslated() && chr >= READ_LE_UINT16(_fontPtr + 2))
+			return false;
+		uint32 charOffs = READ_LE_UINT32(_fontPtr + chr * 4 + 4);
+		assert(charOffs < 0x14000);
+		if (!charOffs)
+			return false;
+		_charPtr = _fontPtr + charOffs;
+	}
 
 	_width = _origWidth = _charPtr[0];
 	_height = _origHeight = _charPtr[1];
