@@ -120,6 +120,7 @@ struct ScanSheetView: View {
                         .background(FRD.control, in: RoundedRectangle(cornerRadius: FRD.radiusControl, style: .continuous))
                 }
                 .buttonStyle(.plain)
+                .keyboardShortcut(.cancelAction)
 
                 Button {
                     store.commitSelectedDetectedGames()
@@ -132,6 +133,7 @@ struct ScanSheetView: View {
                         .background(FRD.accent, in: RoundedRectangle(cornerRadius: FRD.radiusControl, style: .continuous))
                 }
                 .buttonStyle(.plain)
+                .keyboardShortcut(.defaultAction)
                 .disabled(selectableCount == 0)
                 .opacity(selectableCount == 0 ? 0.45 : 1)
             }

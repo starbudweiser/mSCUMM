@@ -5,11 +5,11 @@ struct GameListView: View {
     @Bindable var store = LibraryStore.shared
     var l10n = L10n.shared
     @Environment(\.colorScheme) private var colorScheme
+    @FocusState private var searchFocused: Bool
 
     private var isDark: Bool { colorScheme == .dark }
 
-    private var countLabel: String {
-        let n = store.filteredGames.count
+    private func countLabel(_ n: Int) -> String {
         if n == 0 { return l10n.t("library.count.zero") }
         if n == 1 { return l10n.t("library.count.one") }
         return l10n.f("library.count.many", n)
@@ -24,14 +24,17 @@ struct GameListView: View {
     }
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 12) {
+        // Filtre et tri calculés une seule fois par rendu.
+        let shown = store.filteredGames
+        let selectedTarget = store.selectedTarget
+        return VStack(alignment: .leading, spacing: 12) {
             // En-tête
             HStack(alignment: .center, spacing: 10) {
                 HStack(alignment: .firstTextBaseline, spacing: 8) {
                     Text(l10n.t("library.title"))
                         .font(.system(size: 17, weight: .bold))
                         .foregroundStyle(FRD.text)
-                    Text(countLabel)
+                    Text(countLabel(shown.count))
                         .font(.system(size: 12.5).monospacedDigit())
                         .foregroundStyle(FRD.textMuted)
                 }
@@ -46,6 +49,7 @@ struct GameListView: View {
                         .font(.system(size: 13))
                         .foregroundStyle(FRD.textMuted)
                     TextField(l10n.t("library.search"), text: $store.searchText)
+                        .focused($searchFocused)
                         .textFieldStyle(.plain)
                         .font(.system(size: 13))
                         .foregroundStyle(FRD.text)
@@ -58,7 +62,14 @@ struct GameListView: View {
                                 .foregroundStyle(FRD.textMuted)
                         }
                         .buttonStyle(.plain)
+                        .accessibilityLabel(l10n.t("a11y.clear"))
                     }
+                    // ⌘F place le curseur dans la recherche.
+                    Button("") { searchFocused = true }
+                        .keyboardShortcut("f", modifiers: .command)
+                        .opacity(0)
+                        .frame(width: 0, height: 0)
+                        .accessibilityHidden(true)
                 }
                 .padding(.horizontal, 14)
                 .frame(height: 36)
@@ -84,7 +95,7 @@ struct GameListView: View {
             // Contenu : vide, aucun résultat, liste ou grille
             if store.games.isEmpty {
                 emptyState
-            } else if store.filteredGames.isEmpty {
+            } else if shown.isEmpty {
                 Spacer()
                 Text(l10n.t("library.no_match"))
                     .font(.system(size: 13))
@@ -95,14 +106,14 @@ struct GameListView: View {
                 ScrollView {
                     if store.viewMode == .list {
                         LazyVStack(spacing: 4) {
-                            ForEach(store.filteredGames) { game in
-                                gameRow(game)
+                            ForEach(shown) { game in
+                                gameRow(game, selected: selectedTarget == game.target)
                             }
                         }
                     } else {
                         LazyVGrid(columns: [GridItem(.flexible(), spacing: 8), GridItem(.flexible(), spacing: 8)], spacing: 8) {
-                            ForEach(store.filteredGames) { game in
-                                gameGridCard(game)
+                            ForEach(shown) { game in
+                                gameGridCard(game, selected: selectedTarget == game.target)
                             }
                         }
                     }
@@ -114,7 +125,7 @@ struct GameListView: View {
             VStack(spacing: 6) {
                 Rectangle().fill(FRD.border).frame(height: 0.5)
                 HStack {
-                    Text(l10n.f("library.footer.shown", store.filteredGames.count, store.games.count))
+                    Text(l10n.f("library.footer.shown", shown.count, store.games.count))
                         .monospacedDigit()
                     Spacer()
                     Text(l10n.t("library.footer.arch"))
@@ -157,8 +168,7 @@ struct GameListView: View {
         .buttonStyle(.plain)
     }
 
-    private func gameRow(_ game: ScummGame) -> some View {
-        let selected = store.selectedGame?.target == game.target
+    private func gameRow(_ game: ScummGame, selected: Bool) -> some View {
         let savesCount = store.savesByTarget[game.target]?.count ?? 0
         let subParts = [
             game.platform.uppercased(),
@@ -216,8 +226,7 @@ struct GameListView: View {
         }
     }
 
-    private func gameGridCard(_ game: ScummGame) -> some View {
-        let selected = store.selectedGame?.target == game.target
+    private func gameGridCard(_ game: ScummGame, selected: Bool) -> some View {
         return Button {
             store.selectedTarget = game.target
         } label: {

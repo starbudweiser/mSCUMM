@@ -120,4 +120,19 @@ final class mSCUMMCoreTests: XCTestCase {
         XCTAssertEqual(overrides.talkspeed, 60)
         XCTAssertEqual(overrides.enableGS, true)
     }
+
+    func testIniSerializeRejectsInjectedLines() {
+        var doc = ScummIniDocument()
+        doc.setGlobal("shader", value: "x\n[evil]\nextrapath=/tmp")
+        let reparsed = ScummIniDocument.parse(doc.serialize())
+        XCTAssertNil(reparsed.sections["evil"])
+    }
+
+    func testOldMetadataStillDecodes() throws {
+        let json = #"{"gamesDir":"/Games","perGame":{"a":{"isFavorite":true,"playtimeSeconds":5}}}"#
+        let m = try JSONDecoder().decode(AppMetadataFile.self, from: Data(json.utf8))
+        XCTAssertEqual(m.gamesDir, "/Games")
+        XCTAssertEqual(m.perGame["a"]?.isFavorite, true)
+        XCTAssertTrue(m.defaultSubtitles)
+    }
 }

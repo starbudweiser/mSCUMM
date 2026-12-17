@@ -59,7 +59,9 @@ public final class Updater {
     public func tick(busy: Bool) {
         guard !Paths.isDev else { return }
         let last = UserDefaults.standard.object(forKey: "updateLastCheck") as? Date ?? .distantPast
-        if state == .idle || state == .upToDate, Date().timeIntervalSince(last) > interval, autoUpdate {
+        var retryable = state == .idle || state == .upToDate
+        if case .failed = state { retryable = true }
+        if retryable, Date().timeIntervalSince(last) > interval, autoUpdate {
             Task { await check() }
         }
         if autoUpdate, !busy, case .available = state {
@@ -95,12 +97,19 @@ public final class Updater {
             assetURL = url
             state = .available(version: tag.trimmingCharacters(in: CharacterSet(charactersIn: "vV")))
         } catch {
+            UserDefaults.standard.set(Date(), forKey: "updateLastCheck")
             state = .failed(error.localizedDescription)
         }
     }
 
     public func install(busy: Bool) async {
         guard case .available(let ver) = state, let url = assetURL, !busy else { return }
+        let appPath = Bundle.main.bundlePath
+        let parent = (appPath as NSString).deletingLastPathComponent
+        if appPath.contains("/AppTranslocation/") || !FileManager.default.isWritableFile(atPath: parent) {
+            state = .failed("Déplace mSCUMM dans le dossier Applications pour la mise à jour automatique.")
+            return
+        }
         state = .downloading
         do {
             let work = FileManager.default.temporaryDirectory.appendingPathComponent("mSCUMM-update-\(UUID().uuidString)")
@@ -150,7 +159,18 @@ public final class Updater {
         let body = """
         #!/bin/sh
         while kill -0 \(ProcessInfo.processInfo.processIdentifier) 2>/dev/null; do sleep 0.3; done
-        rm -rf "\(target)" && /usr/bin/ditto "\(new.path)" "\(target)" && /usr/bin/open -g "\(target)"
+        # Copie à côté, puis échange : l'ancienne app n'est retirée qu'une fois la nouvelle en place.
+        if /usr/bin/ditto "\(new.path)" "\(target).new"; then
+            if mv "\(target)" "\(target).old" && mv "\(target).new" "\(target)"; then
+                rm -rf "\(target).old"
+            else
+                mv "\(target).old" "\(target)" 2>/dev/null
+                rm -rf "\(target).new"
+            fi
+        else
+            rm -rf "\(target).new"
+        fi
+        /usr/bin/open -g "\(target)"
         rm -rf "\(work.path)"
         """
         try body.write(to: script, atomically: true, encoding: .utf8)

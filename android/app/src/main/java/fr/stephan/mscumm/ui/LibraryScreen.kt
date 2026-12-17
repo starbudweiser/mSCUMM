@@ -21,6 +21,7 @@ import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.*
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -70,7 +71,7 @@ fun LibraryScreen(
     var engineFilter by remember { mutableStateOf<EngineCategory?>(null) }
     var gridMode by remember { mutableStateOf(false) }
     var query by remember { mutableStateOf("") }
-    var selectedTarget by remember(games) { mutableStateOf(games.firstOrNull()?.target) }
+    var selectedTarget by rememberSaveable { mutableStateOf<String?>(null) }
     var cdPickerMode by remember { mutableStateOf<Boolean?>(null) } // null = closed, true = pick image, false = pick folder
 
     val filtered = remember(games, sideTab, engineFilter, query) {

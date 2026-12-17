@@ -1,0 +1,15 @@
+{
+  "nom": "mSCUMM",
+  "lettre": 0,
+  "accent": "#17803a",
+  "version": "1.0.9",
+  "date": ["17 décembre 2026", "December 17, 2026"],
+  "collection": "DESKTOP MAC TOOLKIT",
+  "auteurs": "Starbudweiser & Claude Code",
+  "licence": "GPL-3.0",
+  "depot": "github.com/starbudweiser/mSCUMM",
+  "icone": "../../../assets/AppIcon-1024.png",
+  "img": "../img",
+  "sortie": "../pdf",
+  "documents": ["guide"]
+}

@@ -37,14 +37,19 @@ public struct ScummIniDocument: Sendable {
         return ScummIniDocument(sectionOrder: order, sections: map)
     }
 
+    /// Une valeur ne peut jamais ouvrir une nouvelle ligne ni une nouvelle section dans l'ini.
+    private static func clean(_ t: String) -> String {
+        t.replacingOccurrences(of: "\n", with: " ").replacingOccurrences(of: "\r", with: " ")
+    }
+
     public func serialize() -> String {
         var lines: [String] = []
         for sec in sectionOrder {
             guard let kv = sections[sec] else { continue }
-            lines.append("[\(sec)]")
+            lines.append("[\(Self.clean(sec))]")
             for key in kv.keys.sorted() {
                 if let val = kv[key], !val.isEmpty {
-                    lines.append("\(key)=\(val)")
+                    lines.append("\(Self.clean(key))=\(Self.clean(val))")
                 }
             }
             lines.append("")

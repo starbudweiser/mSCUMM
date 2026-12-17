@@ -486,7 +486,9 @@ void ScummEngine_v2::redrawV2Inventory() {
 		strncpy((char *)msg, (const char *)tmp, maxChars);
 
 		// Draw it
+		_mscummSkipNext = isMSCUMMTranslated(); // le nom est déjà traduit
 		drawString(1, msg);
+		_mscummSkipNext = false;
 	}
 
 

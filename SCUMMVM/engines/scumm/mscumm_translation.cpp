@@ -32,7 +32,8 @@ Common::String encode(const Common::String &utf8, bool v2) {
 	Common::String out;
 	for (uint i = 0; i < text.size(); ++i) {
 		const uint32 c = text[i];
-		if (c == '\\' && i + 3 < text.size() && text[i + 1] == '0' && text[i + 2] == '0') {
+		if (c == '\\' && i + 3 < text.size() && text[i + 1] == '0' && text[i + 2] == '0' &&
+		    (text[i + 3] == '1' || text[i + 3] == '2' || text[i + 3] == '3' || text[i + 3] == '8' || text[i + 3] == '9')) {
 			out += (char)0xFF;
 			out += (char)(text[i + 3] - '0');
 			i += 3;
@@ -192,6 +193,8 @@ void ScummEngine::loadMSCUMMTranslation() {
 		const size_t tab = line.findFirstOf('\t');
 		if (tab == Common::String::npos)
 			continue;
+		if (tab + 1 >= line.size())
+			continue; // valeur vide : le texte disparaîtrait
 		_mscummTranslation[Common::String(line.c_str(), tab)] =
 		    encode(Common::String(line.c_str() + tab + 1), _game.version <= 2);
 	}
@@ -241,11 +244,15 @@ const byte *ScummEngine::mscummTranslate(const byte *msg) {
 		if (!_mscummLive || letters < 2)
 			return msg;
 		const Common::String french = translateLive(key, _game.version <= 2);
-		if (french.empty())
-			return msg;
-		_mscummTranslation[key] = encode(french, _game.version <= 2);
+		// Un échec est mémorisé (valeur vide) : on ne relance pas le modèle à chaque image.
+		_mscummTranslation[key] = french.empty() ? Common::String() : encode(french, _game.version <= 2);
 		it = _mscummTranslation.find(key);
 	}
+	if (it->_value.empty())
+		return msg;
+	// Les tampons d'affichage de SCUMM sont petits (270 octets) : un texte trop long ferait quitter le jeu.
+	if (prefix + it->_value.size() + 1 > 250)
+		return msg;
 
 	// Plusieurs tampons : un nom d'objet peut être demandé pendant une autre traduction.
 	Common::Array<byte> &out = _mscummBuffers[_mscummBuffer = (_mscummBuffer + 1) % ARRAYSIZE(_mscummBuffers)];

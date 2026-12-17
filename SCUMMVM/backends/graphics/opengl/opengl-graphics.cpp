@@ -745,10 +745,23 @@ int OpenGLGraphicsManager::resolveMSCUMMRenderMode() const {
 	if (g_mscummRenderModeLive >= 0) {
 		return g_mscummRenderModeLive;
 	}
-	if (ConfMan.hasKey("mscumm_render_mode")) {
-		return parseMSCUMMRenderModeString(ConfMan.get("mscumm_render_mode"));
+	// La valeur du .ini ne change pas pendant la partie : lue une seule fois, pas à chaque image.
+	static int fromConfig = -1;
+	if (fromConfig < 0) {
+		fromConfig = ConfMan.hasKey("mscumm_render_mode") ?
+		                 parseMSCUMMRenderModeString(ConfMan.get("mscumm_render_mode")) : 0;
 	}
-	return 0;
+	return fromConfig;
+}
+
+// Le scintillement de la lumière vivante n'a pas besoin de plus de 30 images par seconde.
+static bool mscummAnimationDue() {
+	static uint32 last = 0;
+	const uint32 now = g_system->getMillis(true);
+	if (now - last < 33)
+		return false;
+	last = now;
+	return true;
 }
 
 void OpenGLGraphicsManager::setMSCUMMRenderModeLive(int mode) {
@@ -871,7 +884,7 @@ void OpenGLGraphicsManager::updateScreen() {
 	    && !_gameScreen->isDirty() // if _renderer3d is nullptr, _gameScreen is not null
 #if !USE_FORCED_GLES
 	    && !(_libretroPipeline && _libretroPipeline->isAnimated())
-	    && !(useMSCUMMHD2D && mscummMode >= 2)
+	    && !(useMSCUMMHD2D && mscummMode >= 2 && !mscummAnimationDue())
 #endif
 	    && !(_overlayVisible && _overlay->isDirty())
 	    && !(_cursorVisible && !g_mscummCursorHiddenLive && ((_cursor && _cursor->isDirty()) || (_cursorMask && _cursorMask->isDirty())))

@@ -935,7 +935,8 @@ void ScummEngine_v2::drawSentence() {
 		return;
 
 	if (getResourceAddress(rtVerb, slot))
-		_sentenceBuf = (char *)getResourceAddress(rtVerb, slot);
+		// Le verbe est traduit seul ; les noms d'objets le sont déjà (getObjOrActorName).
+		_sentenceBuf = (const char *)mscummTranslate((const byte *)getResourceAddress(rtVerb, slot));
 	else
 		return;
 
@@ -1027,7 +1028,9 @@ void ScummEngine_v2::drawSentence() {
 	}
 #endif
 
+	_mscummSkipNext = isMSCUMMTranslated();
 	drawString(2, (byte *)string);
+	_mscummSkipNext = false;
 }
 
 void ScummEngine::displayDialog() {
@@ -1363,7 +1366,10 @@ void ScummEngine::drawString(int a, const byte *msg, Common::TextToSpeechManager
 	// drawString is not used in SCUMM v7 and v8
 	assert(_game.version < 7);
 
-	msg = mscummTranslate(msg);
+	if (_mscummSkipNext)
+		_mscummSkipNext = false;
+	else
+		msg = mscummTranslate(msg);
 	convertMessageToString(msg, buf, sizeof(buf));
 
 	if (_isRTL)

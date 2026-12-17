@@ -34,6 +34,12 @@ class ScummIniStore(private val context: Context) {
         return HuionPaths.gamesDir
     }
 
+    /** Rendu et 4:3 se règlent aussi depuis le jeu (autre processus) : l'ini fait foi. */
+    private fun iniGlobal(key: String): String? = try {
+        val f = activeIniFile()
+        if (f.exists()) parseIni(f.readText())["scummvm"]?.get(key) else null
+    } catch (_: Exception) { null }
+
     fun loadPrefs(): HuionPrefs = HuionPrefs(
         stylusHover = prefs.getBoolean("stylus_hover", true),
         stylusSideAction = StylusSideAction.fromKey(prefs.getString("stylus_side", null)),
@@ -41,13 +47,13 @@ class ScummIniStore(private val context: Context) {
         touchFallback = prefs.getBoolean("touch_fallback", true),
         hudMode = HudMode.fromKey(prefs.getString("hud_mode", null)),
         themeMode = ThemeMode.fromKey(prefs.getString("theme_mode", null)),
-        renderMode = RenderMode.fromKey(prefs.getString("render_mode", null)),
+        renderMode = RenderMode.fromKey(iniGlobal("mscumm_render_mode") ?: prefs.getString("render_mode", null)),
         scaler = prefs.getString("scaler", "normal") ?: "normal",
         scaleFactor = prefs.getInt("scale_factor", 1),
         shader = prefs.getString("shader", "") ?: "",
         gamesDirPath = prefs.getString("games_dir_path", HuionPaths.GAMES_DIR_PATH) ?: HuionPaths.GAMES_DIR_PATH,
         sharpPixels = prefs.getBoolean("sharp_pixels", true),
-        aspectRatio43 = prefs.getBoolean("aspect_43", true),
+        aspectRatio43 = iniGlobal("aspect_ratio")?.let { it == "true" } ?: prefs.getBoolean("aspect_43", true),
         autoDetectOnLaunch = prefs.getBoolean("auto_detect", true),
         autoConfigureOnDetect = prefs.getBoolean("auto_config", true),
         modernGameMenus = prefs.getBoolean("modern_game_menus", true),
@@ -114,7 +120,7 @@ class ScummIniStore(private val context: Context) {
             }.keys.toList()
             if (gone.isNotEmpty() && file.canWrite()) {
                 gone.forEach { sections.remove(it) }
-                file.writeText(serializeIni(sections))
+                writeIni(file, sections)
             }
         }
         val savesDir = activeSavesDir()
@@ -206,7 +212,7 @@ class ScummIniStore(private val context: Context) {
         if (kv["music_driver"] == "mt32" && mt32RomDir() == null) {
             kv["music_driver"] = "auto"
         }
-        file.writeText(serializeIni(sections))
+        writeIni(file, sections)
         return match
     }
 
@@ -231,7 +237,7 @@ class ScummIniStore(private val context: Context) {
             count++
         }
         if (count > 0) {
-            file.writeText(serializeIni(sections))
+            writeIni(file, sections)
         }
         return count
     }
@@ -247,7 +253,7 @@ class ScummIniStore(private val context: Context) {
         } else {
             kv["cd_paths"] = cleaned.joinToString("|")
         }
-        file.writeText(serializeIni(sections))
+        writeIni(file, sections)
     }
 
     fun discoverMultiCdPaths(gameDirPath: String): List<String> {
@@ -297,6 +303,7 @@ class ScummIniStore(private val context: Context) {
         val sections = if (file.exists()) parseIni(file.readText()) else linkedMapOf()
         val global = sections.getOrPut("scummvm") { linkedMapOf() }
         global["versioninfo"] = "2026.4.0"
+        global["mscumm_ui_lang"] = java.util.Locale.getDefault().language.takeIf { it in setOf("fr", "en", "es", "it") } ?: "en"
         global["mscumm_mt_dir"] = if (p.liveTranslation) translatorDir() else ""
         global["savepath"] = activeSavesDir().absolutePath
         global["filtering"] = if (p.sharpPixels) "false" else "true"
@@ -355,7 +362,7 @@ class ScummIniStore(private val context: Context) {
                 }
             }
         }
-        file.writeText(serializeIni(sections))
+        writeIni(file, sections)
     }
 
     /** « Où j'en étais ? » : images « cible.vueNN.bmp » écrites par le moteur à chaque salle. */
@@ -401,7 +408,7 @@ class ScummIniStore(private val context: Context) {
         val sections = parseIni(file.readText())
         val kv = sections[target] ?: return
         kv[key] = if (useOriginal) "true" else "false"
-        file.writeText(serializeIni(sections))
+        writeIni(file, sections)
     }
 
     companion object {
@@ -426,12 +433,28 @@ class ScummIniStore(private val context: Context) {
             return map
         }
 
+        private val iniLock = Any()
+
+        /** Écriture atomique (fichier temporaire puis renommage), une à la fois : jamais d'ini tronqué. */
+        fun writeIni(file: File, sections: Map<String, Map<String, String>>) {
+            synchronized(iniLock) {
+                val tmp = File(file.parentFile, file.name + ".tmp")
+                tmp.writeText(serializeIni(sections))
+                if (!tmp.renameTo(file)) {
+                    file.writeText(serializeIni(sections))
+                    tmp.delete()
+                }
+            }
+        }
+
+        private fun clean(t: String) = t.replace('\n', ' ').replace('\r', ' ')
+
         fun serializeIni(sections: Map<String, Map<String, String>>): String {
             val sb = StringBuilder()
             for ((sec, kv) in sections) {
-                sb.append('[').append(sec).append("]\n")
+                sb.append('[').append(clean(sec)).append("]\n")
                 for ((k, v) in kv) {
-                    if (v.isNotEmpty()) sb.append(k).append('=').append(v).append('\n')
+                    if (v.isNotEmpty()) sb.append(clean(k)).append('=').append(clean(v)).append('\n')
                 }
                 sb.append('\n')
             }

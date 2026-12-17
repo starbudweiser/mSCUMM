@@ -5,6 +5,7 @@ import SwiftUI
 struct GameDetailView: View {
     @Bindable var store = LibraryStore.shared
     var l10n = L10n.shared
+    @State private var confirmRemove = false
 
     var body: some View {
         Group {
@@ -24,6 +25,12 @@ struct GameDetailView: View {
         }
         .padding(16)
         .frame(maxHeight: .infinity)
+        .confirmationDialog(l10n.t("detail.remove.confirm"), isPresented: $confirmRemove, titleVisibility: .visible) {
+            Button(l10n.t("detail.remove"), role: .destructive) {
+                if let g = store.selectedGame { store.removeGame(g.target) }
+            }
+            Button(l10n.t("options.cancel"), role: .cancel) {}
+        }
         .background(FRD.raised, in: RoundedRectangle(cornerRadius: FRD.radiusPanel, style: .continuous))
         .overlay(
             RoundedRectangle(cornerRadius: FRD.radiusPanel, style: .continuous)
@@ -82,6 +89,7 @@ struct GameDetailView: View {
                     .buttonStyle(.plain)
                     .disabled(store.runningTarget != nil || !store.engineAvailable)
                     .opacity((store.runningTarget != nil || !store.engineAvailable) ? 0.45 : 1)
+                    .keyboardShortcut(.defaultAction)
 
                     Button {
                         store.toggleFavorite(game.target)
@@ -94,6 +102,8 @@ struct GameDetailView: View {
                     }
                     .buttonStyle(.plain)
                     .help(isFav ? l10n.t("detail.favorite.remove") : l10n.t("detail.favorite.add"))
+                    .accessibilityLabel(isFav ? l10n.t("detail.favorite.remove") : l10n.t("detail.favorite.add"))
+                    .keyboardShortcut("d", modifiers: .command)
                 }
 
                 // Où j'en étais ?
@@ -233,7 +243,7 @@ struct GameDetailView: View {
                                 }
                                 Divider()
                                 Button(l10n.t("detail.remove"), role: .destructive) {
-                                    store.removeGame(game.target)
+                                    confirmRemove = true
                                 }
                             } label: {
                                 Image(systemName: "ellipsis")
@@ -243,6 +253,7 @@ struct GameDetailView: View {
                                     .background(FRD.control, in: RoundedRectangle(cornerRadius: FRD.radiusControl, style: .continuous))
                             }
                             .menuStyle(.borderlessButton)
+                            .accessibilityLabel(l10n.t("a11y.more"))
                             .menuIndicator(.hidden)
                             .frame(width: 30, height: 28)
                         }
@@ -302,11 +313,15 @@ struct GameDetailView: View {
         }
     }
 
-    private static func shortDate(_ date: Date) -> String {
+    private static let shortDateFormatter: DateFormatter = {
         let fmt = DateFormatter()
         fmt.doesRelativeDateFormatting = true
         fmt.dateStyle = .short
         fmt.timeStyle = .none
-        return fmt.string(from: date)
+        return fmt
+    }()
+
+    private static func shortDate(_ date: Date) -> String {
+        shortDateFormatter.string(from: date)
     }
 }

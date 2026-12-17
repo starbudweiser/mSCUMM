@@ -404,6 +404,8 @@ struct SettingsView: View {
         return Button { binding.wrappedValue = value } label: {
             Text(label)
                 .font(.system(size: 11.5, weight: on ? .semibold : .medium))
+                .lineLimit(1)
+                .fixedSize()
                 .foregroundStyle(on ? FRD.onAccent : FRD.textMuted)
                 .padding(.horizontal, 10)
                 .frame(height: 26)

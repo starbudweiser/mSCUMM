@@ -45,7 +45,9 @@ Common::String translate(const Common::String &english) {
 		return Common::String();
 	char out[1024];
 	const int length = s_translate(english.c_str(), out, sizeof(out));
-	return Common::String(out, length);
+	if (length <= 0)
+		return Common::String();
+	return Common::String(out, MIN<int>(length, sizeof(out) - 1));
 }
 
 } // End of namespace MscummMT

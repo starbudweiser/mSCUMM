@@ -293,17 +293,27 @@ bool GfxFontFromResource::mscummAccentPixel(uint16 base, int accent, int x, int 
 	const int width = _chars[base].width, height = _chars[base].height;
 	SciSpan<const byte> data = getCharData(base);
 	const int bytesPerRow = (width + 7) / 8;
-	int top = -1, bottom = 0;
-	for (int row = 0; row < height; ++row) {
-		bool used = false;
-		for (int b = 0; b < bytesPerRow; ++b)
-			used |= data[row * bytesPerRow + b] != 0;
-		if (used) {
-			if (top < 0)
-				top = row;
-			bottom = row;
+	// Haut et bas de la lettre : calculés une fois par lettre, pas à chaque pixel.
+	static const GfxFontFromResource *cachedFont = nullptr;
+	static uint16 cachedBase = 0xFFFF;
+	static int cachedTop = -1, cachedBottom = 0;
+	if (cachedFont != this || cachedBase != base) {
+		cachedTop = -1;
+		cachedBottom = 0;
+		for (int row = 0; row < height; ++row) {
+			bool used = false;
+			for (int b = 0; b < bytesPerRow; ++b)
+				used |= data[row * bytesPerRow + b] != 0;
+			if (used) {
+				if (cachedTop < 0)
+					cachedTop = row;
+				cachedBottom = row;
+			}
 		}
+		cachedFont = this;
+		cachedBase = base;
 	}
+	const int top = cachedTop, bottom = cachedBottom;
 	const int left = MAX(0, width / 2 - 2);
 	const int dx = x - left, dy = y - (accent == kCedilla ? bottom + 1 : MAX(0, top - 3));
 	switch (accent) {
@@ -387,7 +397,7 @@ void GfxFontFromResource::draw(uint16 chr, int16 top, int16 left, byte color, bo
 				}
 			}
 			b = b << 1;
-			if (composed && mscummAccentPixel(base, accent, x, y) && left + x < screenWidth && top + y < screenHeight)
+			if (composed && mscummAccentPixel(base, accent, x, y) && left + x >= 0 && left + x < screenWidth && top + y >= 0 && top + y < screenHeight)
 				_screen->putFontPixel(top, left + x, y, color);
 		}
 	}
@@ -431,7 +441,7 @@ void GfxFontFromResource::drawToBuffer(uint16 chr, int16 top, int16 left, byte c
 				}
 			}
 			b = b << 1;
-			if (composed && mscummAccentPixel(base, accent, x, y) && left + x < bufWidth && top + y < bufHeight)
+			if (composed && mscummAccentPixel(base, accent, x, y) && left + x >= 0 && left + x < bufWidth && top + y >= 0 && top + y < bufHeight)
 				buffer[(top + y) * bufWidth + left + x] = color;
 		}
 	}

@@ -12,6 +12,9 @@ import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.runtime.*
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.foundation.layout.fillMaxSize
+import fr.stephan.mscumm.ui.SplashOverlay
 import java.io.File
 import fr.stephan.mscumm.data.*
 import fr.stephan.mscumm.engine.HuionGameActivity
@@ -45,13 +48,14 @@ class MainActivity : ComponentActivity() {
     private val folderPicker = registerForActivityResult(ActivityResultContracts.OpenDocumentTree()) { uri ->
         if (uri != null) {
             val resolved = resolveTreeUriToPath(uri)
-            if (resolved != null) {
+            val root = File("/storage/emulated/0").canonicalFile
+            if (resolved != null && File(resolved).canonicalFile != root) {
                 val updated = store.loadPrefs().copy(gamesDirPath = resolved)
                 store.savePrefs(updated)
                 refreshNonce++
                 launchScanAllGames(File(resolved))
             } else {
-                Toast.makeText(this, "Dossier non lisible sur le stockage interne.", Toast.LENGTH_SHORT).show()
+                Toast.makeText(this, getString(R.string.mscumm_folder_unreadable), Toast.LENGTH_SHORT).show()
             }
         }
     }
@@ -94,7 +98,9 @@ class MainActivity : ComponentActivity() {
 
             LaunchedEffect(Unit) { Updater.autoCheck(this@MainActivity) }
 
+            var showSplash by rememberSaveable { mutableStateOf(true) }
             MScummTheme(mode = prefs.themeMode) {
+              androidx.compose.foundation.layout.Box(androidx.compose.ui.Modifier.fillMaxSize()) {
                 UpdatePrompt()
                 if (showSettings) {
                     SettingsScreen(
@@ -180,6 +186,8 @@ class MainActivity : ComponentActivity() {
                         }
                     )
                 }
+                if (showSplash) SplashOverlay { showSplash = false }
+              }
             }
         }
     }
@@ -187,11 +195,16 @@ class MainActivity : ComponentActivity() {
     override fun onResume() {
         super.onResume()
         // Auto-configuration automatique de tout jeu fraîchement détecté par ScummVM
-        val prefs = store.loadPrefs()
-        if (hasFullStorageAccess() && prefs.autoConfigureOnDetect) {
-            store.applyOptimalConfigToAll(optimalDb, onlyUnconfigured = true)
-        }
-        refreshNonce++
+        // Lecture et écriture de l'ini hors du fil de l'interface (évite un ANR au retour du jeu).
+        Thread {
+            try {
+                val prefs = store.loadPrefs()
+                if (hasFullStorageAccess() && prefs.autoConfigureOnDetect) {
+                    store.applyOptimalConfigToAll(optimalDb, onlyUnconfigured = true)
+                }
+            } catch (_: Exception) {}
+            runOnUiThread { refreshNonce++ }
+        }.start()
     }
 
     private fun hasFullStorageAccess(): Boolean {

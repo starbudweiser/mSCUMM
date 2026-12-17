@@ -142,7 +142,7 @@ class OptimalConfigDatabase(private val context: Context) {
                 conn.disconnect()
                 return DbUpdateResult.Failed("HTTP $code")
             }
-            val body = conn.inputStream.bufferedReader().use { it.readText() }
+            val body = conn.inputStream.bufferedReader().use { it.readText() }.take(2_000_000)
             conn.disconnect()
             val parsed = parsePayload(body) ?: return DbUpdateResult.Failed("Format JSON invalide")
             if (parsed.version > version || parsed.games.size > games.size) {
@@ -176,7 +176,7 @@ class OptimalConfigDatabase(private val context: Context) {
         val root = JSONObject(raw)
         val ver = root.optInt("version", 1)
         val upd = root.optString("updatedAt", "2026-12-14")
-        val src = root.optString("sourceUrl", sourceUrl)
+        val src = root.optString("sourceUrl", sourceUrl).takeIf { it.startsWith("https://raw.githubusercontent.com/starbudweiser/") } ?: sourceUrl
         val engObj = root.optJSONObject("engineDefaults") ?: JSONObject()
         val gamesObj = root.optJSONObject("games") ?: JSONObject()
 

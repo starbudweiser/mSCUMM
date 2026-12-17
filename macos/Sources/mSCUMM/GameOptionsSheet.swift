@@ -222,6 +222,7 @@ struct GameOptionsSheet: View {
                                         .background(FRD.control, in: Circle())
                                 }
                                 .buttonStyle(.plain)
+                                .accessibilityLabel(l10n.t("a11y.remove_disc"))
                             }
                             .padding(.horizontal, 10)
                             .padding(.vertical, 6)
@@ -267,6 +268,7 @@ struct GameOptionsSheet: View {
                         .background(FRD.control, in: RoundedRectangle(cornerRadius: FRD.radiusControl, style: .continuous))
                 }
                 .buttonStyle(.plain)
+                .keyboardShortcut(.cancelAction)
 
                 Button {
                     let shaderPath: String = switch filterChoice {
@@ -311,6 +313,7 @@ struct GameOptionsSheet: View {
                         .background(FRD.accent, in: RoundedRectangle(cornerRadius: FRD.radiusControl, style: .continuous))
                 }
                 .buttonStyle(.plain)
+                .keyboardShortcut(.defaultAction)
             }
         .padding(.horizontal, 24)
         .padding(.vertical, 14)

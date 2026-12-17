@@ -101,8 +101,8 @@ vec3 hd2dLight(vec3 col, vec2 p, vec2 uv, float flicker) {
     vec3 glow = vec3(0.0);
     vec3 haze = vec3(0.0);
     float total = 0.0;
-    for (int i = 0; i < 32; ++i) {
-        float r = 1.0 + 8.0 * sqrt((float(i) + 0.5) / 32.0);
+    for (int i = 0; i < 16; ++i) {
+        float r = 1.0 + 8.0 * sqrt((float(i) + 0.5) / 16.0);
         float a = float(i) * 2.399963;
         vec3 s = softTexel(p + vec2(cos(a), sin(a)) * r);
         float w = exp(-r * r / 34.0);

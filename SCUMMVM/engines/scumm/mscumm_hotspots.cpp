@@ -136,7 +136,7 @@ void ScummEngine::showMSCUMMHotspots() {
 	auto add = [&](const byte *raw, int x, int y) {
 		if (!raw || x < 0 || x >= _screenWidth || y < 0 || y >= viewH)
 			return;
-		byte text[256];
+		byte text[512];
 		convertMessageToString(raw, text, sizeof(text));
 		Common::String name;
 		for (const byte *p = text; *p; ++p)
@@ -161,7 +161,10 @@ void ScummEngine::showMSCUMMHotspots() {
 			continue;
 		int b = i;
 		bool visible = false;
+		int guard = 0;
 		do {
+			if (++guard > _numLocalObjects + 1)
+				break; // données cycliques : l'objet est ignoré
 			const byte a = _objs[b].parentstate;
 			b = _objs[b].parent;
 			if (b == 0) {

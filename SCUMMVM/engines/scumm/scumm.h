@@ -1299,6 +1299,8 @@ protected:
 	bool _mscummLive = false;
 	Common::Array<byte> _mscummBuffers[4];
 	uint _mscummBuffer = 0;
+	/** Texte déjà traduit morceau par morceau (phrase, inventaire) : drawString ne le retraduit pas. */
+	bool _mscummSkipNext = false;
 public:
 	bool isMSCUMMTranslated() const { return _mscummLive || !_mscummTranslation.empty(); }
 protected:

@@ -41,6 +41,13 @@ mSCUMM is a native macOS and Android frontend wrapping a personal build of Scumm
 - Prise en charge dédiée du stylet **Huion PW510 (PenTech 3.0)** : curseur au survol sans appui, action configurable sur le bouton latéral (clic droit, Menu F5 ou Pause), rejet de paume actif (fenêtre de grâce 350 ms) et secours tactile.
 - Barres rapides repliables logées dans les marges noires 16:10 (1920×1200) autour des jeux 4:3, avec **bascule à chaud du rendu** (`Classique` / `Gouache` / `HD-2D` / `Gouache+`) en cours de partie via OpenGL ES 3.
 
+## Documentation
+
+- Guide de l'utilisateur, français et anglais côte à côte : [`dev/docs/pdf/mSCUMM-guide-FR-EN.pdf`](dev/docs/pdf/mSCUMM-guide-FR-EN.pdf). Sources dans `dev/docs/pdf-src`, générées avec le modèle PDF de Socle.
+- User guide, French and English side by side: same file.
+- Architecture : [`dev/docs/ARCHITECTURE.md`](dev/docs/ARCHITECTURE.md). Idées et pistes : [`dev/docs/IDEES.md`](dev/docs/IDEES.md).
+- Logo et écran de démarrage : `dev/tools/logo/make_logo.py`.
+
 ## Compilation
 
 ```sh

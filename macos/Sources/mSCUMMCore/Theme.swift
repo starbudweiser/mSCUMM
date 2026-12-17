@@ -132,14 +132,20 @@ public enum FRD {
     }
 
     /// Charge une image depuis le bundle mSCUMMCore ou main.
+    nonisolated(unsafe) private static let imageCache = NSCache<NSString, NSImage>()
+
     public static func bundledImage(_ name: String) -> NSImage? {
+        if let cached = imageCache.object(forKey: name as NSString) { return cached }
         let urls: [URL?] = [
             Bundle.module.url(forResource: name, withExtension: "png", subdirectory: "Logos"),
             Bundle.main.url(forResource: name, withExtension: "png", subdirectory: "Logos"),
             Bundle.main.resourceURL?.appendingPathComponent("Logos/\(name).png"),
         ]
         for case let url? in urls {
-            if let img = NSImage(contentsOf: url) { return img }
+            if let img = NSImage(contentsOf: url) {
+                imageCache.setObject(img, forKey: name as NSString)
+                return img
+            }
         }
         return nil
     }

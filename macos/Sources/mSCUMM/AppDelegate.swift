@@ -61,7 +61,7 @@ final class MSCUMMAppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate
     }
 
     func applicationShouldTerminateAfterLastWindowClosed(_ sender: NSApplication) -> Bool {
-        true
+        LibraryStore.shared.runningTarget == nil
     }
 
     private func openMainWindow(silent: Bool) {

@@ -160,6 +160,7 @@ struct SidebarView: View {
                 }
                 .buttonStyle(.plain)
                 .help(l10n.t("sidebar.settings"))
+                .accessibilityLabel(l10n.t("sidebar.settings"))
             }
         }
         .padding(12)

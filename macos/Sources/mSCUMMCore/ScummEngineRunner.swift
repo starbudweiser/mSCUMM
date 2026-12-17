@@ -52,6 +52,12 @@ public final class ScummEngineRunner: @unchecked Sendable {
         proc.currentDirectoryURL = romDir
 
         let start = Date()
+        // Le rappel est posé avant le lancement : un moteur qui plante aussitôt libère quand même le jeu.
+        proc.terminationHandler = { _ in
+            try? FileManager.default.removeItem(at: Paths.busyPidFile)
+            let elapsed = Date().timeIntervalSince(start)
+            onExit(elapsed)
+        }
         do {
             try proc.run()
         } catch {
@@ -59,12 +65,6 @@ public final class ScummEngineRunner: @unchecked Sendable {
         }
 
         try? "\(proc.processIdentifier)".write(to: Paths.busyPidFile, atomically: true, encoding: .utf8)
-
-        proc.terminationHandler = { _ in
-            try? FileManager.default.removeItem(at: Paths.busyPidFile)
-            let elapsed = Date().timeIntervalSince(start)
-            onExit(elapsed)
-        }
         return proc
     }
 }

@@ -42,8 +42,17 @@ public enum GameDetector {
                     cont.resume(throwing: GameDetectorError.failed(error.localizedDescription))
                     return
                 }
+                // stderr lu en parallèle : sinon le moteur se bloque quand il dépasse 64 Ko d'avertissements.
+                let errBox = DataBox()
+                let group = DispatchGroup()
+                group.enter()
+                DispatchQueue.global().async {
+                    errBox.set(errPipe.fileHandleForReading.readDataToEndOfFile())
+                    group.leave()
+                }
                 let outData = outPipe.fileHandleForReading.readDataToEndOfFile()
-                let errData = errPipe.fileHandleForReading.readDataToEndOfFile()
+                group.wait()
+                let errData = errBox.get()
                 p.waitUntilExit()
                 let stdout = String(decoding: outData, as: UTF8.self)
                 let stderr = String(decoding: errData, as: UTF8.self)
@@ -131,4 +140,11 @@ public enum GameDetector {
         if l.hasPrefix("de") || l.hasPrefix("ge") { return "DE" }
         return l.isEmpty ? "EN" : String(l.prefix(2)).uppercased()
     }
+}
+
+private final class DataBox: @unchecked Sendable {
+    private let lock = NSLock()
+    private var data = Data()
+    func set(_ d: Data) { lock.lock(); data = d; lock.unlock() }
+    func get() -> Data { lock.lock(); defer { lock.unlock() }; return data }
 }

@@ -57,7 +57,7 @@ public final class LibraryStore {
 
     public var selectedGame: ScummGame? {
         if let t = selectedTarget, let g = games.first(where: { $0.target == t }) { return g }
-        return filteredGames.first ?? games.first
+        return filteredGames.first
     }
 
     public var filteredGames: [ScummGame] {
@@ -107,14 +107,20 @@ public final class LibraryStore {
     }
 
     public func load() {
-        if let data = try? Data(contentsOf: Paths.metadataFile),
-           let decoded = try? JSONDecoder().decode(AppMetadataFile.self, from: data) {
-            metadata = decoded
+        let fm = FileManager.default
+        if fm.fileExists(atPath: Paths.metadataFile.path) {
+            if let data = try? Data(contentsOf: Paths.metadataFile),
+               let decoded = try? JSONDecoder().decode(AppMetadataFile.self, from: data) {
+                metadata = decoded
+            } else {
+                quarantine(Paths.metadataFile)
+            }
         }
         if let text = try? String(contentsOf: Paths.iniFile, encoding: .utf8) {
             iniDoc = ScummIniDocument.parse(text)
             games = iniDoc.games()
         } else {
+            if fm.fileExists(atPath: Paths.iniFile.path) { quarantine(Paths.iniFile) }
             iniDoc = ScummIniDocument()
             games = []
             syncGlobalsToIni()
@@ -489,6 +495,11 @@ public final class LibraryStore {
                     m.lastPlayedAt = Date()
                     self.metadata.perGame[target] = m
                     self.runningTarget = nil
+                    // Le moteur réécrit l'ini à sa sortie : on le relit pour ne pas l'écraser au prochain réglage.
+                    if let text = try? String(contentsOf: Paths.iniFile, encoding: .utf8) {
+                        self.iniDoc = ScummIniDocument.parse(text)
+                        self.games = self.iniDoc.games()
+                    }
                     self.persistMetadata()
                     self.refreshAllSaves()
                 }
@@ -504,7 +515,7 @@ public final class LibraryStore {
         iniDoc.setGlobal("savepath", value: savesURL.path)
         iniDoc.setGlobal("gfx_mode", value: metadata.defaultGfxMode)
         iniDoc.setGlobal("filtering", value: metadata.defaultFiltering ? "true" : "false")
-        iniDoc.setGlobal("shader", value: metadata.defaultCRT ? "crt-lottes" : "")
+        iniDoc.setGlobal("shader", value: metadata.defaultCRT ? "crt/crt-lottes.glslp" : "")
         iniDoc.setGlobal("mscumm_render_mode", value: metadata.defaultRenderMode)
         iniDoc.setGlobal("aspect_ratio", value: metadata.defaultAspectRatio ? "true" : "false")
         iniDoc.setGlobal("fullscreen", value: metadata.defaultFullscreen ? "true" : "false")
@@ -522,6 +533,13 @@ public final class LibraryStore {
         if let romDir = mt32RomDir() {
             iniDoc.setGlobal("extrapath", value: romDir.path)
         }
+    }
+
+    /// Garde une copie d'un fichier illisible avant de repartir d'un fichier neuf (jamais d'écrasement silencieux).
+    private func quarantine(_ url: URL) {
+        let stamp = Int(Date().timeIntervalSince1970)
+        let copy = url.deletingLastPathComponent().appendingPathComponent(url.lastPathComponent + ".corrupt-\(stamp)")
+        try? FileManager.default.copyItem(at: url, to: copy)
     }
 
     private func persistIni() {

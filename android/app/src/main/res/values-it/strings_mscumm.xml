@@ -126,4 +126,5 @@
     <string name="mscumm_hud_objects">Oggetti</string>
     <string name="mscumm_translation_title">Traduzione in diretta</string>
     <string name="mscumm_translation_desc">Traduce in francese i giochi SCUMM e Sierra in inglese, offline</string>
+    <string name="mscumm_folder_unreadable">Cartella illeggibile o troppo ampia: scegli la cartella che contiene i tuoi giochi.</string>
 </resources>

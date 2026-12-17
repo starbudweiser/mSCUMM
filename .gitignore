@@ -22,3 +22,5 @@ android/app/src/main/jniLibs/
 *.rom
 dev/tools/scummtr/
 android/app/src/main/assets/mt/
+dev/docs/pdf/anciens/
+dev/docs/pdf-src/*.html

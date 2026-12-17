@@ -1,9 +1,17 @@
+import java.util.Properties
+
 plugins {
     id("com.android.application")
     id("org.jetbrains.kotlin.plugin.compose")
 }
 
 val scummvmRoot = file("../../SCUMMVM")
+
+// Clé de signature de la release : hors du dépôt (~/.mscumm-signing), jamais suivie par git.
+val signingProps = Properties().apply {
+    val f = File(System.getProperty("user.home"), ".mscumm-signing/keystore.properties")
+    if (f.exists()) f.inputStream().use { load(it) }
+}
 
 android {
     namespace = "org.scummvm.scummvm"
@@ -13,11 +21,22 @@ android {
         applicationId = "fr.stephan.mscumm"
         minSdk = 31
         targetSdk = 35
-        versionCode = 26040010
-        versionName = "1.0.8"
+        versionCode = 26040011
+        versionName = "1.0.9"
 
         ndk {
             abiFilters += listOf("arm64-v8a")
+        }
+    }
+
+    signingConfigs {
+        if (signingProps.containsKey("storeFile")) {
+            create("mscummRelease") {
+                storeFile = file(signingProps.getProperty("storeFile"))
+                storePassword = signingProps.getProperty("storePassword")
+                keyAlias = signingProps.getProperty("keyAlias")
+                keyPassword = signingProps.getProperty("keyPassword")
+            }
         }
     }
 
@@ -29,7 +48,7 @@ android {
         release {
             isMinifyEnabled = false
             isShrinkResources = false
-            signingConfig = signingConfigs.getByName("debug")
+            signingConfig = signingConfigs.findByName("mscummRelease") ?: signingConfigs.getByName("debug")
         }
     }
 

@@ -60,16 +60,24 @@ void save(int room) {
 		bool used = false;
 		for (const Point &point : existing)
 			used |= point.slot == candidate;
-		if (!used)
+		// Un emplacement occupé par une sauvegarde du joueur n'est jamais touché.
+		const Common::String owner = g_engine->getMetaEngine()->querySaveMetaInfos(
+		    ConfMan.getActiveDomainName().c_str(), candidate).getDescription();
+		if (!used && owner.empty())
 			slot = candidate;
 	}
-	if (slot < 0)
+	if (slot < 0) {
+		if (existing.empty())
+			return;
 		slot = existing.back().slot; // le plus ancien
+	}
 	const uint sequence = existing.empty() ? 1 : existing.front().sequence + 1;
 
 	// Le moteur attend d'être en pause, comme depuis son menu.
 	PauseToken pause = g_engine->pauseEngine();
-	g_engine->saveGameState(slot, Common::String::format("Retour %u salle %d", sequence, room));
+	const Common::Error saveError = g_engine->saveGameState(slot, Common::String::format("Retour %u salle %d", sequence, room));
+	if (saveError.getCode() != Common::kNoError)
+		return; // disque plein ou écriture refusée : pas de vignette orpheline
 
 	// « Où j'en étais ? » : une image de la salle, lue par l'appli à côté des sauvegardes.
 	Graphics::Surface view;
@@ -169,7 +177,11 @@ void mscummRewindTick(int room) {
 		return;
 	// ScummVM interdit par défaut cette sauvegarde dans les jeux Sierra ; elle reste limitée
 	// aux moments où le joueur a la main (canSaveGameStateCurrently).
-	ConfMan.setBool("gmm_save_enabled", true, Common::ConfigManager::kTransientDomain);
+	static bool allowed = false;
+	if (!allowed) {
+		ConfMan.setBool("gmm_save_enabled", true, Common::ConfigManager::kTransientDomain);
+		allowed = true;
+	}
 	const uint32 now = g_system->getMillis();
 	if (room != seenRoom) {
 		seenRoom = room;

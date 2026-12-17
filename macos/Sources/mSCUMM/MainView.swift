@@ -6,6 +6,7 @@ struct MainView: View {
     var l10n = L10n.shared
     let onOpenSettings: () -> Void
     let onOpenAbout: () -> Void
+    @State private var showSplash = true
 
     var body: some View {
         ZStack {
@@ -25,6 +26,12 @@ struct MainView: View {
                 .frame(maxHeight: .infinity)
             }
             .ignoresSafeArea(.container, edges: .top)
+
+            if showSplash {
+                SplashView { withAnimation(.easeOut(duration: 0.2)) { showSplash = false } }
+                    .transition(.opacity)
+                    .zIndex(10)
+            }
         }
         .sheet(isPresented: $store.isScanSheetPresented) {
             ScanSheetView()

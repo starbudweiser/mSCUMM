@@ -19,9 +19,26 @@ class StylusInputController(
     private val scummvm: ScummVM,
     private val fallbackEvents: ScummVMEvents,
     private val prefs: HuionPrefs,
-    private val onStylusActiveChanged: (Boolean) -> Unit,
+    onStylusActiveChangedRaw: (Boolean) -> Unit,
     private val onCursorHiddenChanged: (Boolean) -> Unit = {}
 ) : View.OnHoverListener, View.OnTouchListener {
+
+    private var stylusActiveSent: Boolean? = null
+    // Le rappel n'est appelé qu'au changement d'état (le stylet envoie 200 à 360 événements par seconde).
+    private val onStylusActiveChanged: (Boolean) -> Unit = { on ->
+        if (stylusActiveSent != on) {
+            stylusActiveSent = on
+            onStylusActiveChangedRaw(on)
+        }
+    }
+
+    /** À appeler quand l'écran se met en pause : plus de survol ni de bouton resté enfoncé. */
+    fun reset() {
+        stylusHovering = false
+        if (leftDown) { leftDown = false; scummvm.pushEvent(ScummVMEvents.JE_LMB_UP, 0, 0, 0, 0, 0, 0) }
+        if (rightDown) { rightDown = false; scummvm.pushEvent(ScummVMEvents.JE_RMB_UP, 0, 0, 0, 0, 0, 0) }
+        onStylusActiveChanged(false)
+    }
 
     private var stylusHovering = false
     private var lastStylusTimeMs = 0L

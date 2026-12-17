@@ -287,4 +287,36 @@ public struct AppMetadataFile: Codable, Sendable {
     public var perGame: [String: GameMetadata] = [:]
 
     public init() {}
+
+    private enum CodingKeys: String, CodingKey {
+        case gamesDir, savesDir, theme, defaultGfxMode, defaultFiltering, defaultCRT, defaultRenderMode,
+             defaultAspectRatio, defaultFullscreen, defaultMusicDriver, defaultSoundFont, defaultSubtitles,
+             defaultSpeechMute, liveTranslation, mouseF5, mousePanel, autoDetectOnLaunch,
+             autoConfigureOnDetect, perGame
+    }
+
+    /// Tolérant : un champ absent (ancienne version) garde sa valeur par défaut au lieu de faire échouer tout le fichier.
+    public init(from decoder: Decoder) throws {
+        self.init()
+        let c = try decoder.container(keyedBy: CodingKeys.self)
+        gamesDir = try c.decodeIfPresent(String.self, forKey: .gamesDir)
+        savesDir = try c.decodeIfPresent(String.self, forKey: .savesDir)
+        theme = try c.decodeIfPresent(ThemeMode.self, forKey: .theme) ?? theme
+        defaultGfxMode = try c.decodeIfPresent(String.self, forKey: .defaultGfxMode) ?? defaultGfxMode
+        defaultFiltering = try c.decodeIfPresent(Bool.self, forKey: .defaultFiltering) ?? defaultFiltering
+        defaultCRT = try c.decodeIfPresent(Bool.self, forKey: .defaultCRT) ?? defaultCRT
+        defaultRenderMode = try c.decodeIfPresent(String.self, forKey: .defaultRenderMode) ?? defaultRenderMode
+        defaultAspectRatio = try c.decodeIfPresent(Bool.self, forKey: .defaultAspectRatio) ?? defaultAspectRatio
+        defaultFullscreen = try c.decodeIfPresent(Bool.self, forKey: .defaultFullscreen) ?? defaultFullscreen
+        defaultMusicDriver = try c.decodeIfPresent(String.self, forKey: .defaultMusicDriver) ?? defaultMusicDriver
+        defaultSoundFont = try c.decodeIfPresent(String.self, forKey: .defaultSoundFont) ?? defaultSoundFont
+        defaultSubtitles = try c.decodeIfPresent(Bool.self, forKey: .defaultSubtitles) ?? defaultSubtitles
+        defaultSpeechMute = try c.decodeIfPresent(Bool.self, forKey: .defaultSpeechMute) ?? defaultSpeechMute
+        liveTranslation = try c.decodeIfPresent(Bool.self, forKey: .liveTranslation)
+        mouseF5 = try c.decodeIfPresent(String.self, forKey: .mouseF5)
+        mousePanel = try c.decodeIfPresent(String.self, forKey: .mousePanel)
+        autoDetectOnLaunch = try c.decodeIfPresent(Bool.self, forKey: .autoDetectOnLaunch) ?? autoDetectOnLaunch
+        autoConfigureOnDetect = try c.decodeIfPresent(Bool.self, forKey: .autoConfigureOnDetect) ?? autoConfigureOnDetect
+        perGame = try c.decodeIfPresent([String: GameMetadata].self, forKey: .perGame) ?? perGame
+    }
 }

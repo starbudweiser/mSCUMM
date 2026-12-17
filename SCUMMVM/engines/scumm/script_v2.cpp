@@ -1065,10 +1065,16 @@ void ScummEngine_v2::drawPreposition(int index) {
 		default:
 			lang = 0;	// Default to english
 		}
+		// Jeu anglais traduit en français : prépositions françaises (sans accent ni flèche).
+		const bool mscummFrench = lang == 0 && isMSCUMMTranslated();
+		if (mscummFrench)
+			lang = 2;
 
 		if (_game.platform == Common::kPlatformNES) {
 			_sentenceBuf += (const char *)(getResourceAddress(rtCostume, 78) + VAR(VAR_SENTENCE_PREPOSITION) * 8 + 2);
-		} else
+		} else if (mscummFrench && index == 4)
+			_sentenceBuf += " a";
+		else
 			_sentenceBuf += prepositions[lang][index];
 }
 

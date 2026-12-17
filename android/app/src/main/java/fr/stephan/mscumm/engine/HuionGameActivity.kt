@@ -78,7 +78,7 @@ class HuionGameActivity : ScummVMActivity() {
                 vm,
                 ev,
                 prefs,
-                onStylusActiveChanged = { active ->
+                onStylusActiveChangedRaw = { active ->
                     runOnUiThread { updateStylusBadge(active) }
                 },
                 onCursorHiddenChanged = { hidden ->
@@ -114,6 +114,7 @@ class HuionGameActivity : ScummVMActivity() {
 
     override fun onPause() {
         super.onPause()
+        try { stylusController?.reset() } catch (_: Throwable) {}
         try {
             ScummVM.setMSCUMMCursorHidden(false)
         } catch (_: Throwable) {}
