@@ -107,7 +107,8 @@ data class ScummGame(
     val aspectRatio43: Boolean = true,
     val originalGui: Boolean? = null,
     val cdPaths: List<String> = emptyList(),
-    val saves: List<GameSaveSlot> = emptyList()
+    val saves: List<GameSaveSlot> = emptyList(),
+    val views: List<GameSaveSlot> = emptyList()
 ) {
     val category: EngineCategory get() = EngineCategory.fromEngineId(engineId)
 

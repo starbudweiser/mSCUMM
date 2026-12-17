@@ -15,6 +15,7 @@
     <string name="mscumm_view_grid">Grille</string>
     <string name="mscumm_resume_slot">Reprendre · Slot %1$d</string>
     <string name="mscumm_launch">Lancer le jeu</string>
+    <string name="mscumm_recent_views">Où j\'en étais ?</string>
     <string name="mscumm_local_saves">Sauvegardes locales</string>
     <string name="mscumm_no_saves">Aucune sauvegarde locale pour ce jeu.</string>
     <string name="mscumm_config">Configuration</string>

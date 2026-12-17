@@ -183,5 +183,6 @@
   "settings.mouse.none": "None",
   "settings.mouse.middle": "Middle click",
   "settings.mouse.x1": "Back button",
-  "settings.mouse.x2": "Forward button"
+  "settings.mouse.x2": "Forward button",
+  "detail.views.title": "Where was I?"
 }

@@ -2,12 +2,16 @@
 
 #include "common/algorithm.h"
 #include "common/config-manager.h"
+#include "common/ptr.h"
+#include "common/savefile.h"
 #include "common/system.h"
 #include "common/ustr.h"
 #include "engines/engine.h"
 #include "engines/metaengine.h"
 #include "engines/savestate.h"
 #include "graphics/surface.h"
+#include "graphics/thumbnail.h"
+#include "image/bmp.h"
 
 #include "gui/dialog.h"
 #include "gui/gui-manager.h"
@@ -66,6 +70,18 @@ void save(int room) {
 	// Le moteur attend d'être en pause, comme depuis son menu.
 	PauseToken pause = g_engine->pauseEngine();
 	g_engine->saveGameState(slot, Common::String::format("Retour %u salle %d", sequence, room));
+
+	// « Où j'en étais ? » : une image de la salle, lue par l'appli à côté des sauvegardes.
+	Graphics::Surface view;
+	if (Graphics::createThumbnail(view)) {
+		const Common::String name = Common::String::format("%s.vue%d.bmp", ConfMan.getActiveDomainName().c_str(), slot);
+		Common::ScopedPtr<Common::OutSaveFile> file(g_system->getSavefileManager()->openForSaving(name, false));
+		if (file) {
+			Image::writeBMP(*file, view);
+			file->finalize();
+		}
+		view.free();
+	}
 }
 
 class MSCUMMRewind : public Dialog {

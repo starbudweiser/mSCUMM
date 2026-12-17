@@ -183,5 +183,6 @@
   "settings.mouse.none": "Aucun",
   "settings.mouse.middle": "Clic molette",
   "settings.mouse.x1": "Bouton précédent",
-  "settings.mouse.x2": "Bouton suivant"
+  "settings.mouse.x2": "Bouton suivant",
+  "detail.views.title": "Où j'en étais ?"
 }

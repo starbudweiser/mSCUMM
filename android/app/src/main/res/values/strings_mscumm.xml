@@ -15,6 +15,7 @@
     <string name="mscumm_view_grid">Grid</string>
     <string name="mscumm_resume_slot">Resume · Slot %1$d</string>
     <string name="mscumm_launch">Play game</string>
+    <string name="mscumm_recent_views">Where was I?</string>
     <string name="mscumm_local_saves">Local saves</string>
     <string name="mscumm_no_saves">No local saves for this game.</string>
     <string name="mscumm_config">Configuration</string>

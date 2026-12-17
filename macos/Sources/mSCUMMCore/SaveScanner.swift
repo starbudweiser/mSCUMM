@@ -34,6 +34,22 @@ public enum SaveScanner {
         }
     }
 
+    /// « Où j'en étais ? » : les dernières salles vues, de la plus récente à la plus ancienne
+    /// (images « cible.vueNN.bmp » écrites par le moteur, NN étant l'emplacement du point de retour).
+    public static func recentViews(for target: String, in directory: URL, limit: Int = 5) -> [GameSaveSlot] {
+        let fm = FileManager.default
+        let items = (try? fm.contentsOfDirectory(at: directory, includingPropertiesForKeys: [.contentModificationDateKey])) ?? []
+        let prefix = target.lowercased() + ".vue"
+        let views: [GameSaveSlot] = items.compactMap { url in
+            let name = url.lastPathComponent.lowercased()
+            guard name.hasPrefix(prefix), name.hasSuffix(".bmp"),
+                  let slot = Int(name.dropFirst(prefix.count).dropLast(4)) else { return nil }
+            let date = (try? url.resourceValues(forKeys: [.contentModificationDateKey]))?.contentModificationDate
+            return GameSaveSlot(slot: slot, name: "", date: date ?? .distantPast, fileURL: url)
+        }
+        return Array(views.sorted { $0.date > $1.date }.prefix(limit))
+    }
+
     public static func parseSlotNumber(_ ext: String) -> Int? {
         if ext.hasPrefix("s"), let n = Int(ext.dropFirst()), n >= 0 && n <= 999 {
             return n

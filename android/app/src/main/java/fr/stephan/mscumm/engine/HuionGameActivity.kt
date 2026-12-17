@@ -232,7 +232,7 @@ class HuionGameActivity : ScummVMActivity() {
                 stylusController?.sendKeyTap(KeyEvent.KEYCODE_O, 'o'.code, KeyEvent.META_ALT_ON)
             }, hudBtnParams())
         }
-        if (intent.getStringExtra("mscumm_engine") == "sci") {
+        if (intent.getStringExtra("mscumm_engine") in listOf("sci", "scumm")) {
             left.addView(makeHudButton(getString(R.string.mscumm_hud_rewind)) {
                 stylusController?.sendKeyTap(KeyEvent.KEYCODE_R, 'r'.code, KeyEvent.META_ALT_ON)
             }, hudBtnParams())

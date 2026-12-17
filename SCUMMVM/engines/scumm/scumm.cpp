@@ -19,6 +19,7 @@
  *
  */
 
+#include "gui/mscumm-rewind.h"
 #include "common/config-manager.h"
 #include "common/compression/clickteam.h"
 #include "common/debug-channels.h"
@@ -3296,6 +3297,9 @@ load_game:
 
 	if (shouldQuit())
 		return;
+
+	if (!_saveLoadFlag)
+		GUI::mscummRewindTick(_currentRoom); // mSCUMM : point de retour à chaque salle
 
 	// HACK: If a load was requested, immediately perform it. This avoids
 	// drawing the current room right after the load is request but before

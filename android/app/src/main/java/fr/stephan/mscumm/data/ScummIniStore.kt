@@ -154,7 +154,8 @@ class ScummIniStore(private val context: Context) {
                         else -> null
                     },
                     cdPaths = kv["cd_paths"]?.split('|')?.map { it.trim() }?.filter { it.isNotEmpty() } ?: emptyList(),
-                    saves = scanSaves(sec, savesDir)
+                    saves = scanSaves(sec, savesDir),
+                    views = scanViews(sec, savesDir)
                 )
             )
         }
@@ -355,6 +356,17 @@ class ScummIniStore(private val context: Context) {
             }
         }
         file.writeText(serializeIni(sections))
+    }
+
+    /** « Où j'en étais ? » : images « cible.vueNN.bmp » écrites par le moteur à chaque salle. */
+    private fun scanViews(target: String, dir: File): List<GameSaveSlot> {
+        val prefix = "${target.lowercase()}.vue"
+        return (dir.listFiles() ?: emptyArray()).mapNotNull { f ->
+            val name = f.name.lowercase()
+            if (!name.startsWith(prefix) || !name.endsWith(".bmp")) return@mapNotNull null
+            val slot = name.removePrefix(prefix).removeSuffix(".bmp").toIntOrNull() ?: return@mapNotNull null
+            GameSaveSlot(slot = slot, name = "", modifiedAtMs = f.lastModified(), file = f)
+        }.sortedByDescending { it.modifiedAtMs }.take(5)
     }
 
     private fun scanSaves(target: String, dir: File): List<GameSaveSlot> {

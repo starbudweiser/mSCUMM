@@ -96,6 +96,38 @@ struct GameDetailView: View {
                     .help(isFav ? l10n.t("detail.favorite.remove") : l10n.t("detail.favorite.add"))
                 }
 
+                // Où j'en étais ?
+                let views = SaveScanner.recentViews(for: game.target, in: store.savesURL)
+                if !views.isEmpty {
+                    VStack(alignment: .leading, spacing: 7) {
+                        Text(l10n.t("detail.views.title").uppercased())
+                            .font(.system(size: 11, weight: .semibold))
+                            .tracking(0.5)
+                            .foregroundStyle(FRD.textMuted)
+                        LazyVGrid(columns: [GridItem(.flexible(), spacing: 8), GridItem(.flexible())], spacing: 8) {
+                            ForEach(views) { view in
+                                Button {
+                                    store.launch(game, saveSlot: view.slot)
+                                } label: {
+                                    VStack(spacing: 3) {
+                                        if let image = NSImage(contentsOf: view.fileURL) {
+                                            Image(nsImage: image)
+                                                .resizable()
+                                                .aspectRatio(contentMode: .fit)
+                                                .clipShape(RoundedRectangle(cornerRadius: 6, style: .continuous))
+                                        }
+                                        Text(Self.shortDate(view.date))
+                                            .font(.system(size: 10.5).monospacedDigit())
+                                            .foregroundStyle(FRD.textMuted)
+                                    }
+                                }
+                                .buttonStyle(.plain)
+                                .disabled(store.runningTarget != nil)
+                            }
+                        }
+                    }
+                }
+
                 // Carte Sauvegardes locales
                 VStack(alignment: .leading, spacing: 7) {
                     Text(l10n.t("detail.saves.title").uppercased())

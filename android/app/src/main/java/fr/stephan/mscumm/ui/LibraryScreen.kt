@@ -25,6 +25,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.SolidColor
+import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
@@ -482,6 +483,30 @@ fun LibraryScreen(
                 }
 
                 // Sauvegardes locales
+                if (selectedGame.views.isNotEmpty()) {
+                    DetailCard(title = stringResource(R.string.mscumm_recent_views)) {
+                        selectedGame.views.chunked(3).forEach { line ->
+                            Row(horizontalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.fillMaxWidth()) {
+                                line.forEach { view ->
+                                    val image = remember(view.file.path, view.modifiedAtMs) {
+                                        android.graphics.BitmapFactory.decodeFile(view.file.path)?.asImageBitmap()
+                                    }
+                                    if (image != null) {
+                                        androidx.compose.foundation.Image(
+                                            bitmap = image,
+                                            contentDescription = null,
+                                            contentScale = ContentScale.FillWidth,
+                                            modifier = Modifier.weight(1f).clip(RoundedCornerShape(6.dp))
+                                                .clickable { onLaunchGame(selectedGame, view.slot) }
+                                        )
+                                    }
+                                }
+                                repeat(3 - line.size) { Spacer(Modifier.weight(1f)) }
+                            }
+                            Spacer(Modifier.height(8.dp))
+                        }
+                    }
+                }
                 DetailCard(title = stringResource(R.string.mscumm_local_saves)) {
                     if (selectedGame.saves.isEmpty()) {
                         Text(stringResource(R.string.mscumm_no_saves), fontSize = 11.5.sp, color = c.textMuted)

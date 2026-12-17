@@ -34,3 +34,4 @@
 - 1.0.6 (2026-12-17) : publie la traduction Sierra, la fenêtre de jeu réduite, le panneau en jeu et F5 à la souris.
 - Rembobinage (jeux Sierra) : point de retour à chaque changement de salle (emplacements 88 à 99), bouton Retour sur la tablette, Alt+R ou panneau en jeu sur Mac. Essayé sur GK1 (tablette). Non publié.
 - 1.0.7 (2026-12-17) : publie le rembobinage anti-impasse.
+- 1.0.8 (2026-12-17) : « Où j'en étais ? » (fiches Mac et tablette) et rembobinage étendu aux jeux LucasArts. Publié sans essai à l'écran.

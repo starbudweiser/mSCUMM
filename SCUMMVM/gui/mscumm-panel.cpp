@@ -127,7 +127,7 @@ MSCUMMPanel::MSCUMMPanel() : Dialog(0, 0, 10, 10) {
 	toggle(tScreen, kScreen, g_system->getFeatureState(OSystem::kFeatureFullscreenMode));
 
 	_y += 8 * _scale;
-	if (ConfMan.get("engineid") == "sci") {
+	if (ConfMan.get("engineid") == "sci" || ConfMan.get("engineid") == "scumm") {
 		new ButtonWidget(this, 20 * _scale, _y, 340 * _scale, 24 * _scale, text(tRewind), Common::U32String(), kRewind);
 		_y += 32 * _scale;
 	}

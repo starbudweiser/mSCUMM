@@ -183,5 +183,6 @@
   "settings.mouse.none": "Ninguno",
   "settings.mouse.middle": "Clic central",
   "settings.mouse.x1": "Botón atrás",
-  "settings.mouse.x2": "Botón adelante"
+  "settings.mouse.x2": "Botón adelante",
+  "detail.views.title": "¿Por dónde iba?"
 }
