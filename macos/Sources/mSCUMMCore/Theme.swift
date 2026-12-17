@@ -18,7 +18,7 @@ public enum FRD {
     public static let titlebarHeight: CGFloat = 36
     public static let sidebarWidth: CGFloat = 248
     public static let detailWidth: CGFloat = 296
-    public static let defaultWindowSize = NSSize(width: 1160, height: 720)
+    public static let defaultWindowSize = NSSize(width: 1160, height: 825)
     public static let minWindowSize = NSSize(width: 960, height: 600)
 
     // Couleurs dynamiques Sombre / Clair sable

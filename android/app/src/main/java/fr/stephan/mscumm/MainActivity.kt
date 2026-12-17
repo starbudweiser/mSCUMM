@@ -149,7 +149,6 @@ class MainActivity : ComponentActivity() {
                         hasStorageAccess = hasAccess,
                         onRequestStorage = { requestFullStorageAccess() },
                         onScanGames = { launchScanAllGames() },
-                        onOpenEngineMenu = { launchScummEngineRaw() },
                         onOpenSettings = { showSettings = true },
                         onToggleFavorite = { game ->
                             store.toggleFavorite(game.target)
@@ -255,21 +254,6 @@ class MainActivity : ComponentActivity() {
             Intent(this, HuionGameActivity::class.java).apply {
                 putExtra("mscumm_args", args)
                 putExtra("mscumm_scan_only", true)
-            }
-        )
-    }
-
-    private fun launchScummEngineRaw() {
-        val ini = store.activeIniFile()
-        store.syncGlobalsToIni(store.loadPrefs())
-        val args = arrayOf(
-            "ScummVM",
-            "--config=${ini.absolutePath}",
-            "--savepath=${store.activeSavesDir().absolutePath}"
-        )
-        startActivity(
-            Intent(this, HuionGameActivity::class.java).apply {
-                putExtra("mscumm_args", args)
             }
         )
     }

@@ -62,7 +62,6 @@ fun LibraryScreen(
     hasStorageAccess: Boolean,
     onRequestStorage: () -> Unit,
     onScanGames: () -> Unit,
-    onOpenEngineMenu: () -> Unit,
     onOpenSettings: () -> Unit,
     onToggleFavorite: (ScummGame) -> Unit,
     onToggleGameMenus: (ScummGame) -> Unit = {},
@@ -236,36 +235,28 @@ fun LibraryScreen(
                 modifier = Modifier.fillMaxWidth(),
                 horizontalArrangement = Arrangement.spacedBy(6.dp)
             ) {
-                Box(
+                Row(
                     modifier = Modifier
                         .weight(1f)
                         .height(32.dp)
                         .clip(RoundedCornerShape(FrdDimens.radiusControl))
                         .background(c.control)
-                        .clickable { onOpenEngineMenu() },
-                    contentAlignment = Alignment.Center
+                        .clickable { onOpenSettings() },
+                    horizontalArrangement = Arrangement.spacedBy(8.dp, Alignment.CenterHorizontally),
+                    verticalAlignment = Alignment.CenterVertically
                 ) {
+                    Icon(
+                        imageVector = Icons.Rounded.Tune,
+                        contentDescription = null,
+                        tint = c.textMuted,
+                        modifier = Modifier.size(16.dp)
+                    )
                     Text(
-                        text = stringResource(R.string.mscumm_add_game),
+                        text = stringResource(R.string.mscumm_settings),
                         fontSize = 11.5.sp,
                         fontWeight = FontWeight.Medium,
                         color = c.text,
                         maxLines = 1
-                    )
-                }
-                Box(
-                    modifier = Modifier
-                        .size(32.dp)
-                        .clip(RoundedCornerShape(FrdDimens.radiusControl))
-                        .background(c.control)
-                        .clickable { onOpenSettings() },
-                    contentAlignment = Alignment.Center
-                ) {
-                    Icon(
-                        imageVector = Icons.Rounded.Tune,
-                        contentDescription = stringResource(R.string.mscumm_settings),
-                        tint = c.textMuted,
-                        modifier = Modifier.size(16.dp)
                     )
                 }
             }

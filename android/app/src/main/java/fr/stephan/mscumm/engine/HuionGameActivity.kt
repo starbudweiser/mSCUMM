@@ -179,6 +179,11 @@ class HuionGameActivity : ScummVMActivity() {
             setTextSize(TypedValue.COMPLEX_UNIT_SP, 12f)
             gravity = Gravity.CENTER
         }
+        val logo = android.widget.ImageView(this).apply {
+            setImageResource(R.drawable.mscumm_logo)
+            adjustViewBounds = true
+        }
+        card.addView(logo, LinearLayout.LayoutParams(dp(150), LinearLayout.LayoutParams.WRAP_CONTENT).apply { bottomMargin = dp(14) })
         card.addView(spinner)
         card.addView(title)
         if (scannedPath.isNotEmpty()) card.addView(sub)

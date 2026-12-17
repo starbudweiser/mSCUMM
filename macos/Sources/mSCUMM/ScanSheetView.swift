@@ -65,11 +65,20 @@ struct ScanSheetView: View {
             // Zone résultats
             Group {
                 if store.isScanning {
-                    HStack(spacing: 10) {
-                        ProgressView().controlSize(.small)
-                        Text(l10n.t("scan.scanning"))
-                            .font(.system(size: 13))
-                            .foregroundStyle(FRD.textMuted)
+                    VStack(spacing: 14) {
+                        if let logo = FRD.bundledImage("mscumm-logo") {
+                            Image(nsImage: logo)
+                                .resizable()
+                                .interpolation(.high)
+                                .aspectRatio(contentMode: .fit)
+                                .frame(height: 84)
+                        }
+                        HStack(spacing: 10) {
+                            ProgressView().controlSize(.small)
+                            Text(l10n.t("scan.scanning"))
+                                .font(.system(size: 13))
+                                .foregroundStyle(FRD.textMuted)
+                        }
                     }
                     .frame(maxWidth: .infinity, minHeight: 160)
                 } else if let err = store.scanError {

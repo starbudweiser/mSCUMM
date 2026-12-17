@@ -40,3 +40,4 @@
 - 1.0.10 (2026-12-17) : logo mSCUMM dans les barres latérales, crédit des auteurs complété (Claude Code), guide PDF mis à jour.
 - 1.0.11 (2026-12-17) : mise en page Android adaptative (tablettes, pliables, téléphones), stylet à gomme, accent vert pastel, guide PDF neutre.
 - 1.0.12 (2026-12-17) : écran de lancement des jeux aux couleurs de mSCUMM (fond sombre, logo), titres de la grille sur deux lignes.
+- 1.0.13 (2026-12-17) : logo mSCUMM sur les écrans d'analyse, lanceur ScummVM retiré (bouton « Open engine » supprimé sur Android), fenêtre Mac en 1160×825 par défaut.
