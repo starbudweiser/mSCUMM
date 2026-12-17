@@ -13,14 +13,14 @@ struct SidebarView: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 12) {
-            // Logo officiel complet ScummVM
-            if let logo = FRD.bundledImage("scummvm-logo") {
+            // Logo mSCUMM
+            if let logo = FRD.bundledImage("mscumm-logo") {
                 VStack(spacing: 8) {
                     Image(nsImage: logo)
                         .resizable()
                         .interpolation(.high)
                         .aspectRatio(contentMode: .fit)
-                        .frame(height: 36)
+                        .frame(height: 84)
                         .frame(maxWidth: .infinity)
                     Rectangle()
                         .fill(FRD.border)

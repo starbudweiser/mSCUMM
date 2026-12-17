@@ -1,5 +1,10 @@
 """mSCUMM, document « Guide » (FR | EN)."""
 from socle_pdf import *
+import socle_pdf
+
+# Le nom « mSCUMM » (majuscules larges) est réduit pour tenir dans la plaque de couverture.
+_css = socle_pdf.css
+socle_pdf.css = lambda accent, h1=60: _css(accent, min(h1, 50))
 
 d = Doc("guide", ("Guide de l'utilisateur", "User guide"), "cover-guide.jpg")
 d.cover(("Les classiques ScummVM sur Mac et sur tablette Huion.",
@@ -15,7 +20,7 @@ d.add(title(("Installation", "Installation"), ("Deux appareils, une même biblio
       text("mSCUMM existe en deux versions : une appli Mac pour Apple Silicon et une appli Android pour la tablette Huion Note E. Elles ne se synchronisent pas : chaque appareil a ses propres jeux et ses propres sauvegardes.",
            "mSCUMM comes in two versions: a Mac app for Apple Silicon and an Android app for the Huion Note E tablet. They do not sync: each device keeps its own games and saves.") +
       h3(("Sur Mac", "On Mac")) +
-      steps([("Télécharger <b>mSCUMM-1.0.9.zip</b> depuis la page des versions du dépôt, puis le décompresser.",
+      steps([("Télécharger <b>mSCUMM-1.0.10.zip</b> depuis la page des versions du dépôt, puis le décompresser.",
               "Download <b>mSCUMM-1.0.9.zip</b> from the repository releases page, then unzip it."),
              ("Glisser mSCUMM dans le dossier Applications. L'appli est signée et notarisée par Apple.",
               "Drag mSCUMM into the Applications folder. The app is signed and notarized by Apple."),

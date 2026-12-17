@@ -55,7 +55,7 @@
     <string name="mscumm_settings_games_dir">Cartella giochi</string>
     <string name="mscumm_settings_saves_dir">Cartella salvataggi</string>
     <string name="mscumm_about_title">Informazioni su mSCUMM</string>
-    <string name="mscumm_about_authors">Starbudweiser &amp; Antigravity (Google)</string>
+    <string name="mscumm_about_authors">Starbudweiser, Antigravity (Google) &amp; Claude Code (Anthropic)</string>
     <string name="mscumm_about_license">Licenza GPL-3.0. Basato su ScummVM 2026.4.0.</string>
     <string name="mscumm_about_support">Sostieni il progetto</string>
     <string name="mscumm_hud_save">Salva</string>

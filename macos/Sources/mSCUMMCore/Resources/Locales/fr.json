@@ -141,7 +141,7 @@
   "about.menu": "À propos de mSCUMM",
   "about.version": "Version %@ (%@)",
   "about.tagline": "Lanceur natif et fork personnel de ScummVM 2026.4.0 pour macOS et Huion Note E.",
-  "about.authors": "Starbudweiser & Antigravity (Google)",
+  "about.authors": "Starbudweiser, Antigravity (Google) & Claude Code (Anthropic)",
   "about.license": "Licence GPL-3.0. © 2026 Starbudweiser. DESKTOP MAC TOOLKIT.",
   "about.disclaimer": "Fourni en l'état, sans garantie.",
   "about.credit": "Basé sur ScummVM 2026.4.0, sans affiliation avec l'équipe ScummVM.",

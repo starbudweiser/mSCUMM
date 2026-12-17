@@ -70,10 +70,10 @@ fun SettingsScreen(
         ) {
             Box(modifier = Modifier.fillMaxWidth(), contentAlignment = Alignment.Center) {
                 Image(
-                    painter = painterResource(R.drawable.mscumm_wordmark),
-                    contentDescription = "ScummVM",
+                    painter = painterResource(R.drawable.mscumm_logo),
+                    contentDescription = "mSCUMM",
                     contentScale = ContentScale.Fit,
-                    modifier = Modifier.height(30.dp)
+                    modifier = Modifier.height(84.dp)
                 )
             }
             HorizontalDivider(thickness = 0.5.dp, color = c.border)
