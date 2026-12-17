@@ -140,7 +140,7 @@
   "upd.err.version": "Versione scaricata non valida.",
   "about.menu": "Informazioni su mSCUMM",
   "about.version": "Versione %@ (%@)",
-  "about.tagline": "Launcher nativo e fork personale di ScummVM 2026.4.0 per macOS e Huion Note E.",
+  "about.tagline": "Launcher nativo e fork personale di ScummVM 2026.4.0 per macOS e tablet Android.",
   "about.authors": "Starbudweiser, Antigravity (Google) & Claude Code (Anthropic)",
   "about.license": "Licenza GPL-3.0. © 2026 Starbudweiser. DESKTOP MAC TOOLKIT.",
   "about.disclaimer": "Fornito così com'è, senza garanzia.",

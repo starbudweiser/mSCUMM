@@ -187,7 +187,9 @@ class StylusInputController(
         when (e.actionMasked) {
             MotionEvent.ACTION_DOWN -> {
                 scummvm.pushEvent(ScummVMEvents.JE_MOUSE_MOVE, x, y, 0, 0, 0, 0)
-                if (isSideButtonPressed(e)) {
+                // Le stylet Huion n'a pas de bouton latéral : son extrémité gomme joue ce rôle
+                // (les stylets à bouton latéral restent pris en charge).
+                if (e.getToolType(0) == MotionEvent.TOOL_TYPE_ERASER || isSideButtonPressed(e)) {
                     when (prefs.stylusSideAction) {
                         StylusSideAction.RIGHT_CLICK -> {
                             rightDown = true

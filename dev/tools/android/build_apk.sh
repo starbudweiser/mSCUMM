@@ -50,5 +50,5 @@ gradle assembleRelease --no-daemon
 
 APK_SRC="$ANDROID_DIR/app/build/outputs/apk/release/app-release.apk"
 mkdir -p "$ROOT/dev/work/android-out"
-cp -f "$APK_SRC" "$ROOT/dev/work/android-out/mSCUMM-huion-arm64.apk"
-echo "OK : $ROOT/dev/work/android-out/mSCUMM-huion-arm64.apk ($(du -h "$ROOT/dev/work/android-out/mSCUMM-huion-arm64.apk" | awk '{print $1}'))"
+cp -f "$APK_SRC" "$ROOT/dev/work/android-out/mSCUMM-android-arm64.apk"
+echo "OK : $ROOT/dev/work/android-out/mSCUMM-android-arm64.apk ($(du -h "$ROOT/dev/work/android-out/mSCUMM-android-arm64.apk" | awk '{print $1}'))"

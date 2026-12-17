@@ -22,9 +22,9 @@
     <string name="mscumm_engine">Motor</string>
     <string name="mscumm_display">Pantalla</string>
     <string name="mscumm_folder">Carpeta</string>
-    <string name="mscumm_stylus_card">Lápiz Huion PW510</string>
+    <string name="mscumm_stylus_card">Lápiz</string>
     <string name="mscumm_stylus_hover">Cursor al sobrevolar</string>
-    <string name="mscumm_stylus_side">Botón lateral</string>
+    <string name="mscumm_stylus_side">Extremo borrador del lápiz</string>
     <string name="mscumm_stylus_palm">Rechazo de palma</string>
     <string name="mscumm_active">Activo</string>
     <string name="mscumm_inactive">Desactivado</string>
@@ -36,13 +36,13 @@
     <string name="mscumm_empty_title">Ningún juego detectado</string>
     <string name="mscumm_empty_body">Copie sus carpetas de juegos ScummVM en /Games/Scummvm y pulse Escanear.</string>
     <string name="mscumm_back_library">Volver a biblioteca</string>
-    <string name="mscumm_settings_stylus_title">Lápiz Huion PW510 y táctil</string>
+    <string name="mscumm_settings_stylus_title">Lápiz y táctil</string>
     <string name="mscumm_settings_hover_desc">Mueve el cursor al acercar la punta sin tocar la pantalla.</string>
-    <string name="mscumm_settings_side_desc">Acción del botón lateral principal del lápiz.</string>
+    <string name="mscumm_settings_side_desc">Acción del extremo borrador del lápiz (o del botón lateral de otro lápiz).</string>
     <string name="mscumm_settings_palm_desc">Ignora la mano mientras el lápiz sobrevuela (350 ms de margen).</string>
     <string name="mscumm_settings_touch_fallback">Modo táctil sin lápiz</string>
     <string name="mscumm_settings_touch_desc">1 dedo = clic izquierdo, 2 dedos = clic derecho, arrastrar = cursor.</string>
-    <string name="mscumm_settings_hud">Barras rápidas laterales (16:10)</string>
+    <string name="mscumm_settings_hud">Barras rápidas laterales</string>
     <string name="mscumm_settings_hud_desc">Coloca accesos rápidos en los márgenes alrededor de juegos 4:3.</string>
     <string name="mscumm_hud_visible">Visibles</string>
     <string name="mscumm_hud_collapsed">Plegadas</string>
@@ -64,7 +64,7 @@
     <string name="mscumm_hud_hide">Ocultar</string>
     <string name="mscumm_hud_quit">Salir</string>
     <string name="mscumm_games_count">%1$d juegos</string>
-    <string name="mscumm_arch_footer">arm64-v8a · OpenGL ES 3 · 1920×1200</string>
+    <string name="mscumm_arch_footer">arm64-v8a · OpenGL ES 3 · %1$s</string>
     <string name="mscumm_autoconfig_btn">Config auto</string>
     <string name="mscumm_profile_exact">Perfil óptimo · Exacto</string>
     <string name="mscumm_profile_engine">Perfil óptimo · Motor</string>

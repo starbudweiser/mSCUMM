@@ -7,8 +7,8 @@ _css = socle_pdf.css
 socle_pdf.css = lambda accent, h1=60: _css(accent, min(h1, 50))
 
 d = Doc("guide", ("Guide de l'utilisateur", "User guide"), "cover-guide.jpg")
-d.cover(("Les classiques ScummVM sur Mac et sur tablette Huion.",
-         "The ScummVM classics on Mac and on the Huion tablet."))
+d.cover(("Les classiques ScummVM sur Mac et sur tablette Android.",
+         "The ScummVM classics on Mac and on Android tablets."))
 d.toc()
 
 # 1 ---------------------------------------------------------------------------------------------------------------------------
@@ -17,18 +17,18 @@ d.opener("1", ("Prise en main", "Getting started"),
           "mSCUMM keeps your adventure games in one library and runs them with the ScummVM 2026.4.0 engine."),
          "start.jpg", ("Démarrer", "Start"))
 d.add(title(("Installation", "Installation"), ("Deux appareils, une même bibliothèque", "Two devices, one library")) +
-      text("mSCUMM existe en deux versions : une appli Mac pour Apple Silicon et une appli Android pour la tablette Huion Note E. Elles ne se synchronisent pas : chaque appareil a ses propres jeux et ses propres sauvegardes.",
-           "mSCUMM comes in two versions: a Mac app for Apple Silicon and an Android app for the Huion Note E tablet. They do not sync: each device keeps its own games and saves.") +
+      text("mSCUMM existe en deux versions : une appli Mac pour Apple Silicon et une appli Android pour les tablettes (Android 12 ou plus récent, processeur arm64). Elles ne se synchronisent pas : chaque appareil a ses propres jeux et ses propres sauvegardes.",
+           "mSCUMM comes in two versions: a Mac app for Apple Silicon and an Android app for tablets (Android 12 or newer, arm64 processor). They do not sync: each device keeps its own games and saves.") +
       h3(("Sur Mac", "On Mac")) +
-      steps([("Télécharger <b>mSCUMM-1.0.10.zip</b> depuis la page des versions du dépôt, puis le décompresser.",
+      steps([("Télécharger <b>mSCUMM-1.0.11.zip</b> depuis la page des versions du dépôt, puis le décompresser.",
               "Download <b>mSCUMM-1.0.9.zip</b> from the repository releases page, then unzip it."),
              ("Glisser mSCUMM dans le dossier Applications. L'appli est signée et notarisée par Apple.",
               "Drag mSCUMM into the Applications folder. The app is signed and notarized by Apple."),
              ("Au premier lancement, choisir le dossier qui contient vos jeux. mSCUMM les détecte tout seul.",
               "On first launch, pick the folder that holds your games. mSCUMM detects them by itself.")]) +
       h3(("Sur la tablette", "On the tablet")) +
-      steps([("Installer <b>mSCUMM-huion-arm64.apk</b>. Les versions suivantes arrivent par la mise à jour automatique.",
-              "Install <b>mSCUMM-huion-arm64.apk</b>. Later versions arrive through automatic updates."),
+      steps([("Installer <b>mSCUMM-android-arm64.apk</b>. Les versions suivantes arrivent par la mise à jour automatique.",
+              "Install <b>mSCUMM-android-arm64.apk</b>. Later versions arrive through automatic updates."),
              ("Copier les jeux dans <code>/Games/Scummvm</code>, un dossier par jeu.",
               "Copy the games into <code>/Games/Scummvm</code>, one folder per game."),
              ("Accorder l'accès aux fichiers, puis toucher « Scanner ».",
@@ -104,16 +104,16 @@ d.add(title(("Sur Mac", "On Mac"), ("Panneau, souris et retour arrière", "Panel
       text("À chaque changement de salle, mSCUMM garde un point de retour (douze au maximum, au moins trente secondes d'écart). Ils utilisent les emplacements de sauvegarde 88 à 99 et n'effacent jamais vos sauvegardes.",
            "At every room change mSCUMM keeps a return point (twelve at most, at least thirty seconds apart). They use save slots 88 to 99 and never overwrite your saves."),
       ("En jeu", "In game"))
-d.add(title(("Sur la tablette", "On the tablet")  , ("Boutons latéraux et stylet", "Side buttons and stylus")) +
+d.add(title(("Sur la tablette", "On the tablet")  , ("Rails latéraux et stylet", "Side rails and stylus")) +
       shot("tab-jeu", ("Les rails latéraux : stylet, rendu, retour, sauvegarde, clavier, menu F5, format, masquer, quitter.",
                        "The side rails: stylus, look, rewind, save, keys, F5 menu, aspect, hide, quit.")) +
-      text("Le stylet PW510 déplace le curseur en survol et clique en touchant. Le bouton latéral fait un clic droit, ouvre le menu F5 ou met en pause. Le rejet de paume ignore le doigt tant que le stylet est proche.",
-           "The PW510 stylus moves the cursor on hover and clicks on touch. The side button does a right click, opens the F5 menu or pauses. Palm rejection ignores fingers while the stylus is near."),
+      text("Avec un stylet, le curseur suit la pointe en survol et un appui fait un clic gauche. L'extrémité gomme du stylet (ou le bouton latéral, sur un stylet qui en a un) fait un clic droit, ouvre le menu F5 ou met en pause, au choix. Le rejet de paume ignore le doigt tant que le stylet est proche.",
+           "With a stylus, the cursor follows the tip on hover and a touch is a left click. The eraser end of the stylus (or the side button, on a stylus that has one) does a right click, opens the F5 menu or pauses, as you choose. Palm rejection ignores fingers while the stylus is near."),
       ("En jeu", "In game"))
 
 d.add(title(("Réglages de la tablette", "Tablet settings"), ("Survol, paume et rails", "Hover, palm and rails")) +
-      shot("tab-reglages", ("Réglages de la tablette : survol, bouton latéral, paume, repli au doigt, rails.", "Tablet settings: hover, side button, palm, finger fallback, rails.")) +
-      bullets([("Les rails latéraux se règlent en visibles, repliés ou masqués.", "The side rails can be visible, collapsed or hidden."),
+      shot("tab-reglages", ("Réglages de la tablette : survol, gomme du stylet, paume, repli au doigt, rails.", "Tablet settings: hover, stylus eraser, palm, finger fallback, rails.")) +
+      bullets([("Les rails latéraux se règlent en visibles, repliés ou masqués. Sur un écran à peine plus large que 4:3, ils démarrent repliés pour ne pas cacher le jeu.", "The side rails can be visible, collapsed or hidden. On a screen barely wider than 4:3 they start collapsed so they do not cover the game."),
                ("Sans stylet, un doigt clique à gauche, deux doigts à droite, et glisser déplace le curseur.", "Without the stylus, one finger left-clicks, two fingers right-click, and dragging moves the cursor.")]),
       ("En jeu", "In game"))
 

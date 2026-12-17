@@ -6,7 +6,7 @@
     <string name="mscumm_recent">Récents</string>
     <string name="mscumm_engines">Moteurs</string>
     <string name="mscumm_engine_all">Tous</string>
-    <string name="mscumm_tablet_storage">Stockage tablette</string>
+    <string name="mscumm_tablet_storage">Stockage</string>
     <string name="mscumm_scan">Scanner</string>
     <string name="mscumm_add_game">Ouvrir le moteur</string>
     <string name="mscumm_settings">Réglages</string>
@@ -22,9 +22,9 @@
     <string name="mscumm_engine">Moteur</string>
     <string name="mscumm_display">Affichage</string>
     <string name="mscumm_folder">Dossier</string>
-    <string name="mscumm_stylus_card">Stylet Huion PW510</string>
+    <string name="mscumm_stylus_card">Stylet</string>
     <string name="mscumm_stylus_hover">Curseur au survol</string>
-    <string name="mscumm_stylus_side">Bouton latéral</string>
+    <string name="mscumm_stylus_side">Gomme du stylet</string>
     <string name="mscumm_stylus_palm">Rejet de paume</string>
     <string name="mscumm_active">Actif</string>
     <string name="mscumm_inactive">Désactivé</string>
@@ -36,13 +36,13 @@
     <string name="mscumm_empty_title">Aucun jeu détecté</string>
     <string name="mscumm_empty_body">Copiez vos dossiers de jeux ScummVM dans /Games/Scummvm puis appuyez sur Scanner.</string>
     <string name="mscumm_back_library">Retour bibliothèque</string>
-    <string name="mscumm_settings_stylus_title">Stylet Huion PW510 et tactile</string>
+    <string name="mscumm_settings_stylus_title">Stylet et tactile</string>
     <string name="mscumm_settings_hover_desc">Déplace le curseur en approchant la pointe sans toucher l\'écran.</string>
-    <string name="mscumm_settings_side_desc">Action déclenchée par le bouton latéral principal du stylet.</string>
+    <string name="mscumm_settings_side_desc">Action déclenchée par l\'extrémité gomme du stylet (ou le bouton latéral d\'un autre stylet).</string>
     <string name="mscumm_settings_palm_desc">Ignore la main dès que le stylet survole l\'écran (grâce 350 ms).</string>
     <string name="mscumm_settings_touch_fallback">Secours tactile sans stylet</string>
     <string name="mscumm_settings_touch_desc">1 doigt = clic gauche, 2 doigts = clic droit, glisser = curseur.</string>
-    <string name="mscumm_settings_hud">Barres rapides latérales (16:10)</string>
+    <string name="mscumm_settings_hud">Barres rapides latérales</string>
     <string name="mscumm_settings_hud_desc">Place les raccourcis dans les marges noires autour des jeux 4:3.</string>
     <string name="mscumm_hud_visible">Visibles</string>
     <string name="mscumm_hud_collapsed">Repliées</string>
@@ -64,7 +64,7 @@
     <string name="mscumm_hud_hide">Masquer</string>
     <string name="mscumm_hud_quit">Quitter</string>
     <string name="mscumm_games_count">%1$d jeux</string>
-    <string name="mscumm_arch_footer">arm64-v8a · OpenGL ES 3 · 1920×1200</string>
+    <string name="mscumm_arch_footer">arm64-v8a · OpenGL ES 3 · %1$s</string>
     <string name="mscumm_autoconfig_btn">Config auto</string>
     <string name="mscumm_profile_exact">Profil optimal · Exact</string>
     <string name="mscumm_profile_engine">Profil optimal · Moteur</string>

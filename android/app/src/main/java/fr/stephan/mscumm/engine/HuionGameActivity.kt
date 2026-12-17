@@ -93,7 +93,11 @@ class HuionGameActivity : ScummVMActivity() {
         if (isScanOnly) {
             installScanOverlay()
         } else if (prefs.hudMode != HudMode.HIDDEN) {
-            hudCollapsed = (prefs.hudMode == HudMode.COLLAPSED)
+            // Les rails (72 dp de chaque côté) ne tiennent que sur un écran plus large que 4:3 :
+            // sinon (tablette 4:3, petit écran) ils masqueraient le jeu et démarrent repliés.
+            val screen = resources.displayMetrics
+            val marginDp = (screen.widthPixels - screen.heightPixels * 4f / 3f) / 2f / screen.density
+            hudCollapsed = (prefs.hudMode == HudMode.COLLAPSED) || marginDp < 64f
             installSideHudRails(prefs)
         } else {
             applyEffectiveStretchFill()
@@ -160,7 +164,7 @@ class HuionGameActivity : ScummVMActivity() {
         }
         val spinner = ProgressBar(this).apply {
             isIndeterminate = true
-            indeterminateTintList = android.content.res.ColorStateList.valueOf(Color.parseColor("#84C2FF"))
+            indeterminateTintList = android.content.res.ColorStateList.valueOf(Color.parseColor("#86E39B"))
         }
         val title = TextView(this).apply {
             text = getString(R.string.mscumm_scanning_title)
@@ -200,10 +204,10 @@ class HuionGameActivity : ScummVMActivity() {
         val badge = pwBadge ?: return
         val bg = GradientDrawable().apply {
             cornerRadius = dp(10).toFloat()
-            setColor(if (active) Color.parseColor("#84C2FF") else Color.parseColor("#232327"))
+            setColor(if (active) Color.parseColor("#86E39B") else Color.parseColor("#232327"))
         }
         badge.background = bg
-        badge.setTextColor(if (active) Color.parseColor("#062847") else Color.parseColor("#E8E8ED"))
+        badge.setTextColor(if (active) Color.parseColor("#0A3517") else Color.parseColor("#E8E8ED"))
     }
 
     private fun installSideHudRails(prefs: HuionPrefs) {
@@ -220,7 +224,7 @@ class HuionGameActivity : ScummVMActivity() {
             setPadding(dp(8), dp(12), dp(8), dp(12))
         }
 
-        val pw = makeHudButton("PW510", accent = true) {}
+        val pw = makeHudButton("PEN", accent = true) {}
         pwBadge = pw
         left.addView(pw, hudBtnParams())
         val rBtn = makeHudButton(renderShortLabel(currentRenderMode), highlight = currentRenderMode != RenderMode.CLASSIC) {
@@ -363,7 +367,7 @@ class HuionGameActivity : ScummVMActivity() {
         val bg = GradientDrawable().apply {
             cornerRadius = dp(10).toFloat()
             val fill = when {
-                accent -> Color.parseColor("#84C2FF")
+                accent -> Color.parseColor("#86E39B")
                 highlight -> Color.parseColor("#8EE6AD")
                 danger -> Color.parseColor("#2C2C31")
                 else -> Color.parseColor("#1C1C1F")
@@ -377,7 +381,7 @@ class HuionGameActivity : ScummVMActivity() {
             setTextSize(TypedValue.COMPLEX_UNIT_SP, 10.5f)
             setTextColor(
                 when {
-                    accent -> Color.parseColor("#062847")
+                    accent -> Color.parseColor("#0A3517")
                     highlight -> Color.parseColor("#0E331C")
                     danger -> Color.parseColor("#F79D9D")
                     else -> Color.parseColor("#E8E8ED")
@@ -428,7 +432,7 @@ class HuionGameActivity : ScummVMActivity() {
                 setTextSize(TypedValue.COMPLEX_UNIT_SP, 12f)
                 setTextColor(
                     when {
-                        accent -> Color.parseColor("#062847")
+                        accent -> Color.parseColor("#0A3517")
                         danger -> Color.parseColor("#F79D9D")
                         else -> Color.parseColor("#E8E8ED")
                     }
@@ -437,7 +441,7 @@ class HuionGameActivity : ScummVMActivity() {
                     cornerRadius = dp(8).toFloat()
                     setColor(
                         when {
-                            accent -> Color.parseColor("#84C2FF")
+                            accent -> Color.parseColor("#86E39B")
                             danger -> Color.parseColor("#2C2C31")
                             else -> Color.parseColor("#232327")
                         }
@@ -587,10 +591,10 @@ class HuionGameActivity : ScummVMActivity() {
         shiftKeyBtn?.let { btn ->
             btn.background = GradientDrawable().apply {
                 cornerRadius = dp(8).toFloat()
-                setColor(Color.parseColor(if (shiftActive) "#84C2FF" else "#232327"))
+                setColor(Color.parseColor(if (shiftActive) "#86E39B" else "#232327"))
                 if (!shiftActive) setStroke(1, Color.parseColor("#22FFFFFF"))
             }
-            btn.setTextColor(Color.parseColor(if (shiftActive) "#062847" else "#E8E8ED"))
+            btn.setTextColor(Color.parseColor(if (shiftActive) "#0A3517" else "#E8E8ED"))
         }
         for ((btn, ch) in azertyLetterButtons) {
             btn.text = if (shiftActive) ch.uppercaseChar().toString() else ch.toString()

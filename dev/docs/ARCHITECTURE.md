@@ -2,7 +2,7 @@
 
 Fork personnel de ScummVM 2026.4.0 en deux applications natives au design **Flat Round Doux** (rayon 10 px, thèmes Sombre et Clair sable, 4 langues FR / EN / ES / IT, sans synchronisation réseau) :
 - **macOS (Swift 6 / SwiftUI + AppKit)** : application classique (Dock uniquement), embarquant le moteur ScummVM compilé nativement pour Apple Silicon.
-- **Android (Kotlin / Jetpack Compose + NDK `arm64-v8a`)** : application conçue pour la **Huion Note E** (Android 15, écran 8,4" IPS 1920×1200 16:10, Helio G99, stylet PW510 PenTech 3.0 à survol et bouton latéral), dossier jeux `/Games/Scummvm`.
+- **Android (Kotlin / Jetpack Compose + NDK `arm64-v8a`)** : application pour tablettes Android (testée sur la **Huion Note E**) (Android 15, écran 8,4" IPS 1920×1200 16:10, Helio G99, stylet PW510 PenTech 3.0 à survol et bouton latéral), dossier jeux `/Games/Scummvm`.
 
 ## 1. Arborescence du projet
 
@@ -20,7 +20,7 @@ mSCUMM/
 │   │   └── Views/               # LibraryView, SidebarView, GameDetailView, ScanSheet, SettingsView
 │   ├── Resources/               # Localizations (fr/en/es/it), AppIcon.icns, SoundFont
 │   └── Tests/                   # Tests unitaires (INI, détection, traductions 4 langues)
-├── android/                     # Application Android Huion Note E (Gradle + Kotlin Compose)
+├── android/                     # Application Android (tablettes) (Gradle + Kotlin Compose)
 │   ├── app/src/main/
 │   │   ├── java/fr/stephan/mscumm/
 │   │   │   ├── ui/              # Écrans Flat Round Doux (Bibliothèque, Détail, Réglages, À propos)
@@ -73,12 +73,13 @@ mSCUMM/
   - Mise à jour automatique GitHub Releases (`Updater.swift` + `UpdateSection` dans Réglages) et « À propos » (`Starbudweiser & Antigravity (Google)`, GPL-3.0, lien `♥ Soutenir le projet`).
   - Présence : Dock uniquement, 4 langues (`fr`, `en`, `es`, `it`).
 
-## 4. Application Android — Huion Note E (Kotlin / Jetpack Compose)
+## 4. Application Android — tablettes (Kotlin / Jetpack Compose)
 
-### Spécificités matérielles Huion Note E (Model X50)
+### Appareil de référence : Huion Note E (Model X50)
 - **Écran** : 8,4" IPS mat 1920×1200 (16:10, 270 PPI, 60 Hz, 99 % sRGB).
 - **Plateforme** : Android 15, MediaTek Helio G99 (`arm64-v8a`), 6 Go RAM.
-- **Stylet** : **PW510 PenTech 3.0** (sans batterie, survol >400 PPS, bouton latéral).
+- **Stylet** : **PW510 PenTech 3.0** (sans batterie, survol >400 PPS, pointe et extrémité gomme, pas de bouton latéral).
+- **Autres appareils** : Android 12 ou plus récent, `arm64-v8a`. Mise en page large (≥ 780 dp : 3 colonnes), moyenne (≥ 520 dp : 2 colonnes, fiche en fenêtre) ou étroite (liste seule, barre latérale et fiche en fenêtres).
 
 ### Modules & flux
 - **`StorageScanner` (`/Games/Scummvm`)** :
@@ -91,11 +92,11 @@ mSCUMM/
   - Affiche la surface OpenGL ES ScummVM en 4:3 centré dans le 16:10 (soit 1600×1200 au centre + 160 px de marge noire de chaque côté).
   - **Survol PW510 (`ACTION_HOVER_MOVE`, `TOOL_TYPE_STYLUS`)** : déplace le curseur ScummVM en temps réel sans clic.
   - **Pointe posée (`ACTION_DOWN` / `ACTION_UP`)** : clic gauche exact aux coordonnées transformées dans la zone 4:3.
-  - **Bouton latéral PW510 (`BUTTON_STYLUS_PRIMARY` / `BUTTON_SECONDARY`)** : clic droit (ou Menu F5 / Pause selon le réglage).
+  - **Extrémité gomme (`TOOL_TYPE_ERASER`) ou bouton latéral (`BUTTON_STYLUS_PRIMARY` / `BUTTON_SECONDARY`)** : clic droit (ou Menu F5 / Pause selon le réglage).
   - **Rejet de paume** : bloque tout événement `TOOL_TYPE_FINGER` tant que le stylet est détecté en survol ou contact, plus 350 ms de grâce après levée.
   - **Secours tactile** : 1 doigt = clic gauche, 2 doigts = clic droit, glisser = curseur relatif/direct.
   - **HUD latéral repliable** : logé dans les deux bandes noires 16:10 (PW510, Sauver, Clavier virtuel à gauche ; Menu F5, Masquer HUD, Quitter à droite) — ne recouvre jamais l'image du jeu.
-- **Distribution Android** : APK signé localement (`mSCUMM-huion-arm64.apk`) installable directement via `adb install` ou copie sur la tablette.
+- **Distribution Android** : APK signé localement (`mSCUMM-android-arm64.apk`) installable directement via `adb install` ou copie sur la tablette.
 
 ## 5. Plan d'exécution par étapes
 

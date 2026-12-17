@@ -6,7 +6,7 @@
     <string name="mscumm_recent">Recent</string>
     <string name="mscumm_engines">Engines</string>
     <string name="mscumm_engine_all">All</string>
-    <string name="mscumm_tablet_storage">Tablet storage</string>
+    <string name="mscumm_tablet_storage">Storage</string>
     <string name="mscumm_scan">Scan</string>
     <string name="mscumm_add_game">Open engine</string>
     <string name="mscumm_settings">Settings</string>
@@ -22,9 +22,9 @@
     <string name="mscumm_engine">Engine</string>
     <string name="mscumm_display">Display</string>
     <string name="mscumm_folder">Folder</string>
-    <string name="mscumm_stylus_card">Huion PW510 Stylus</string>
+    <string name="mscumm_stylus_card">Stylus</string>
     <string name="mscumm_stylus_hover">Hover cursor</string>
-    <string name="mscumm_stylus_side">Side button</string>
+    <string name="mscumm_stylus_side">Stylus eraser end</string>
     <string name="mscumm_stylus_palm">Palm rejection</string>
     <string name="mscumm_active">Active</string>
     <string name="mscumm_inactive">Off</string>
@@ -36,13 +36,13 @@
     <string name="mscumm_empty_title">No games detected yet</string>
     <string name="mscumm_empty_body">Copy your ScummVM game folders into /Games/Scummvm then tap Scan.</string>
     <string name="mscumm_back_library">Back to library</string>
-    <string name="mscumm_settings_stylus_title">Huion PW510 Stylus &amp; Touch</string>
+    <string name="mscumm_settings_stylus_title">Stylus &amp; Touch</string>
     <string name="mscumm_settings_hover_desc">Moves the in-game cursor when hovering the nib above the screen.</string>
-    <string name="mscumm_settings_side_desc">Action triggered by the primary stylus side button.</string>
+    <string name="mscumm_settings_side_desc">Action triggered by the eraser end of the stylus (or the side button of another stylus).</string>
     <string name="mscumm_settings_palm_desc">Ignores finger touches while stylus is hovering (350 ms grace).</string>
     <string name="mscumm_settings_touch_fallback">Touch fallback without stylus</string>
     <string name="mscumm_settings_touch_desc">1 finger = left click, 2 fingers = right click, drag = cursor.</string>
-    <string name="mscumm_settings_hud">16:10 side shortcut rails</string>
+    <string name="mscumm_settings_hud">Side shortcut rails</string>
     <string name="mscumm_settings_hud_desc">Places quick actions in the side margins around 4:3 games.</string>
     <string name="mscumm_hud_visible">Visible</string>
     <string name="mscumm_hud_collapsed">Collapsed</string>
@@ -64,7 +64,7 @@
     <string name="mscumm_hud_hide">Hide</string>
     <string name="mscumm_hud_quit">Quit</string>
     <string name="mscumm_games_count">%1$d games</string>
-    <string name="mscumm_arch_footer">arm64-v8a · OpenGL ES 3 · 1920×1200</string>
+    <string name="mscumm_arch_footer">arm64-v8a · OpenGL ES 3 · %1$s</string>
     <string name="mscumm_autoconfig_btn">Auto-config</string>
     <string name="mscumm_profile_exact">Optimal · Exact</string>
     <string name="mscumm_profile_engine">Optimal · Engine</string>

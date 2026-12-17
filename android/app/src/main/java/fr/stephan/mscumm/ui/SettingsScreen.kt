@@ -28,6 +28,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.runtime.*
 import fr.stephan.mscumm.data.*
 import org.scummvm.scummvm.R
@@ -49,19 +50,19 @@ fun SettingsScreen(
     val c = LocalFrdColors.current
     val ctx = LocalContext.current
 
-    Row(
+    // Écran large : colonne d'identité à gauche ; écran étroit (téléphone) : bandeau au-dessus des réglages.
+    BoxWithConstraints(
         modifier = Modifier
             .fillMaxSize()
             .background(c.bg)
             .systemBarsPadding()
-            .padding(8.dp),
-        horizontalArrangement = Arrangement.spacedBy(8.dp)
+            .padding(8.dp)
     ) {
+        val narrow = maxWidth < 520.dp
         // Colonne gauche
+        val leftPanel: @Composable (Modifier) -> Unit = { panelMod ->
         Column(
-            modifier = Modifier
-                .width(220.dp)
-                .fillMaxHeight()
+            modifier = panelMod
                 .clip(RoundedCornerShape(FrdDimens.radiusPanel))
                 .background(c.raised)
                 .border(0.5.dp, c.border, RoundedCornerShape(FrdDimens.radiusPanel))
@@ -73,23 +74,25 @@ fun SettingsScreen(
                     painter = painterResource(R.drawable.mscumm_logo),
                     contentDescription = "mSCUMM",
                     contentScale = ContentScale.Fit,
-                    modifier = Modifier.height(84.dp)
+                    modifier = Modifier.height(if (narrow) 56.dp else 84.dp)
                 )
             }
             HorizontalDivider(thickness = 0.5.dp, color = c.border)
-            BrandedAppName(fontSize = 14.sp)
-            Text(stringResource(R.string.mscumm_about_authors), fontSize = 11.5.sp, fontWeight = FontWeight.SemiBold, color = c.text)
-            Text(stringResource(R.string.mscumm_about_license), fontSize = 11.sp, color = c.textMuted)
-            Text(
-                text = "♥ " + stringResource(R.string.mscumm_about_support),
-                fontSize = 11.5.sp,
-                color = c.accentText,
-                textDecoration = TextDecoration.Underline,
-                modifier = Modifier.clickable {
-                    ctx.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse("https://github.com/sponsors/starbudweiser")))
-                }
-            )
-            Spacer(Modifier.weight(1f))
+            if (!narrow) {
+                BrandedAppName(fontSize = 14.sp)
+                Text(stringResource(R.string.mscumm_about_authors), fontSize = 11.5.sp, fontWeight = FontWeight.SemiBold, color = c.text)
+                Text(stringResource(R.string.mscumm_about_license), fontSize = 11.sp, color = c.textMuted)
+                Text(
+                    text = "♥ " + stringResource(R.string.mscumm_about_support),
+                    fontSize = 11.5.sp,
+                    color = c.accentText,
+                    textDecoration = TextDecoration.Underline,
+                    modifier = Modifier.clickable {
+                        ctx.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse("https://github.com/sponsors/starbudweiser")))
+                    }
+                )
+            }
+            if (!narrow) Spacer(Modifier.weight(1f))
             Box(
                 modifier = Modifier
                     .fillMaxWidth()
@@ -102,11 +105,12 @@ fun SettingsScreen(
                 Text("← " + stringResource(R.string.mscumm_back_library), fontSize = 12.5.sp, fontWeight = FontWeight.SemiBold, color = c.text)
             }
         }
+        }
 
         // Corps réglages
+        val bodyPanel: @Composable (Modifier) -> Unit = { panelMod ->
         Column(
-            modifier = Modifier
-                .weight(1f)
+            modifier = panelMod
                 .fillMaxHeight()
                 .clip(RoundedCornerShape(FrdDimens.radiusPanel))
                 .background(c.card)
@@ -126,14 +130,10 @@ fun SettingsScreen(
 
                 HorizontalDivider(thickness = 0.5.dp, color = c.border)
 
-                Row(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .padding(horizontal = 14.dp, vertical = 10.dp),
-                    horizontalArrangement = Arrangement.SpaceBetween,
-                    verticalAlignment = Alignment.CenterVertically
-                ) {
-                    Column(modifier = Modifier.weight(1f)) {
+                AdaptiveRow(
+                    modifier = Modifier.fillMaxWidth().padding(horizontal = 14.dp, vertical = 10.dp)
+                ) { w ->
+                    Column(modifier = w) {
                         Text(stringResource(R.string.mscumm_stylus_side), fontSize = 13.sp, fontWeight = FontWeight.Medium, color = c.text)
                         Text(stringResource(R.string.mscumm_settings_side_desc), fontSize = 11.5.sp, color = c.textMuted)
                     }
@@ -165,14 +165,10 @@ fun SettingsScreen(
 
                 HorizontalDivider(thickness = 0.5.dp, color = c.border)
 
-                Row(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .padding(horizontal = 14.dp, vertical = 10.dp),
-                    horizontalArrangement = Arrangement.SpaceBetween,
-                    verticalAlignment = Alignment.CenterVertically
-                ) {
-                    Column(modifier = Modifier.weight(1f)) {
+                AdaptiveRow(
+                    modifier = Modifier.fillMaxWidth().padding(horizontal = 14.dp, vertical = 10.dp)
+                ) { w ->
+                    Column(modifier = w) {
                         Text(stringResource(R.string.mscumm_settings_hud), fontSize = 13.sp, fontWeight = FontWeight.Medium, color = c.text)
                         Text(stringResource(R.string.mscumm_settings_hud_desc), fontSize = 11.5.sp, color = c.textMuted)
                     }
@@ -208,14 +204,10 @@ fun SettingsScreen(
 
                 HorizontalDivider(thickness = 0.5.dp, color = c.border)
 
-                Row(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .padding(horizontal = 14.dp, vertical = 10.dp),
-                    horizontalArrangement = Arrangement.SpaceBetween,
-                    verticalAlignment = Alignment.CenterVertically
-                ) {
-                    Column(modifier = Modifier.weight(1f).padding(end = 10.dp)) {
+                AdaptiveRow(
+                    modifier = Modifier.fillMaxWidth().padding(horizontal = 14.dp, vertical = 10.dp)
+                ) { w ->
+                    Column(modifier = w.padding(end = 10.dp)) {
                         Text(
                             text = stringResource(
                                 R.string.mscumm_db_summary,
@@ -267,14 +259,10 @@ fun SettingsScreen(
             // Stockage local + Thème
             Text(stringResource(R.string.mscumm_settings_storage).uppercase(), fontSize = 11.sp, fontWeight = FontWeight.SemiBold, color = c.textMuted)
             SettingsGroup {
-                Row(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .padding(horizontal = 14.dp, vertical = 10.dp),
-                    horizontalArrangement = Arrangement.SpaceBetween,
-                    verticalAlignment = Alignment.CenterVertically
-                ) {
-                    Column(modifier = Modifier.weight(1f).padding(end = 10.dp)) {
+                AdaptiveRow(
+                    modifier = Modifier.fillMaxWidth().padding(horizontal = 14.dp, vertical = 10.dp)
+                ) { w ->
+                    Column(modifier = w.padding(end = 10.dp)) {
                         Text(stringResource(R.string.mscumm_render_title), fontSize = 13.sp, fontWeight = FontWeight.Medium, color = c.text)
                         Text(stringResource(R.string.mscumm_render_desc), fontSize = 11.5.sp, color = c.textMuted)
                     }
@@ -291,14 +279,10 @@ fun SettingsScreen(
 
                 HorizontalDivider(thickness = 0.5.dp, color = c.border)
 
-                Row(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .padding(horizontal = 14.dp, vertical = 10.dp),
-                    horizontalArrangement = Arrangement.SpaceBetween,
-                    verticalAlignment = Alignment.CenterVertically
-                ) {
-                    Column(modifier = Modifier.weight(1f).padding(end = 10.dp)) {
+                AdaptiveRow(
+                    modifier = Modifier.fillMaxWidth().padding(horizontal = 14.dp, vertical = 10.dp)
+                ) { w ->
+                    Column(modifier = w.padding(end = 10.dp)) {
                         Text(stringResource(R.string.mscumm_scaler_title), fontSize = 13.sp, fontWeight = FontWeight.Medium, color = c.text)
                         Text(stringResource(R.string.mscumm_scaler_desc), fontSize = 11.5.sp, color = c.textMuted)
                     }
@@ -323,14 +307,10 @@ fun SettingsScreen(
 
                 HorizontalDivider(thickness = 0.5.dp, color = c.border)
 
-                Row(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .padding(horizontal = 14.dp, vertical = 10.dp),
-                    horizontalArrangement = Arrangement.SpaceBetween,
-                    verticalAlignment = Alignment.CenterVertically
-                ) {
-                    Column(modifier = Modifier.weight(1f).padding(end = 10.dp)) {
+                AdaptiveRow(
+                    modifier = Modifier.fillMaxWidth().padding(horizontal = 14.dp, vertical = 10.dp)
+                ) { w ->
+                    Column(modifier = w.padding(end = 10.dp)) {
                         Text(stringResource(R.string.mscumm_shader_title), fontSize = 13.sp, fontWeight = FontWeight.Medium, color = c.text)
                         Text(stringResource(R.string.mscumm_shader_desc), fontSize = 11.5.sp, color = c.textMuted)
                     }
@@ -349,14 +329,10 @@ fun SettingsScreen(
 
                 HorizontalDivider(thickness = 0.5.dp, color = c.border)
 
-                Row(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .padding(horizontal = 14.dp, vertical = 10.dp),
-                    horizontalArrangement = Arrangement.SpaceBetween,
-                    verticalAlignment = Alignment.CenterVertically
-                ) {
-                    Column(modifier = Modifier.weight(1f).padding(end = 10.dp)) {
+                AdaptiveRow(
+                    modifier = Modifier.fillMaxWidth().padding(horizontal = 14.dp, vertical = 10.dp)
+                ) { w ->
+                    Column(modifier = w.padding(end = 10.dp)) {
                         Text(stringResource(R.string.mscumm_game_menus_title), fontSize = 13.sp, fontWeight = FontWeight.Medium, color = c.text)
                         Text(stringResource(R.string.mscumm_game_menus_desc), fontSize = 11.5.sp, color = c.textMuted)
                     }
@@ -379,14 +355,10 @@ fun SettingsScreen(
 
                 HorizontalDivider(thickness = 0.5.dp, color = c.border)
 
-                Row(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .padding(horizontal = 14.dp, vertical = 10.dp),
-                    horizontalArrangement = Arrangement.SpaceBetween,
-                    verticalAlignment = Alignment.CenterVertically
-                ) {
-                    Column(modifier = Modifier.weight(1f).padding(end = 10.dp)) {
+                AdaptiveRow(
+                    modifier = Modifier.fillMaxWidth().padding(horizontal = 14.dp, vertical = 10.dp)
+                ) { w ->
+                    Column(modifier = w.padding(end = 10.dp)) {
                         Text(stringResource(R.string.mscumm_settings_games_dir), fontSize = 13.sp, fontWeight = FontWeight.Medium, color = c.text)
                         Text(prefs.gamesDirPath, fontSize = 11.sp, fontFamily = FontFamily.Monospace, color = c.accentText)
                     }
@@ -439,6 +411,50 @@ fun SettingsScreen(
                     ) { onUpdatePrefs(prefs.copy(themeMode = it)) }
                 }
             }
+            if (narrow) {
+                // Sur écran étroit, les crédits passent en bas des réglages (le bandeau reste court).
+                BrandedAppName(fontSize = 14.sp)
+                Text(stringResource(R.string.mscumm_about_authors), fontSize = 11.5.sp, fontWeight = FontWeight.SemiBold, color = c.text)
+                Text(stringResource(R.string.mscumm_about_license), fontSize = 11.sp, color = c.textMuted)
+                Text(
+                    text = "♥ " + stringResource(R.string.mscumm_about_support),
+                    fontSize = 11.5.sp,
+                    color = c.accentText,
+                    textDecoration = TextDecoration.Underline,
+                    modifier = Modifier.clickable {
+                        ctx.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse("https://github.com/sponsors/starbudweiser")))
+                    }
+                )
+            }
+        }
+        }
+
+        CompositionLocalProvider(LocalNarrow provides narrow) {
+            if (narrow) {
+                Column(Modifier.fillMaxSize(), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                    leftPanel(Modifier.fillMaxWidth())
+                    bodyPanel(Modifier.weight(1f).fillMaxWidth())
+                }
+            } else {
+                Row(Modifier.fillMaxSize(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    leftPanel(Modifier.width(220.dp).fillMaxHeight())
+                    bodyPanel(Modifier.weight(1f))
+                }
+            }
+        }
+    }
+}
+
+private val LocalNarrow = compositionLocalOf { false }
+
+/** Ligne de réglage : texte à gauche et commande à droite ; sur écran étroit, la commande passe sous le texte. */
+@Composable
+private fun AdaptiveRow(modifier: Modifier, content: @Composable (Modifier) -> Unit) {
+    if (LocalNarrow.current) {
+        Column(modifier = modifier, verticalArrangement = Arrangement.spacedBy(8.dp)) { content(Modifier.fillMaxWidth()) }
+    } else {
+        Row(modifier = modifier, horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.CenterVertically) {
+            content(Modifier.weight(1f))
         }
     }
 }

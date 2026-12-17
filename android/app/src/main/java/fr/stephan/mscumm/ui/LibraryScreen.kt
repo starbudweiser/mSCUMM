@@ -20,6 +20,11 @@ import androidx.compose.material.icons.rounded.*
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
+import androidx.compose.foundation.layout.BoxWithConstraints
+import androidx.compose.ui.window.DialogProperties
+import androidx.compose.material.icons.rounded.Close
+import androidx.compose.material.icons.rounded.Menu
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Alignment
@@ -72,6 +77,8 @@ fun LibraryScreen(
     var gridMode by remember { mutableStateOf(false) }
     var query by remember { mutableStateOf("") }
     var selectedTarget by rememberSaveable { mutableStateOf<String?>(null) }
+    var detailOpen by rememberSaveable { mutableStateOf(false) }   // fiche du jeu en fenêtre (écrans moyens et étroits)
+    var menuOpen by rememberSaveable { mutableStateOf(false) }     // barre latérale en fenêtre (écrans étroits)
     var cdPickerMode by remember { mutableStateOf<Boolean?>(null) } // null = closed, true = pick image, false = pick folder
 
     val filtered = remember(games, sideTab, engineFilter, query) {
@@ -87,23 +94,29 @@ fun LibraryScreen(
 
     val selectedGame = filtered.firstOrNull { it.target == selectedTarget } ?: filtered.firstOrNull()
 
-    Row(
+    // Trois mises en page : large (3 colonnes, tablette 16:10), moyenne (2 colonnes, fiche en fenêtre),
+    // étroite (liste seule, barre latérale et fiche en fenêtre : téléphone, pliable replié).
+    BoxWithConstraints(
         modifier = Modifier
             .fillMaxSize()
             .background(c.bg)
             .systemBarsPadding()
-            .padding(8.dp),
-        horizontalArrangement = Arrangement.spacedBy(8.dp)
+            .padding(8.dp)
     ) {
-        // ========== 1. BARRE LATÉRALE (224 dp) ==========
+        val layoutWide = maxWidth >= 780.dp      // une tablette 8 pouces fait environ 800 dp en paysage
+        val layoutCompact = maxWidth < 520.dp
+        val sidebarScrolls = !layoutWide || maxHeight < 480.dp   // écran large mais bas (téléphone en paysage)
+
+        // ========== 1. BARRE LATÉRALE ==========
+        val sidebarPanel: @Composable (Modifier) -> Unit = { panelMod ->
         Column(
-            modifier = Modifier
-                .width(224.dp)
+            modifier = panelMod
                 .fillMaxHeight()
                 .clip(RoundedCornerShape(FrdDimens.radiusPanel))
                 .background(c.raised)
                 .border(0.5.dp, c.border, RoundedCornerShape(FrdDimens.radiusPanel))
-                .padding(horizontal = 10.dp, vertical = 8.dp),
+                .padding(horizontal = 10.dp, vertical = 8.dp)
+                .then(if (!sidebarScrolls) Modifier else Modifier.verticalScroll(rememberScrollState())),
             verticalArrangement = Arrangement.spacedBy(6.dp)
         ) {
             // Logo officiel complet ScummVM
@@ -117,21 +130,10 @@ fun LibraryScreen(
                     painter = painterResource(R.drawable.mscumm_logo),
                     contentDescription = "mSCUMM",
                     contentScale = ContentScale.Fit,
-                    modifier = Modifier.height(78.dp)
+                    modifier = Modifier.height(54.dp)
                 )
             }
             HorizontalDivider(thickness = 0.5.dp, color = c.border)
-
-            Row(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .padding(horizontal = 4.dp),
-                horizontalArrangement = Arrangement.SpaceBetween,
-                verticalAlignment = Alignment.CenterVertically
-            ) {
-                BrandedAppName(fontSize = 13.sp)
-                Text("Huion Note E", fontSize = 10.5.sp, color = c.textMuted)
-            }
 
             // Vues Bibliothèque
             Column(verticalArrangement = Arrangement.spacedBy(1.dp)) {
@@ -169,7 +171,7 @@ fun LibraryScreen(
                             Box(
                                 modifier = Modifier
                                     .weight(1f)
-                                    .height(26.dp)
+                                    .height(24.dp)
                                     .clip(CircleShape)
                                     .background(if (on) c.accent else c.control)
                                     .clickable { engineFilter = if (on) null else cat },
@@ -188,7 +190,7 @@ fun LibraryScreen(
                 }
             }
 
-            Spacer(modifier = Modifier.weight(1f))
+            if (!sidebarScrolls) Spacer(modifier = Modifier.weight(1f)) else Spacer(modifier = Modifier.height(8.dp))
 
             // Encart stockage /Games/Scummvm centré
             Column(
@@ -201,12 +203,6 @@ fun LibraryScreen(
                 horizontalAlignment = Alignment.CenterHorizontally,
                 verticalArrangement = Arrangement.spacedBy(4.dp)
             ) {
-                Text(
-                    text = stringResource(R.string.mscumm_tablet_storage).uppercase(),
-                    fontSize = 9.5.sp,
-                    fontWeight = FontWeight.SemiBold,
-                    color = c.textMuted
-                )
                 Text(
                     text = prefs.gamesDirPath.removePrefix("/storage/emulated/0").ifEmpty { "/Games/Scummvm" },
                     fontSize = 11.sp,
@@ -274,11 +270,12 @@ fun LibraryScreen(
                 }
             }
         }
+        }
 
         // ========== 2. ZONE CENTRALE : BIBLIOTHÈQUE ==========
+        val centerPanel: @Composable (Modifier) -> Unit = { panelMod ->
         Column(
-            modifier = Modifier
-                .weight(1f)
+            modifier = panelMod
                 .fillMaxHeight()
                 .clip(RoundedCornerShape(FrdDimens.radiusPanel))
                 .background(c.card)
@@ -292,6 +289,14 @@ fun LibraryScreen(
                 verticalAlignment = Alignment.CenterVertically
             ) {
                 Row(verticalAlignment = Alignment.Bottom, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    if (layoutCompact) {
+                        Icon(
+                            Icons.Rounded.Menu,
+                            contentDescription = null,
+                            tint = c.text,
+                            modifier = Modifier.size(22.dp).clickable { menuOpen = true }
+                        )
+                    }
                     Text(stringResource(R.string.mscumm_library), fontSize = 16.sp, fontWeight = FontWeight.Bold, color = c.text)
                     Text(stringResource(R.string.mscumm_games_count, filtered.size), fontSize = 12.sp, color = c.textMuted)
                 }
@@ -384,13 +389,13 @@ fun LibraryScreen(
                         GameListRow(
                             game = game,
                             selected = selectedGame?.target == game.target,
-                            onClick = { selectedTarget = game.target }
+                            onClick = { selectedTarget = game.target; detailOpen = true }
                         )
                     }
                 }
             } else {
                 LazyVerticalGrid(
-                    columns = GridCells.Fixed(2),
+                    columns = GridCells.Adaptive(minSize = 150.dp),
                     modifier = Modifier.weight(1f),
                     horizontalArrangement = Arrangement.spacedBy(8.dp),
                     verticalArrangement = Arrangement.spacedBy(8.dp)
@@ -399,7 +404,7 @@ fun LibraryScreen(
                         GameGridTile(
                             game = game,
                             selected = selectedGame?.target == game.target,
-                            onClick = { selectedTarget = game.target }
+                            onClick = { selectedTarget = game.target; detailOpen = true }
                         )
                     }
                 }
@@ -408,14 +413,19 @@ fun LibraryScreen(
             HorizontalDivider(thickness = 0.5.dp, color = c.border)
             Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
                 Text(stringResource(R.string.mscumm_games_count, filtered.size), fontSize = 11.sp, color = c.textMuted)
-                Text(stringResource(R.string.mscumm_arch_footer), fontSize = 11.sp, color = c.textMuted)
+                val metrics = LocalContext.current.resources.displayMetrics
+                Text(
+                    stringResource(R.string.mscumm_arch_footer, "${maxOf(metrics.widthPixels, metrics.heightPixels)}×${minOf(metrics.widthPixels, metrics.heightPixels)}"),
+                    fontSize = 11.sp, color = c.textMuted, maxLines = 1, overflow = TextOverflow.Ellipsis
+                )
             }
         }
+        }
 
-        // ========== 3. PANNEAU DE DÉTAIL + STYLET PW510 (286 dp) ==========
+        // ========== 3. PANNEAU DE DÉTAIL + STYLET ==========
+        val detailPanel: @Composable (Modifier) -> Unit = { panelMod ->
         Column(
-            modifier = Modifier
-                .width(286.dp)
+            modifier = panelMod
                 .fillMaxHeight()
                 .clip(RoundedCornerShape(FrdDimens.radiusPanel))
                 .background(c.raised)
@@ -716,6 +726,45 @@ fun LibraryScreen(
                     if (prefs.palmRejection) stringResource(R.string.mscumm_active) else stringResource(R.string.mscumm_inactive),
                     accentValue = prefs.palmRejection
                 )
+            }
+        }
+        }
+
+        // ========== Assemblage selon la largeur ==========
+        when {
+            layoutWide -> Row(Modifier.fillMaxSize(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                sidebarPanel(Modifier.width(224.dp))
+                centerPanel(Modifier.weight(1f))
+                detailPanel(Modifier.width(286.dp))
+            }
+            !layoutCompact -> Row(Modifier.fillMaxSize(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                sidebarPanel(Modifier.width(190.dp))
+                centerPanel(Modifier.weight(1f))
+            }
+            else -> centerPanel(Modifier.fillMaxSize())
+        }
+        if (!layoutWide && detailOpen && selectedGame != null) {
+            Dialog(onDismissRequest = { detailOpen = false }, properties = DialogProperties(usePlatformDefaultWidth = false)) {
+                Box(Modifier.fillMaxSize().systemBarsPadding().padding(10.dp), contentAlignment = Alignment.Center) {
+                    detailPanel(Modifier.widthIn(max = 460.dp).fillMaxWidth())
+                    Box(
+                        modifier = Modifier
+                            .align(Alignment.TopEnd)
+                            .padding(6.dp)
+                            .size(34.dp)
+                            .clip(CircleShape)
+                            .background(c.control)
+                            .clickable { detailOpen = false },
+                        contentAlignment = Alignment.Center
+                    ) { Icon(Icons.Rounded.Close, contentDescription = null, tint = c.text, modifier = Modifier.size(18.dp)) }
+                }
+            }
+        }
+        if (layoutCompact && menuOpen) {
+            Dialog(onDismissRequest = { menuOpen = false }, properties = DialogProperties(usePlatformDefaultWidth = false)) {
+                Box(Modifier.fillMaxSize().systemBarsPadding().padding(10.dp), contentAlignment = Alignment.CenterStart) {
+                    sidebarPanel(Modifier.widthIn(max = 300.dp).fillMaxWidth())
+                }
             }
         }
     }

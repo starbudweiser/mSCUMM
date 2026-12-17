@@ -1,6 +1,6 @@
 # mSCUMM
 
-Personal fork and native launcher for ScummVM 2026.4.0, built for macOS (SwiftUI) and the Huion Note E tablet (Android 15, arm64-v8a, PW510 stylus).
+Personal fork and native launcher for ScummVM 2026.4.0, built for macOS (SwiftUI) and Android tablets (Android 12 or newer, arm64-v8a, stylus support).
 
 ## About
 
@@ -34,12 +34,13 @@ mSCUMM is a native macOS and Android frontend wrapping a personal build of Scumm
 - « Où j'en étais ? » : la fiche d'un jeu montre les dernières salles vues, et un clic reprend à cet endroit.
 - Rembobinage anti-impasse pour les jeux Sierra et LucasArts : un point de retour à chaque changement de salle (les 12 derniers, emplacements de sauvegarde 88 à 99). Bouton `Retour` sur la tablette, `⌥R` ou le panneau en jeu sur Mac.
 
-### Android — Huion Note E (Kotlin / Jetpack Compose + NDK `arm64-v8a`)
+### Android — tablettes (Kotlin / Jetpack Compose + NDK `arm64-v8a`)
 - Mise à jour automatique depuis les releases GitHub.
 - Moteur natif `libscummvm.so` compilé pour `arm64-v8a` avec audio **AAudio** natif Android 15 et OpenGL ES 3.
 - Lecture locale directe de `/Games/Scummvm` (sauvegardes dans `/Games/Scummvm/_saves`), détection automatique des nouveaux dossiers au lancement et application automatique des configurations optimales depuis `optimal-configs.json` (avec mise à jour distante à la demande dans Réglages). Aucune synchronisation des jeux ni des sauvegardes.
-- Prise en charge dédiée du stylet **Huion PW510 (PenTech 3.0)** : curseur au survol sans appui, action configurable sur le bouton latéral (clic droit, Menu F5 ou Pause), rejet de paume actif (fenêtre de grâce 350 ms) et secours tactile.
-- Barres rapides repliables logées dans les marges noires 16:10 (1920×1200) autour des jeux 4:3, avec **bascule à chaud du rendu** (`Classique` / `Gouache` / `HD-2D` / `Gouache+`) en cours de partie via OpenGL ES 3.
+- Mise en page adaptative : trois colonnes sur tablette large, deux colonnes sur tablette moyenne, liste seule avec fiche en fenêtre sur téléphone ou écran étroit.
+- Prise en charge du stylet : curseur au survol sans appui, pointe = clic gauche, extrémité gomme (ou bouton latéral d'un stylet qui en a un) = action configurable (clic droit, Menu F5 ou Pause), rejet de paume actif (fenêtre de grâce 350 ms) et secours tactile.
+- Barres rapides repliables logées dans les marges noires autour des jeux 4:3 (repliées d'office si l'écran est à peine plus large que 4:3), avec **bascule à chaud du rendu** (`Classique` / `Gouache` / `HD-2D` / `Gouache+`) en cours de partie via OpenGL ES 3.
 
 ## Documentation
 
@@ -56,10 +57,10 @@ mSCUMM is a native macOS and Android frontend wrapping a personal build of Scumm
 ./build_app.sh          # production -> ~/Applications/Applications Personnelles/mSCUMM.app
 DEV=1 ./build_app.sh    # édition de test vierge -> mSCUMM Dev.app
 
-# Android (Huion Note E) : libscummvm.so + APK arm64-v8a
+# Android (tablettes) : libscummvm.so + APK arm64-v8a
 ./dev/tools/android/build_scummvm_android.sh
 ./dev/tools/android/build_apk.sh
-adb install -r dev/work/android-out/mSCUMM-huion-arm64.apk
+adb install -r dev/work/android-out/mSCUMM-android-arm64.apk
 ```
 
 ## Support / Soutenir

@@ -19,7 +19,7 @@ import androidx.compose.ui.unit.dp
 import fr.stephan.mscumm.data.EngineCategory
 import fr.stephan.mscumm.data.ThemeMode
 
-/** Tokens exacts Flat Round Doux (rayon 10 dp, Sombre pastel / Clair sable orange sable). */
+/** Tokens exacts Flat Round Doux (rayon 10 dp, Sombre pastel / Clair sable, accent vert pastel du logo). */
 @Immutable
 data class FrdColors(
     val isDark: Boolean,
@@ -52,9 +52,9 @@ val FrdDark = FrdColors(
     border = Color(0x17FFFFFF),
     text = Color(0xFFF5F5F7),
     textMuted = Color(0xFF98989F),
-    accent = Color(0xFF84C2FF),
-    onAccent = Color(0xFF062847),
-    accentText = Color(0xFF84C2FF),
+    accent = Color(0xFF86E39B),
+    onAccent = Color(0xFF0A3517),
+    accentText = Color(0xFF86E39B),
     brandM = Color(0xFF52D681),
     ok = Color(0xFF8EE6AD),
     warn = Color(0xFFF9CF87),
@@ -72,9 +72,9 @@ val FrdLightSand = FrdColors(
     border = Color(0xFFD6C9AB),
     text = Color(0xFF2B2619),
     textMuted = Color(0xFF5C533D),
-    accent = Color(0xFFE78A4E),
-    onAccent = Color(0xFF1C180E),
-    accentText = Color(0xFFA8501C),
+    accent = Color(0xFF7CCB93),
+    onAccent = Color(0xFF10301A),
+    accentText = Color(0xFF1E6B38),
     brandM = Color(0xFF1E7A3E),
     ok = Color(0xFF276038),
     warn = Color(0xFF764B06),

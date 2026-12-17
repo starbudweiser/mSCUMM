@@ -6,7 +6,7 @@
     <string name="mscumm_recent">Recenti</string>
     <string name="mscumm_engines">Motori</string>
     <string name="mscumm_engine_all">Tutti</string>
-    <string name="mscumm_tablet_storage">Memoria tablet</string>
+    <string name="mscumm_tablet_storage">Memoria</string>
     <string name="mscumm_scan">Scansiona</string>
     <string name="mscumm_add_game">Apri motore</string>
     <string name="mscumm_settings">Impostazioni</string>
@@ -22,9 +22,9 @@
     <string name="mscumm_engine">Motore</string>
     <string name="mscumm_display">Schermo</string>
     <string name="mscumm_folder">Cartella</string>
-    <string name="mscumm_stylus_card">Stilo Huion PW510</string>
+    <string name="mscumm_stylus_card">Stilo</string>
     <string name="mscumm_stylus_hover">Cursore al passaggio</string>
-    <string name="mscumm_stylus_side">Pulsante laterale</string>
+    <string name="mscumm_stylus_side">Lato gomma dello stilo</string>
     <string name="mscumm_stylus_palm">Rifiuto del palmo</string>
     <string name="mscumm_active">Attivo</string>
     <string name="mscumm_inactive">Disattivo</string>
@@ -36,13 +36,13 @@
     <string name="mscumm_empty_title">Nessun gioco rilevato</string>
     <string name="mscumm_empty_body">Copia le cartelle dei tuoi giochi ScummVM in /Games/Scummvm poi tocca Scansiona.</string>
     <string name="mscumm_back_library">Torna alla libreria</string>
-    <string name="mscumm_settings_stylus_title">Stilo Huion PW510 e touch</string>
+    <string name="mscumm_settings_stylus_title">Stilo e touch</string>
     <string name="mscumm_settings_hover_desc">Sposta il cursore avvicinando la punta senza toccare lo schermo.</string>
-    <string name="mscumm_settings_side_desc">Azione del pulsante laterale principale dello stilo.</string>
+    <string name="mscumm_settings_side_desc">Azione del lato gomma dello stilo (o del pulsante laterale di un altro stilo).</string>
     <string name="mscumm_settings_palm_desc">Ignora la mano mentre lo stilo è in prossimità (margine 350 ms).</string>
     <string name="mscumm_settings_touch_fallback">Modalità touch senza stilo</string>
     <string name="mscumm_settings_touch_desc">1 dito = clic sinistro, 2 dita = clic destro, trascina = cursore.</string>
-    <string name="mscumm_settings_hud">Barre rapide laterali (16:10)</string>
+    <string name="mscumm_settings_hud">Barre rapide laterali</string>
     <string name="mscumm_settings_hud_desc">Posiziona le scorciatoie nei margini neri attorno ai giochi 4:3.</string>
     <string name="mscumm_hud_visible">Visibili</string>
     <string name="mscumm_hud_collapsed">Ridotte</string>
@@ -64,7 +64,7 @@
     <string name="mscumm_hud_hide">Nascondi</string>
     <string name="mscumm_hud_quit">Esci</string>
     <string name="mscumm_games_count">%1$d giochi</string>
-    <string name="mscumm_arch_footer">arm64-v8a · OpenGL ES 3 · 1920×1200</string>
+    <string name="mscumm_arch_footer">arm64-v8a · OpenGL ES 3 · %1$s</string>
     <string name="mscumm_autoconfig_btn">Config auto</string>
     <string name="mscumm_profile_exact">Profilo ottimale · Esatto</string>
     <string name="mscumm_profile_engine">Profilo ottimale · Motore</string>

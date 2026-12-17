@@ -38,3 +38,4 @@
 - 1.0.9 (2026-12-17) : passage de débogage complet (moteur, Mac, Android), shader HD-2D allégé, accessibilité Mac, clé de signature dédiée et sauvegardée, nouveau logo mSCUMM et écran de démarrage animé.
 - Guide PDF FR/EN (21 pages) dans `dev/docs/pdf`, sources `dev/docs/pdf-src`, captures `dev/docs/img`. Joint à la 1.0.9.
 - 1.0.10 (2026-12-17) : logo mSCUMM dans les barres latérales, crédit des auteurs complété (Claude Code), guide PDF mis à jour.
+- 1.0.11 (2026-12-17) : mise en page Android adaptative (tablettes, pliables, téléphones), stylet à gomme, accent vert pastel, guide PDF neutre.
