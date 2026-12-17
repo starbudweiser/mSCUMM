@@ -39,3 +39,4 @@
 - Guide PDF FR/EN (21 pages) dans `dev/docs/pdf`, sources `dev/docs/pdf-src`, captures `dev/docs/img`. Joint à la 1.0.9.
 - 1.0.10 (2026-12-17) : logo mSCUMM dans les barres latérales, crédit des auteurs complété (Claude Code), guide PDF mis à jour.
 - 1.0.11 (2026-12-17) : mise en page Android adaptative (tablettes, pliables, téléphones), stylet à gomme, accent vert pastel, guide PDF neutre.
+- 1.0.12 (2026-12-17) : écran de lancement des jeux aux couleurs de mSCUMM (fond sombre, logo), titres de la grille sur deux lignes.

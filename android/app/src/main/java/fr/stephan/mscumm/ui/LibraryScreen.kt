@@ -1033,7 +1033,7 @@ private fun GameGridTile(game: ScummGame, selected: Boolean, onClick: () -> Unit
             ) {
                 Text(game.monogram, fontSize = 12.sp, fontWeight = FontWeight.Bold, color = sw.ink)
             }
-            Text(game.title, fontSize = 12.5.sp, fontWeight = FontWeight.SemiBold, color = c.text, maxLines = 1, overflow = TextOverflow.Ellipsis)
+            Text(game.title, fontSize = 12.5.sp, fontWeight = FontWeight.SemiBold, color = c.text, maxLines = 2, overflow = TextOverflow.Ellipsis)
         }
         Box(
             modifier = Modifier

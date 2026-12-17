@@ -305,17 +305,19 @@ void splashScreen() {
 	int16 scaledW = (int16)(overlayWidth / scaleFactor);
 	int16 scaledH = (int16)(overlayHeight / scaleFactor);
 
-	// Fill with orange
+	// Fond sombre mSCUMM (#131316)
 	Graphics::Surface screen;
 	screen.create(scaledW, scaledH, g_system->getOverlayFormat());
-	screen.fillRect(Common::Rect(screen.w, screen.h), screen.format.ARGBToColor(0xff, 0xcc, 0x66, 0x00));
+	screen.fillRect(Common::Rect(screen.w, screen.h), screen.format.ARGBToColor(0xff, 0x13, 0x13, 0x16));
 
 	// Print version information
 	const Graphics::Font *font = FontMan.getFontByUsage(Graphics::FontManager::kConsoleFont);
-	int w = font->getStringWidth(gScummVMFullVersion);
+	// (crédit conservé, en gris discret)
+	Common::String credit = Common::String("mSCUMM - ") + gScummVMFullVersion;
+	int w = font->getStringWidth(credit);
 	int x = screen.w - w - 5;
 	int y = screen.h - font->getFontHeight() - 5;
-	font->drawString(&screen, gScummVMFullVersion, x, y, w, screen.format.ARGBToColor(0xff, 0, 0, 0));
+	font->drawString(&screen, credit, x, y, w, screen.format.ARGBToColor(0xff, 0x6b, 0x6b, 0x76));
 
 	// Scale if needed and copy to overlay
 	if (screen.w != overlayWidth) {
