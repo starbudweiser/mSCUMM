@@ -6,6 +6,7 @@
     <string name="mscumm_recent">Récents</string>
     <string name="mscumm_engines">Moteurs</string>
     <string name="mscumm_engine_all">Tous</string>
+    <string name="mscumm_engine_other">Autres</string>
     <string name="mscumm_tablet_storage">Stockage</string>
     <string name="mscumm_scan">Scanner</string>
     <string name="mscumm_add_game">Ouvrir le moteur</string>

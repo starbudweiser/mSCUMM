@@ -157,7 +157,7 @@ fun LibraryScreen(
                     "SCI" to EngineCategory.SCI,
                     "Revolution" to EngineCategory.REVOLUTION,
                     "Grim" to EngineCategory.GRIM,
-                    "Autres" to EngineCategory.OTHER
+                    stringResource(R.string.mscumm_engine_other) to EngineCategory.OTHER
                 )
                 for (rowIdx in 0 until 3) {
                     Row(
@@ -992,7 +992,7 @@ private fun GameListRow(game: ScummGame, selected: Boolean, onClick: () -> Unit)
                 .padding(horizontal = 8.dp, vertical = 2.dp)
         ) {
             Text(
-                text = game.category.label,
+                text = engineLabel(game.category),
                 fontSize = 10.5.sp,
                 fontWeight = FontWeight.SemiBold,
                 color = if (c.isDark) sw.fill else sw.ink
@@ -1032,7 +1032,7 @@ private fun GameGridTile(game: ScummGame, selected: Boolean, onClick: () -> Unit
                 .background(if (c.isDark) c.control else sw.fill)
                 .padding(horizontal = 8.dp, vertical = 2.dp)
         ) {
-            Text(game.category.label, fontSize = 10.sp, fontWeight = FontWeight.SemiBold, color = if (c.isDark) sw.fill else sw.ink)
+            Text(engineLabel(game.category), fontSize = 10.sp, fontWeight = FontWeight.SemiBold, color = if (c.isDark) sw.fill else sw.ink)
         }
     }
 }
@@ -1075,3 +1075,7 @@ private fun KvLine(label: String, value: String, monoAccent: Boolean = false, ac
         )
     }
 }
+
+@Composable
+private fun engineLabel(category: EngineCategory): String =
+    if (category == EngineCategory.OTHER) stringResource(R.string.mscumm_engine_other) else category.label
