@@ -35,6 +35,7 @@
   "library.footer.shown": "%d de %d mostrados",
   "library.footer.arch": "ScummVM 2026.4.0 · Apple Silicon nativo",
   "library.saves.short": "%d guard.",
+  "library.saves.one": "1 guard.",
   "library.playtime.new": "Nuevo",
   "detail.resume": "Reanudar · Ranura %d",
   "detail.launch": "Iniciar juego",

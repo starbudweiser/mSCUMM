@@ -10,6 +10,11 @@ public enum EngineCategory: String, CaseIterable, Identifiable, Codable, Sendabl
 
     public var id: String { rawValue }
 
+    /// Display name: engine names are proper nouns, only "other" is translated.
+    @MainActor public func label(_ l10n: L10n) -> String {
+        self == .other ? l10n.t("sidebar.engine.other") : rawValue
+    }
+
     public var pastel: FRD.Pastel {
         switch self {
         case .scumm: return .cyan

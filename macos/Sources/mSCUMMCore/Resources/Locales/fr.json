@@ -35,6 +35,7 @@
   "library.footer.shown": "%d sur %d affichés",
   "library.footer.arch": "ScummVM 2026.4.0 · Apple Silicon natif",
   "library.saves.short": "%d sauv.",
+  "library.saves.one": "1 sauv.",
   "library.playtime.new": "Nouveau",
   "detail.resume": "Reprendre · Slot %d",
   "detail.launch": "Lancer le jeu",

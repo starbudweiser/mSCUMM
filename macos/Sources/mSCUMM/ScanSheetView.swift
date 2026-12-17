@@ -187,7 +187,7 @@ struct ScanSheetView: View {
                         .font(.system(size: 11, weight: .semibold))
                         .foregroundStyle(FRD.textMuted)
                 } else {
-                    Text(item.category.rawValue)
+                    Text(item.category.label(l10n))
                         .font(.system(size: 11, weight: .semibold))
                         .foregroundStyle(item.category.pastel.tagForeground(isDark: isDark))
                         .padding(.horizontal, 8)

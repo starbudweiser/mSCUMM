@@ -73,7 +73,7 @@ struct SidebarView: View {
                         store.engineFilter = nil
                     }
                     ForEach([EngineCategory.scumm, .sci, .revolution, .grim, .mohawk]) { cat in
-                        enginePill(title: cat.rawValue, selected: store.engineFilter == cat) {
+                        enginePill(title: cat.label(l10n), selected: store.engineFilter == cat) {
                             store.engineFilter = (store.engineFilter == cat) ? nil : cat
                         }
                     }

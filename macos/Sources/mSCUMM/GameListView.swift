@@ -173,7 +173,7 @@ struct GameListView: View {
         let subParts = [
             game.platform.uppercased(),
             game.language,
-            savesCount > 0 ? l10n.f("library.saves.short", savesCount) : nil,
+            savesCount == 1 ? l10n.t("library.saves.one") : (savesCount > 1 ? l10n.f("library.saves.short", savesCount) : nil),
         ].compactMap { $0 }.joined(separator: " · ")
 
         return Button {
@@ -202,7 +202,7 @@ struct GameListView: View {
                 .frame(maxWidth: .infinity, alignment: .leading)
 
                 VStack(alignment: .trailing, spacing: 4) {
-                    Text(game.category.rawValue)
+                    Text(game.category.label(l10n))
                         .font(.system(size: 11, weight: .semibold))
                         .foregroundStyle(game.category.pastel.tagForeground(isDark: isDark))
                         .padding(.horizontal, 8)
@@ -250,7 +250,7 @@ struct GameListView: View {
                     }
                 }
                 HStack {
-                    Text(game.category.rawValue)
+                    Text(game.category.label(l10n))
                         .font(.system(size: 10.5, weight: .semibold))
                         .foregroundStyle(game.category.pastel.tagForeground(isDark: isDark))
                         .padding(.horizontal, 8)

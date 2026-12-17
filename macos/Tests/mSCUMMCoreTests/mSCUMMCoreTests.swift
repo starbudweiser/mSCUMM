@@ -96,6 +96,19 @@ final class mSCUMMCoreTests: XCTestCase {
     }
 
     @MainActor
+    func testOtherEngineCategoryIsTranslated() {
+        let l10n = L10n.shared
+        let saved = l10n.preference
+        defer { l10n.preference = saved }
+        l10n.preference = .en
+        XCTAssertEqual(EngineCategory.other.label(l10n), "Other")
+        XCTAssertEqual(EngineCategory.scumm.label(l10n), "SCUMM")
+        XCTAssertEqual(l10n.t("library.saves.one"), "1 save")
+        l10n.preference = .fr
+        XCTAssertEqual(EngineCategory.other.label(l10n), "Autres")
+    }
+
+    @MainActor
     func testOptimalConfigDatabaseResolvesExactAndEngineProfiles() {
         let db = OptimalConfigDatabase.shared
         XCTAssertGreaterThanOrEqual(db.gamesCount, 20)

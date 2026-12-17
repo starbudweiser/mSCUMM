@@ -313,15 +313,13 @@ struct GameDetailView: View {
         }
     }
 
-    private static let shortDateFormatter: DateFormatter = {
+    private static func shortDate(_ date: Date) -> String {
+        // Follows the app language, not the system one ("yesterday" must not appear in French inside an English UI).
         let fmt = DateFormatter()
+        fmt.locale = Locale(identifier: L10n.shared.activeCode)
         fmt.doesRelativeDateFormatting = true
         fmt.dateStyle = .short
         fmt.timeStyle = .none
-        return fmt
-    }()
-
-    private static func shortDate(_ date: Date) -> String {
-        shortDateFormatter.string(from: date)
+        return fmt.string(from: date)
     }
 }
