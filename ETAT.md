@@ -32,3 +32,5 @@
 - Ensuite : PQ4 et GK2.
 - Mac : panneau en jeu (⌥G ou bouton de souris : rendus mSCUMM, scaler, shader, lissage, 4:3, plein écran, menu complet ScummVM) et F5 sur un bouton de souris (réglages). Choix du panneau valables pour la partie en cours. Non publié.
 - 1.0.6 (2026-12-17) : publie la traduction Sierra, la fenêtre de jeu réduite, le panneau en jeu et F5 à la souris.
+- Rembobinage (jeux Sierra) : point de retour à chaque changement de salle (emplacements 88 à 99), bouton Retour sur la tablette, Alt+R ou panneau en jeu sur Mac. Essayé sur GK1 (tablette). Non publié.
+- 1.0.7 (2026-12-17) : publie le rembobinage anti-impasse.

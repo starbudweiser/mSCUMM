@@ -121,6 +121,7 @@
     <string name="mscumm_update_available">La versión %1$s está disponible</string>
     <string name="mscumm_update_downloading">Descargando…</string>
     <string name="mscumm_update_failed">Error al actualizar</string>
+    <string name="mscumm_hud_rewind">Atrás</string>
     <string name="mscumm_hud_objects">Objetos</string>
     <string name="mscumm_translation_title">Traducción en directo</string>
     <string name="mscumm_translation_desc">Traduce al francés los juegos SCUMM y Sierra en inglés, sin conexión</string>

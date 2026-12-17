@@ -19,6 +19,7 @@
  *
  */
 
+#include "gui/mscumm-rewind.h"
 #include "common/system.h"
 
 #include "sci/sci.h"
@@ -281,6 +282,8 @@ reg_t kGetEvent(EngineState *s, int argc, reg_t *argv) {
 			g_system->delayMillis(10);
 		}
 	}
+
+	GUI::mscummRewindTick(s->currentRoomNumber());
 
 	return s->r_acc;
 }

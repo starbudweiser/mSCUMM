@@ -9,6 +9,7 @@
 #include "gui/dialog.h"
 #include "gui/gui-manager.h"
 #include "gui/mscumm-panel.h"
+#include "gui/mscumm-rewind.h"
 #include "gui/widget.h"
 #include "gui/widgets/popup.h"
 
@@ -22,7 +23,7 @@ namespace {
 
 enum {
 	kRender = 'mRnd', kScaler = 'mScl', kShader = 'mShd', kFilter = 'mFlt',
-	kAspect = 'mAsp', kScreen = 'mFsc', kFullMenu = 'mGmm'
+	kAspect = 'mAsp', kScreen = 'mFsc', kFullMenu = 'mGmm', kRewind = 'mRwd'
 };
 
 // Textes : fr, en, es, it (langue envoyée par l'appli).
@@ -39,9 +40,10 @@ const char *const kTexts[][4] = {
 	{"Oui", "On", "Sí", "Sì"},
 	{"Non", "Off", "No", "No"},
 	{"Aucun", "None", "Ninguno", "Nessuno"},
-	{"Classique", "Classic", "Clásico", "Classico"}
+	{"Classique", "Classic", "Clásico", "Classico"},
+	{"Revenir en arrière", "Rewind", "Volver atrás", "Torna indietro"}
 };
-enum { tTitle, tRender, tScaler, tShader, tFilter, tAspect, tScreen, tFullMenu, tClose, tOn, tOff, tNone, tClassic };
+enum { tTitle, tRender, tScaler, tShader, tFilter, tAspect, tScreen, tFullMenu, tClose, tOn, tOff, tNone, tClassic, tRewind };
 
 Common::U32String text(int id) {
 	const Common::String lang = ConfMan.hasKey("mscumm_ui_lang") ? ConfMan.get("mscumm_ui_lang") : "fr";
@@ -59,7 +61,7 @@ class MSCUMMPanel : public Dialog {
 public:
 	MSCUMMPanel();
 	void handleCommand(CommandSender *sender, uint32 cmd, uint32 data) override;
-	bool _openFullMenu = false;
+	bool _openFullMenu = false, _openRewind = false;
 
 private:
 	PopUpWidget *row(int label, uint32 cmd);
@@ -125,6 +127,10 @@ MSCUMMPanel::MSCUMMPanel() : Dialog(0, 0, 10, 10) {
 	toggle(tScreen, kScreen, g_system->getFeatureState(OSystem::kFeatureFullscreenMode));
 
 	_y += 8 * _scale;
+	if (ConfMan.get("engineid") == "sci") {
+		new ButtonWidget(this, 20 * _scale, _y, 340 * _scale, 24 * _scale, text(tRewind), Common::U32String(), kRewind);
+		_y += 32 * _scale;
+	}
 	new ButtonWidget(this, 20 * _scale, _y, 220 * _scale, 24 * _scale, text(tFullMenu), Common::U32String(), kFullMenu);
 	new ButtonWidget(this, 250 * _scale, _y, 110 * _scale, 24 * _scale, text(tClose), Common::U32String(), kCloseCmd);
 	_w = 380 * _scale;
@@ -159,6 +165,10 @@ void MSCUMMPanel::handleCommand(CommandSender *sender, uint32 cmd, uint32 data) 
 		g_system->endGFXTransaction();
 		g_gui.checkScreenChange();
 		break;
+	case kRewind:
+		_openRewind = true;
+		close();
+		break;
 	case kFullMenu:
 		_openFullMenu = true;
 		close();
@@ -173,14 +183,17 @@ void MSCUMMPanel::handleCommand(CommandSender *sender, uint32 cmd, uint32 data) 
 void runMSCUMMPanel() {
 	if (!g_engine || g_engine->isPaused())
 		return;
-	bool fullMenu;
+	bool fullMenu, rewind;
 	{
 		PauseToken pause = g_engine->pauseEngine();
 		MSCUMMPanel panel;
 		panel.runModal();
 		fullMenu = panel._openFullMenu;
+		rewind = panel._openRewind;
 	}
-	if (fullMenu)
+	if (rewind)
+		runMSCUMMRewind();
+	else if (fullMenu)
 		g_engine->openMainMenuDialog();
 }
 

@@ -20,6 +20,7 @@
  */
 
 #include "gui/mscumm-panel.h"
+#include "gui/mscumm-rewind.h"
 #include "common/scummsys.h"
 
 #if !defined(DISABLE_DEFAULT_EVENTMANAGER)
@@ -101,6 +102,10 @@ bool DefaultEventManager::pollEvent(Common::Event &event) {
 	if (event.type == Common::EVENT_QUIT && (g_system->hasFeature(OSystem::kFeatureNoQuit) || (ConfMan.getBool("gui_return_to_launcher_at_exit") && g_engine && g_engine->hasFeature(Engine::kSupportsReturnToLauncher))))
 		event.type = Common::EVENT_RETURN_TO_LAUNCHER;
 
+	// mSCUMM : Alt+R (bouton « Retour » de la tablette) ouvre le rembobinage des jeux Sierra.
+	if (event.type == Common::EVENT_KEYDOWN && event.kbd.keycode == Common::KEYCODE_r && event.kbd.hasFlags(Common::KBD_ALT))
+		event.type = Common::EVENT_MSCUMM_REWIND;
+
 	switch (event.type) {
 	case Common::EVENT_KEYDOWN:
 		_modifierState = event.kbd.flags;
@@ -157,6 +162,10 @@ bool DefaultEventManager::pollEvent(Common::Event &event) {
 	case Common::EVENT_RBUTTONUP:
 		_mousePos = event.mouse;
 		_buttonState &= ~RBUTTON;
+		break;
+
+	case Common::EVENT_MSCUMM_REWIND:
+		GUI::runMSCUMMRewind();
 		break;
 
 	case Common::EVENT_MSCUMM_PANEL:

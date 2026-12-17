@@ -19,6 +19,7 @@ MODULE_OBJS := \
 	massadd.o \
 	message.o \
 	mscumm-panel.o \
+	mscumm-rewind.o \
 	MetadataParser.o \
 	object.o \
 	options.o \

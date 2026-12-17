@@ -31,6 +31,8 @@ mSCUMM is a native macOS and Android frontend wrapping a personal build of Scumm
 - Jeux Sierra SCI32 : traduction préparée avec `traduire.py` à partir des textes extraits par le moteur (essayée sur *Gabriel Knight*), lettres accentuées dessinées par mSCUMM.
 - Sur Mac, en pleine partie : `⌥G` ou un bouton de souris ouvre les réglages (rendu mSCUMM, scaler, shader, lissage, 4:3, plein écran, menu complet de ScummVM), et un bouton de souris peut envoyer F5.
 
+- Rembobinage anti-impasse pour les jeux Sierra : un point de retour à chaque changement de salle (les 12 derniers, emplacements de sauvegarde 88 à 99). Bouton `Retour` sur la tablette, `⌥R` ou le panneau en jeu sur Mac.
+
 ### Android — Huion Note E (Kotlin / Jetpack Compose + NDK `arm64-v8a`)
 - Mise à jour automatique depuis les releases GitHub.
 - Moteur natif `libscummvm.so` compilé pour `arm64-v8a` avec audio **AAudio** natif Android 15 et OpenGL ES 3.

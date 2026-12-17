@@ -103,6 +103,8 @@ enum EventType {
 	EVENT_DEBUGGER = 29,
 	/** mSCUMM : panneau des réglages en jeu. */
 	EVENT_MSCUMM_PANEL = 40,
+	/** mSCUMM : écran de rembobinage. */
+	EVENT_MSCUMM_REWIND = 41,
 
 	/**
 	 * Additional mouse events, details in Event::mouse.
