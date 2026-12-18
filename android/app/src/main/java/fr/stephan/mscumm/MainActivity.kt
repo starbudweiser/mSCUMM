@@ -9,6 +9,9 @@ import android.provider.Settings
 import android.widget.Toast
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
+import androidx.compose.foundation.background
+import androidx.compose.ui.draw.blur
+import androidx.compose.ui.unit.dp
 import androidx.activity.enableEdgeToEdge
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.runtime.*
@@ -101,6 +104,11 @@ class MainActivity : ComponentActivity() {
             var showSplash by rememberSaveable { mutableStateOf(true) }
             MScummTheme(mode = prefs.themeMode) {
               androidx.compose.foundation.layout.Box(androidx.compose.ui.Modifier.fillMaxSize()) {
+              // Le contenu est flouté et assombri pendant le logo animé d'ouverture ; le logo, lui, reste net.
+              androidx.compose.foundation.layout.Box(
+                  androidx.compose.ui.Modifier.fillMaxSize()
+                      .blur(if (showSplash) 3.dp else 0.dp)
+              ) {
                 UpdatePrompt()
                 if (showSettings) {
                     SettingsScreen(
@@ -185,6 +193,13 @@ class MainActivity : ComponentActivity() {
                         }
                     )
                 }
+                if (showSplash) {
+                    androidx.compose.foundation.layout.Box(
+                        androidx.compose.ui.Modifier.fillMaxSize()
+                            .background(androidx.compose.ui.graphics.Color(0x33131316))
+                    )
+                }
+              }
                 if (showSplash) SplashOverlay { showSplash = false }
               }
             }

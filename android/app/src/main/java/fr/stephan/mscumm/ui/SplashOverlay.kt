@@ -97,6 +97,7 @@ private fun Logo(t: Float) {
                 Image(
                     painter = painterResource(DRAWABLES[i]),
                     contentDescription = null,
+                    contentScale = androidx.compose.ui.layout.ContentScale.FillBounds,
                     modifier = Modifier
                         .graphicsLayer {
                             translationY = -56f * (1f - eased) * density
@@ -139,12 +140,15 @@ private fun Logo(t: Float) {
         val placeables = measurables.mapIndexed { i, m ->
             if (i < LETTERS.size) {
                 val l = LETTERS[i]
-                m.measure(androidx.compose.ui.unit.Constraints.fixed((l[2] * scale).toInt(), (l[3] * scale).toInt()))
+                // Bords arrondis (et non la taille tronquée) : chaque couche tombe pile sur le logo complet.
+                val x0 = Math.round(l[0] * scale); val y0 = Math.round(l[1] * scale)
+                val x1 = Math.round((l[0] + l[2]) * scale); val y1 = Math.round((l[1] + l[3]) * scale)
+                m.measure(androidx.compose.ui.unit.Constraints.fixed(x1 - x0, y1 - y0))
             } else m.measure(androidx.compose.ui.unit.Constraints.fixed(w, h))
         }
         layout(w, h) {
             placeables.forEachIndexed { i, pl ->
-                if (i < LETTERS.size) pl.place((LETTERS[i][0] * scale).toInt(), (LETTERS[i][1] * scale).toInt())
+                if (i < LETTERS.size) pl.place(Math.round(LETTERS[i][0] * scale), Math.round(LETTERS[i][1] * scale))
                 else pl.place(0, 0)
             }
         }

@@ -60,13 +60,29 @@ final class MSCUMMAppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate
         }
     }
 
+    // Taille de la fenêtre principale : retenue à la fermeture, retrouvée à l'ouverture suivante.
+    private static let sizeKey = "mainWindowSize"
+
+    private static func savedWindowSize() -> NSSize? {
+        guard let text = UserDefaults.standard.string(forKey: sizeKey) else { return nil }
+        let size = NSSizeFromString(text)
+        guard size.width >= FRD.minWindowSize.width, size.height >= FRD.minWindowSize.height else { return nil }
+        return size
+    }
+
+    func windowDidResize(_ notification: Notification) {
+        guard let w = notification.object as? NSWindow, w === mainWindow,
+              !w.styleMask.contains(.fullScreen) else { return }
+        UserDefaults.standard.set(NSStringFromSize(w.contentRect(forFrameRect: w.frame).size), forKey: Self.sizeKey)
+    }
+
     func applicationShouldTerminateAfterLastWindowClosed(_ sender: NSApplication) -> Bool {
         LibraryStore.shared.runningTarget == nil
     }
 
     private func openMainWindow(silent: Bool) {
         let window = NSWindow(
-            contentRect: NSRect(origin: .zero, size: FRD.defaultWindowSize),
+            contentRect: NSRect(origin: .zero, size: Self.savedWindowSize() ?? FRD.defaultWindowSize),
             styleMask: [.titled, .closable, .miniaturizable, .resizable, .fullSizeContentView],
             backing: .buffered,
             defer: false

@@ -155,6 +155,7 @@ class HuionGameActivity : ScummVMActivity() {
         val card = LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
             gravity = Gravity.CENTER_HORIZONTAL
+            minimumWidth = dp(340)
             setPadding(dp(28), dp(24), dp(28), dp(24))
             background = GradientDrawable().apply {
                 cornerRadius = dp(10).toFloat()
@@ -185,7 +186,7 @@ class HuionGameActivity : ScummVMActivity() {
         }
         card.addView(logo, LinearLayout.LayoutParams(dp(150), LinearLayout.LayoutParams.WRAP_CONTENT).apply { bottomMargin = dp(14) })
         card.addView(spinner)
-        card.addView(title)
+        card.addView(title, LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT))
         if (scannedPath.isNotEmpty()) card.addView(sub)
 
         overlay.addView(

@@ -24,6 +24,10 @@ struct MainView: View {
                 }
                 .padding([.horizontal, .bottom], 8)
                 .frame(maxHeight: .infinity)
+                // Pendant le logo animé d'ouverture, la fenêtre est légèrement floutée et assombrie pour laisser le logo ressortir.
+                .blur(radius: showSplash ? 3 : 0)
+                .overlay(FRD.bg.opacity(showSplash ? 0.2 : 0).allowsHitTesting(false))
+                .animation(.easeOut(duration: 0.2), value: showSplash)
             }
             .ignoresSafeArea(.container, edges: .top)
 
