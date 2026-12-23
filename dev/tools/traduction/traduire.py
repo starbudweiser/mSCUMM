@@ -22,6 +22,7 @@ JEUX = {
     "gk1": "Gabriel Knight : Sins of the Fathers (Sierra, 1993), enquête surnaturelle à La Nouvelle-Orléans",
     "gk2": "Gabriel Knight 2 : The Beast Within (Sierra, 1995), enquête sur des loups-garous en Bavière",
     "pq4": "Police Quest IV : Open Season (Sierra, 1993), polar à Los Angeles",
+    "lsl7": "Leisure Suit Larry 7 : Love for Sail! (Sierra, 1996), comédie coquine en croisière",
 }
 
 CONSIGNE = (
@@ -40,6 +41,8 @@ VOCABULAIRE = {
     "pq4": "le héros John Carey est inspecteur à la brigade criminelle du LAPD ; officer = l'agent ; "
     "homicide = la criminelle ; squad room = la salle de la brigade ; evidence = les indices ; slug = balle ; "
     "badge = l'insigne ; les policiers entre collègues se tutoient ; narrateur au vouvoiement neutre",
+    "lsl7": "Larry Laffer, dragueur malchanceux, sur le paquebot P.M.S. Bouncy ; narrateur moqueur qui "
+    "vouvoie Larry ; jeux de mots adaptés plutôt que traduits mot à mot",
     "atlantis": "orichalcum = orichalque ; whip = le fouet ; dig site = le site de fouilles ; Indy tutoie Sophia",
 }
 
@@ -115,7 +118,7 @@ def mettre_en_page(pages, coupe):
 def main():
     jeu = sys.argv[4]
     coupe = jeu.endswith(("v1", "v2"))
-    if jeu in ("gk1", "gk2", "pq4"):
+    if jeu in ("gk1", "gk2", "pq4", "lsl7"):
         modele, tok = load(sys.argv[1])
         sources = sources_sci(sys.argv[2])
         with open(sys.argv[3], "w", encoding="utf-8") as out:
