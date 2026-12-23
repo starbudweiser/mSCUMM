@@ -37,6 +37,9 @@ VOCABULAIRE = {
     "package = le colis ; developer = révélateur ; tentacle = le Tentacule (masculin) ; Weird Ed = Ed le Dingue ; "
     "les jeunes se tutoient",
     "gk1": "Schattenjäger reste tel quel ; Grace est l'assistante de Gabriel et ils se vouvoient ; narrateur au vouvoiement neutre",
+    "pq4": "le héros John Carey est inspecteur à la brigade criminelle du LAPD ; officer = l'agent ; "
+    "homicide = la criminelle ; squad room = la salle de la brigade ; evidence = les indices ; slug = balle ; "
+    "badge = l'insigne ; les policiers entre collègues se tutoient ; narrateur au vouvoiement neutre",
     "atlantis": "orichalcum = orichalque ; whip = le fouet ; dig site = le site de fouilles ; Indy tutoie Sophia",
 }
 
