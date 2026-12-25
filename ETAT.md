@@ -43,3 +43,4 @@
 - 1.0.13 (2026-12-17) : logo mSCUMM sur les écrans d'analyse, lanceur ScummVM retiré (bouton « Open engine » supprimé sur Android), fenêtre Mac en 1160×825 par défaut.
 - 1.0.14 (2026-12-17) : libellé « Autres » traduit sur Android (FR, EN, ES, IT).
 - 1.0.15 (2026-12-18) : au démarrage, la fenêtre est légèrement floutée et assombrie pendant le logo animé ; pied du « m » redessiné (logo animé, logo d'analyse, écran de lancement des jeux) ; la fenêtre Mac retient sa taille ; l'écran d'analyse Android affiche son texte en entier.
+- 1.0.16 (2026-12-25) : un jeu détecté en plusieurs variantes dans un même dossier (DOS et Windows, version restaurée) n’apparaît plus qu’une fois.
