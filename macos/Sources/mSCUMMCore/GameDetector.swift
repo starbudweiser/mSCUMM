@@ -77,7 +77,6 @@ public enum GameDetector {
             return []
         }
         var results: [DetectedGame] = []
-        var seen = Set<String>()
 
         // Le moteur ne tronque pas les descriptions longues : découper par colonnes fixes
         // ne marche pas. Identifiant = premier mot, chemin = à partir du premier « /  » précédé d'un espace.
@@ -111,10 +110,6 @@ public enum GameDetector {
             let gameID = parts.count == 2 ? parts[1] : rawID
 
             let normPath = URL(fileURLWithPath: path).standardizedFileURL.path
-            let dedupKey = "\(engineID):\(gameID)::\(normPath)"
-            if seen.contains(dedupKey) { continue }
-            seen.insert(dedupKey)
-
             let shortLang = mapLanguageCode(lang)
             let already = existingPaths.contains(normPath)
             results.append(DetectedGame(
@@ -128,7 +123,11 @@ public enum GameDetector {
                 alreadyInLibrary: already
             ))
         }
-        return results
+        return GameVariants.unique(
+            results,
+            key: { GameVariants.key(path: $0.path, engineID: $0.engineID, gameID: $0.gameID) },
+            rank: { (0, GameVariants.score(language: $0.language, platform: $0.platform, gameID: $0.gameID)) }
+        )
     }
 
     public static func mapLanguageCode(_ lang: String) -> String {

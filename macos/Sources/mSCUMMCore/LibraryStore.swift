@@ -118,7 +118,7 @@ public final class LibraryStore {
         }
         if let text = try? String(contentsOf: Paths.iniFile, encoding: .utf8) {
             iniDoc = ScummIniDocument.parse(text)
-            games = iniDoc.games()
+            games = uniqueGames(iniDoc.games())
         } else {
             if fm.fileExists(atPath: Paths.iniFile.path) { quarantine(Paths.iniFile) }
             iniDoc = ScummIniDocument()
@@ -454,10 +454,30 @@ public final class LibraryStore {
         persistIni()
     }
 
+    /// La variante déjà jouée l'emporte : ses sauvegardes portent son nom de cible.
+    private func uniqueGames(_ all: [ScummGame]) -> [ScummGame] {
+        GameVariants.unique(
+            all,
+            key: { GameVariants.key(path: $0.path, engineID: $0.engineID, gameID: $0.gameID) },
+            rank: { (self.metadata.perGame[$0.target]?.lastPlayedAt?.timeIntervalSince1970 ?? 0,
+                     GameVariants.score(language: $0.language, platform: $0.platform, gameID: $0.gameID)) }
+        )
+    }
+
     public func removeGame(_ target: String) {
+        // Retire aussi les variantes masquées, sinon l'une d'elles réapparaîtrait.
+        var targets = [target]
+        if let game = games.first(where: { $0.target == target }) {
+            let k = GameVariants.key(path: game.path, engineID: game.engineID, gameID: game.gameID)
+            targets += iniDoc.games()
+                .filter { $0.target != target && GameVariants.key(path: $0.path, engineID: $0.engineID, gameID: $0.gameID) == k }
+                .map(\.target)
+        }
         games.removeAll { $0.target == target }
-        iniDoc.remove(target: target)
-        metadata.perGame.removeValue(forKey: target)
+        for t in targets {
+            iniDoc.remove(target: t)
+            metadata.perGame.removeValue(forKey: t)
+        }
         if selectedTarget == target {
             selectedTarget = filteredGames.first?.target
         }
@@ -498,7 +518,7 @@ public final class LibraryStore {
                     // Le moteur réécrit l'ini à sa sortie : on le relit pour ne pas l'écraser au prochain réglage.
                     if let text = try? String(contentsOf: Paths.iniFile, encoding: .utf8) {
                         self.iniDoc = ScummIniDocument.parse(text)
-                        self.games = self.iniDoc.games()
+                        self.games = self.uniqueGames(self.iniDoc.games())
                     }
                     self.persistMetadata()
                     self.refreshAllSaves()

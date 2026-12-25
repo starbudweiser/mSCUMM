@@ -165,7 +165,17 @@ class ScummIniStore(private val context: Context) {
                 )
             )
         }
+        // Un même jeu en plusieurs variantes dans un dossier (DOS, Windows, version restaurée) : une seule
+        // entrée. La variante déjà jouée l'emporte (ses sauvegardes), puis français, Windows, version d'origine.
         return games
+            .groupBy { "${File(it.path).absolutePath}::${it.engineId.lowercase()}:${it.gameId.lowercase().replace("-final", "")}" }
+            .map { (_, variants) ->
+                variants.maxWith(compareBy<ScummGame> { it.lastPlayedMs }.thenBy {
+                    (if (it.language.startsWith("FR")) 4 else 0) +
+                        (if (it.platform.startsWith("WIN")) 2 else 0) +
+                        (if (it.gameId.lowercase().endsWith("-final")) 0 else 1)
+                })
+            }
     }
 
     /** Vérifie si le dossier des jeux contient de nouveaux sous-dossiers non encore présents dans mscumm.ini. */
