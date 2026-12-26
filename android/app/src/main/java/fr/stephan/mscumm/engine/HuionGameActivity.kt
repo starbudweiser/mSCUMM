@@ -359,6 +359,7 @@ class HuionGameActivity : ScummVMActivity() {
         rightRail?.visibility = if (hudCollapsed) View.GONE else View.VISIBLE
         hudRestorePill?.visibility = if (hudCollapsed) View.VISIBLE else View.GONE
         applyEffectiveStretchFill()
+        fitSurfaceAboveKeyboard()
     }
 
     private fun applyEffectiveStretchFill() {
@@ -414,6 +415,24 @@ class HuionGameActivity : ScummVMActivity() {
             installAzertyKeyboard()
         }
         azertyOverlay?.visibility = if (vkbVisible) View.VISIBLE else View.GONE
+        fitSurfaceAboveKeyboard()
+    }
+
+    /** Tiroir : le jeu rétrécit et le clavier se place dessous, entre les rails, sans rien recouvrir. */
+    private fun fitSurfaceAboveKeyboard() {
+        val panel = azertyOverlay ?: return
+        val side = if (leftRail != null && !hudCollapsed) dp(72) else 0
+        (panel.layoutParams as? ViewGroup.MarginLayoutParams)?.let {
+            it.leftMargin = side
+            it.rightMargin = side
+            panel.layoutParams = it
+        }
+        panel.post {
+            val surface = getMainSurfaceBridge() ?: return@post
+            val params = surface.layoutParams as? ViewGroup.MarginLayoutParams ?: return@post
+            params.bottomMargin = if (vkbVisible) panel.height else 0
+            surface.layoutParams = params
+        }
     }
 
     private fun installAzertyKeyboard() {
@@ -422,11 +441,7 @@ class HuionGameActivity : ScummVMActivity() {
             orientation = LinearLayout.VERTICAL
             gravity = Gravity.CENTER_HORIZONTAL
             setPadding(dp(10), dp(8), dp(10), dp(10))
-            background = GradientDrawable().apply {
-                cornerRadius = dp(10).toFloat()
-                setColor(Color.parseColor("#EB131316"))
-                setStroke(1, Color.parseColor("#33FFFFFF"))
-            }
+            setBackgroundColor(Color.parseColor("#1C1C1F"))
             isClickable = true
             isFocusable = false
         }
@@ -454,7 +469,7 @@ class HuionGameActivity : ScummVMActivity() {
                     )
                     if (!accent) setStroke(1, Color.parseColor("#22FFFFFF"))
                 }
-                setPadding(dp(4), dp(8), dp(4), dp(8))
+                setPadding(dp(4), 0, dp(4), 0)
                 setOnClickListener { onTap() }
             }
             return btn
@@ -472,7 +487,7 @@ class HuionGameActivity : ScummVMActivity() {
         }
 
         fun keyParams(weight: Float = 1f): LinearLayout.LayoutParams =
-            LinearLayout.LayoutParams(0, dp(38), weight).apply {
+            LinearLayout.LayoutParams(0, dp(34), weight).apply {
                 marginStart = dp(3)
                 marginEnd = dp(3)
             }
@@ -585,9 +600,7 @@ class HuionGameActivity : ScummVMActivity() {
             }
         }
 
-        val lp = FrameLayout.LayoutParams(dp(640), FrameLayout.LayoutParams.WRAP_CONTENT, Gravity.BOTTOM or Gravity.CENTER_HORIZONTAL).apply {
-            bottomMargin = dp(12)
-        }
+        val lp = FrameLayout.LayoutParams(FrameLayout.LayoutParams.MATCH_PARENT, FrameLayout.LayoutParams.WRAP_CONTENT, Gravity.BOTTOM)
         panel.visibility = View.GONE
         root.addView(panel, lp)
         azertyOverlay = panel
